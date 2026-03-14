@@ -42,7 +42,7 @@ class TeamPaths:
 
     @property
     def worktrees_dir(self) -> Path:
-        return self.root.parent / f".{self.root.name}-agent-team-worktrees"
+        return self.root.parent / f"{self.root.name}-agent-team-worktrees"
 
     @property
     def pids_dir(self) -> Path:
