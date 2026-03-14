@@ -12,6 +12,7 @@ from .config import load_config
 from .events import EventStore
 from .paths import TeamPaths, ensure_base_dirs
 from .tasks import TaskStore
+from .worktrees import IGNORED_WORKSPACE_PATH_PREFIXES, IGNORED_WORKSPACE_PATHS
 
 
 @dataclass(frozen=True)
@@ -223,9 +224,38 @@ def _landing_cleanliness(paths: TeamPaths) -> tuple[bool, str]:
     if status.returncode != 0:
         stderr = status.stderr.strip() or status.stdout.strip() or "unable to inspect git status"
         return False, stderr
-    dirty_lines = [line for line in status.stdout.splitlines() if line.strip()]
-    if not dirty_lines:
+    dirty_paths: list[str] = []
+    for raw_line in status.stdout.splitlines():
+        line = raw_line.rstrip()
+        if not line.strip():
+            continue
+        path = _status_line_path(line)
+        if not path:
+            continue
+        if _is_harness_managed_path(path):
+            continue
+        dirty_paths.append(path)
+    if not dirty_paths:
         return True, "canonical repo is clean for autonomous landing"
-    sample = ", ".join(line[3:].strip() for line in dirty_lines[:3])
-    suffix = "" if len(dirty_lines) <= 3 else f" (+{len(dirty_lines) - 3} more)"
+    sample = ", ".join(dirty_paths[:3])
+    suffix = "" if len(dirty_paths) <= 3 else f" (+{len(dirty_paths) - 3} more)"
     return False, f"canonical repo has dirty paths: {sample}{suffix}"
+
+
+def _is_harness_managed_path(path: str) -> bool:
+    normalized = path.strip().replace("\\", "/")
+    if not normalized:
+        return True
+    if normalized in IGNORED_WORKSPACE_PATHS:
+        return True
+    return any(normalized.startswith(prefix) for prefix in IGNORED_WORKSPACE_PATH_PREFIXES)
+
+
+def _status_line_path(line: str) -> str:
+    raw_path = line[3:].strip()
+    if not raw_path:
+        return ""
+    if " -> " in raw_path:
+        _, new_path = raw_path.split(" -> ", 1)
+        return new_path.strip()
+    return raw_path
