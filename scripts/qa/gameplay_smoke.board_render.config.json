@@ -1,0 +1,86 @@
+{
+  "app": {
+    "entry": "gameplay/index.html",
+    "rootDir": ".",
+    "type": "static"
+  },
+  "assertions": {
+    "after": [
+      {
+        "equals": "turn",
+        "path": "mode"
+      },
+      {
+        "equals": "board-render",
+        "path": "shell.stage"
+      },
+      {
+        "equals": "woodrds1-opening",
+        "path": "board.sceneId"
+      },
+      {
+        "equals": "legacy-atlas",
+        "path": "board.renderStyle"
+      },
+      {
+        "equals": "blue-1",
+        "path": "selectedUnitId"
+      },
+      {
+        "equals": "cycle-selection:blue-1",
+        "path": "lastAction"
+      }
+    ],
+    "before": [
+      {
+        "equals": "title",
+        "path": "mode"
+      },
+      {
+        "equals": "board-render",
+        "path": "shell.stage"
+      },
+      {
+        "equals": "legacy-atlas",
+        "path": "board.renderStyle"
+      },
+      {
+        "equals": "woodrds1-opening",
+        "path": "board.sceneId"
+      },
+      {
+        "equals": "loaded",
+        "path": "assets.shell.atlas.status"
+      },
+      {
+        "equals": true,
+        "path": "shell.ready"
+      }
+    ],
+    "changePaths": [
+      "mode",
+      "selectedUnitId",
+      "lastAction"
+    ]
+  },
+  "captureSelector": "[data-playfield-viewport]",
+  "inputs": [
+    {
+      "key": "Tab",
+      "type": "press"
+    },
+    {
+      "ms": 16,
+      "type": "advanceTime"
+    }
+  ],
+  "name": "gatt-v5 gameplay board render smoke",
+  "ready": {
+    "selector": "#game-canvas[data-ready='true']",
+    "timeoutMs": 15000
+  },
+  "start": {
+    "advanceTimeMs": 16,
+    "selector": "[data-game-start]"
+  }
+}

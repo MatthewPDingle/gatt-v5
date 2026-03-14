@@ -1,0 +1,75 @@
+{
+  "app": {
+    "entry": "index.html",
+    "rootDir": "scripts/qa/fixtures/gameplay-smoke",
+    "type": "static"
+  },
+  "assertions": {
+    "after": [
+      {
+        "equals": "playing",
+        "path": "mode"
+      },
+      {
+        "equals": 2,
+        "path": "units.0.x"
+      },
+      {
+        "equals": true,
+        "path": "captureAvailable"
+      },
+      {
+        "equals": "capture",
+        "path": "lastAction"
+      }
+    ],
+    "before": [
+      {
+        "equals": "menu",
+        "path": "mode"
+      },
+      {
+        "equals": 0,
+        "path": "units.0.x"
+      }
+    ],
+    "changePaths": [
+      "mode",
+      "units.0.x",
+      "captureAvailable",
+      "lastAction"
+    ]
+  },
+  "captureSelector": "#game-canvas",
+  "inputs": [
+    {
+      "key": "ArrowRight",
+      "type": "press"
+    },
+    {
+      "ms": 16,
+      "type": "advanceTime"
+    },
+    {
+      "key": "ArrowRight",
+      "type": "press"
+    },
+    {
+      "ms": 16,
+      "type": "advanceTime"
+    },
+    {
+      "key": "c",
+      "type": "press"
+    }
+  ],
+  "name": "fixture gameplay smoke",
+  "ready": {
+    "selector": "#game-canvas",
+    "timeoutMs": 10000
+  },
+  "start": {
+    "advanceTimeMs": 16,
+    "selector": "[data-smoke-start]"
+  }
+}

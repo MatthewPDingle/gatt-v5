@@ -1,0 +1,3022 @@
+{
+  "meta": {
+    "next_task_number": 22
+  },
+  "tasks": [
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": "superseded by smaller bootstrap tasks",
+      "created_at": "2026-03-14T01:13:09Z",
+      "description": "Audit and implement harness changes needed for v5: on-demand worker lifecycle, combined-repo coordination, task autonomy, and operator feedback handling.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:13:09Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "superseded by smaller bootstrap tasks",
+          "timestamp": "2026-03-14T01:26:54Z",
+          "to_state": "canceled"
+        }
+      ],
+      "id": "TASK-0001",
+      "intake": {
+        "priority": "high",
+        "reason": "confirmed v5 scope",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding"
+      },
+      "review_evidence": [],
+      "role": "harness",
+      "state": "canceled",
+      "title": "Tighten v5 harness runtime for on-demand autonomous roles",
+      "updated_at": "2026-03-14T01:26:54Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": "superseded by smaller bootstrap tasks",
+      "created_at": "2026-03-14T01:13:12Z",
+      "description": "Improve viewer status model and UI so the operator can track on-demand workers, active tasks, blockers, recent events, and overall project progress.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:13:12Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "superseded by smaller bootstrap tasks",
+          "timestamp": "2026-03-14T01:26:54Z",
+          "to_state": "canceled"
+        }
+      ],
+      "id": "TASK-0002",
+      "intake": {
+        "priority": "high",
+        "reason": "confirmed v5 scope",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding"
+      },
+      "review_evidence": [],
+      "role": "viewer",
+      "state": "canceled",
+      "title": "Upgrade Activity Viewer for v5 operator visibility",
+      "updated_at": "2026-03-14T01:26:54Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": "superseded by smaller bootstrap tasks",
+      "created_at": "2026-03-14T01:13:16Z",
+      "description": "Catalog usable assets from /home/therealpananon/capture-the-flag, choose the final browser-game slice, and document the rules and rendering scope for the fresh v5 implementation.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:13:16Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "superseded by smaller bootstrap tasks",
+          "timestamp": "2026-03-14T01:26:54Z",
+          "to_state": "canceled"
+        }
+      ],
+      "id": "TASK-0003",
+      "intake": {
+        "priority": "high",
+        "reason": "confirmed v5 scope",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding"
+      },
+      "review_evidence": [],
+      "role": "gameplay",
+      "state": "canceled",
+      "title": "Inventory capture-the-flag assets and lock the game slice",
+      "updated_at": "2026-03-14T01:26:54Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": "superseded by smaller bootstrap tasks",
+      "created_at": "2026-03-14T01:13:20Z",
+      "description": "Create the initial browser-first game shell, asset-loading path, and core turn loop for the v5 local hot-seat capture game.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:13:20Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "superseded by smaller bootstrap tasks",
+          "timestamp": "2026-03-14T01:26:54Z",
+          "to_state": "canceled"
+        }
+      ],
+      "id": "TASK-0004",
+      "intake": {
+        "priority": "high",
+        "reason": "confirmed v5 scope",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding"
+      },
+      "review_evidence": [],
+      "role": "gameplay",
+      "state": "canceled",
+      "title": "Build the playable browser game scaffold",
+      "updated_at": "2026-03-14T01:26:54Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": "superseded by smaller bootstrap tasks",
+      "created_at": "2026-03-14T01:13:24Z",
+      "description": "Define project-specific build, test, and playability scripts for harness, viewer, and gameplay work, then wire them into scripts/qa and the role gates.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:13:24Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "superseded by smaller bootstrap tasks",
+          "timestamp": "2026-03-14T01:26:54Z",
+          "to_state": "canceled"
+        }
+      ],
+      "id": "TASK-0005",
+      "intake": {
+        "priority": "high",
+        "reason": "confirmed v5 scope",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding"
+      },
+      "review_evidence": [],
+      "role": "qa",
+      "state": "canceled",
+      "title": "Replace provisional role gates with real verification",
+      "updated_at": "2026-03-14T01:26:54Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": "superseded by smaller bootstrap tasks",
+      "created_at": "2026-03-14T01:13:27Z",
+      "description": "Write the acceptance matrix for bootstrap clarity, harness and viewer visibility, asset flow, and final game playability so closeout remains scope-locked.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:13:27Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "superseded by smaller bootstrap tasks",
+          "timestamp": "2026-03-14T01:26:54Z",
+          "to_state": "canceled"
+        }
+      ],
+      "id": "TASK-0006",
+      "intake": {
+        "priority": "normal",
+        "reason": "confirmed v5 scope",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding"
+      },
+      "review_evidence": [],
+      "role": "qa",
+      "state": "canceled",
+      "title": "Define the v5 acceptance checklist",
+      "updated_at": "2026-03-14T01:26:54Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": null,
+      "created_at": "2026-03-14T01:27:05Z",
+      "description": "Inspect v5 on-demand runtime behavior and confirm that roles without runnable work stay parked until they receive an executable task. If a concrete lifecycle bug appears, patch that first issue and document the result.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:27:05Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-14T01:28:04Z",
+          "to_role": "harness"
+        },
+        {
+          "action": "transition",
+          "actor": "harness",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T01:28:04Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "transition",
+          "actor": "harness",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "codex work failed (aborted_stop)",
+          "timestamp": "2026-03-14T01:28:27Z",
+          "to_state": "blocked"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "blocked",
+          "override_no_review": false,
+          "reason": "retry after monitor startup fix",
+          "timestamp": "2026-03-14T01:30:07Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "operator",
+          "from_role": null,
+          "reason": "retry after monitor startup fix",
+          "timestamp": "2026-03-14T01:30:07Z",
+          "to_role": "harness"
+        },
+        {
+          "action": "transition",
+          "actor": "harness",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T01:30:09Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "transition",
+          "actor": "harness",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "codex work failed (timeout)",
+          "timestamp": "2026-03-14T01:33:10Z",
+          "to_state": "blocked"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "blocked",
+          "override_no_review": false,
+          "reason": "retry after increasing cycle timeout",
+          "timestamp": "2026-03-14T01:36:49Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "operator",
+          "from_role": null,
+          "reason": "retry after increasing cycle timeout",
+          "timestamp": "2026-03-14T01:36:49Z",
+          "to_role": "harness"
+        },
+        {
+          "action": "transition",
+          "actor": "harness",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T01:36:49Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "transition",
+          "actor": "harness",
+          "evidence": "test gate pass in cycle-ec9d7c92cdcd; returncode=0; duration=0s; codex_work_duration=371s; artifacts=.team/runtime/cycles/harness/cycle-ec9d7c92cdcd/cycle.json",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "worker completed cycle; ready for review",
+          "timestamp": "2026-03-14T01:43:01Z",
+          "to_state": "review"
+        },
+        {
+          "action": "transition",
+          "actor": "coordinator",
+          "evidence": "coordinator auto-accepted review task; last_work=pass; last_test=pass",
+          "from_state": "review",
+          "override_no_review": false,
+          "reason": "auto-accepted green review task",
+          "timestamp": "2026-03-14T05:26:26Z",
+          "to_state": "done"
+        }
+      ],
+      "id": "TASK-0007",
+      "intake": {
+        "priority": "high",
+        "reason": "granular v5 backlog",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding"
+      },
+      "last_push_result": {
+        "reason": "no push command configured in MVP",
+        "status": "skipped"
+      },
+      "last_test_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/harness/cycle-ec9d7c92cdcd",
+          "cycle_manifest_path": ".team/runtime/cycles/harness/cycle-ec9d7c92cdcd/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-harness.log",
+          "metadata_path": ".team/runtime/cycles/harness/cycle-ec9d7c92cdcd/test.json",
+          "phase": "test",
+          "stdin_path": null,
+          "transcript_path": ".team/runtime/cycles/harness/cycle-ec9d7c92cdcd/test.log"
+        },
+        "command": "bash scripts/qa/role_gate.sh harness",
+        "duration_seconds": 0,
+        "output_tail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.097s\n\nOK\n",
+        "returncode": 0,
+        "status": "pass",
+        "work_duration_seconds": 371,
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "last_work_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/harness/cycle-ec9d7c92cdcd",
+          "cycle_manifest_path": ".team/runtime/cycles/harness/cycle-ec9d7c92cdcd/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-harness.log",
+          "metadata_path": ".team/runtime/cycles/harness/cycle-ec9d7c92cdcd/work.json",
+          "phase": "work",
+          "stdin_path": ".team/runtime/cycles/harness/cycle-ec9d7c92cdcd/work.stdin.txt",
+          "transcript_path": ".team/runtime/cycles/harness/cycle-ec9d7c92cdcd/work.log"
+        },
+        "command": "codex -a never exec --skip-git-repo-check --sandbox danger-full-access --cd /home/therealpananon/gatt-v5 -",
+        "duration_seconds": 371,
+        "output_tail": "d task becomes non-executable (`review`, `blocked`, `done`, `canceled`, or no assigned task).\n+- Regression coverage for this contract lives in `.team/harness/tests/test_on_demand_runtime.py` and runs from the harness gate.\n+\n ## Planning Files\n \n - `.team/planning/request.md`\ndiff --git a//home/therealpananon/gatt-v5/scripts/qa/role_gate.sh b//home/therealpananon/gatt-v5/scripts/qa/role_gate.sh\nindex 760d08bd346d933442c01ec170fd4636d37f1047..8a28b83c3fbf1692b13639002577902b26539ea2\n--- a//home/therealpananon/gatt-v5/scripts/qa/role_gate.sh\n+++ b//home/therealpananon/gatt-v5/scripts/qa/role_gate.sh\n@@ -25,6 +25,7 @@\n \n case \"$ROLE\" in\n   harness)\n+    PYTHONPATH=.team/harness/src python3 -m unittest discover -s .team/harness/tests -p 'test_*.py'\n     ;;\n   viewer)\n     test -f .team/viewer-web/activity_viewer.html\n\ntokens used\n156,068\nNo lifecycle bug surfaced in the current on-demand path. The existing logic already limits worker startup to assigned executable tasks in [on_demand.py](/home/therealpananon/gatt-v5/.team/harness/src/agent_team_harness/on_demand.py#L57) and parks workers when a lane no longer needs one in [supervisor.py](/home/therealpananon/gatt-v5/.team/harness/src/agent_team_harness/supervisor.py#L69).\n\nI added regression coverage in [test_on_demand_runtime.py](/home/therealpananon/gatt-v5/.team/harness/tests/test_on_demand_runtime.py#L29), wired it into the harness gate in [role_gate.sh](/home/therealpananon/gatt-v5/scripts/qa/role_gate.sh#L26), and documented the contract in [README.md](/home/therealpananon/gatt-v5/README.md#L22). The new tests verify that unassigned todo work does not spawn a worker, and that an assigned on-demand worker parks again once its task moves to a non-executable state.\n\nChecks run, all passing:\n- `./teamctl doctor`\n- `python3 -m compileall .team/harness/src .team/harness/tests`\n- `PYTHONPATH=.team/harness/src python3 -m unittest discover -s .team/harness/tests -p 'test_*.py' -v`\n- `bash scripts/qa/role_gate.sh harness`\n",
+        "returncode": 0,
+        "status": "pass",
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "review_evidence": [
+        "test gate pass in cycle-ec9d7c92cdcd; returncode=0; duration=0s; codex_work_duration=371s; artifacts=.team/runtime/cycles/harness/cycle-ec9d7c92cdcd/cycle.json",
+        "coordinator auto-accepted review task; last_work=pass; last_test=pass"
+      ],
+      "role": "harness",
+      "state": "done",
+      "title": "Verify idle roles stay parked in on-demand mode",
+      "updated_at": "2026-03-14T05:26:26Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": null,
+      "created_at": "2026-03-14T01:27:09Z",
+      "description": "Exercise the task feedback flow in on-demand mode and confirm follow-up work is queued or routed without stealing active assignments. Patch the first concrete routing bug if one appears.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:27:09Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-14T05:26:26Z",
+          "to_role": "harness"
+        },
+        {
+          "action": "transition",
+          "actor": "harness",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T05:26:29Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Inspect harness routing code, task assignment flow, and any operator feedback handlers.",
+          "phase": "work",
+          "summary": "Started TASK-0008 by locating on-demand feedback routing logic and related tests.",
+          "timestamp": "2026-03-14T05:26:57Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Read the handler implementations and reproduce the on-demand routing behavior with targeted commands or tests.",
+          "phase": "work",
+          "summary": "Located feedback intake and injected-task routing paths in cli/coordinator/tasks modules.",
+          "timestamp": "2026-03-14T05:27:20Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Reproduce the behavior in an isolated temp project, then patch coordinator routing and add regression coverage.",
+          "phase": "work",
+          "summary": "Identified a likely routing bug where feedback follow-ups can be left queued on idle lanes while another todo task is assigned instead.",
+          "timestamp": "2026-03-14T05:28:06Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Run harness tests and a temp-project reproduction of the feedback flow to verify the fix end to end.",
+          "phase": "work",
+          "summary": "Patched injected-task routing and added regression tests for idle-lane assignment versus active-lane queueing.",
+          "timestamp": "2026-03-14T05:30:02Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Summarize changed files, exact behavior, and checks run with file references.",
+          "phase": "work",
+          "summary": "Verified the fix with unit tests, the harness role gate, and real `teamctl task feedback` flows in isolated temp projects.",
+          "timestamp": "2026-03-14T05:31:09Z"
+        },
+        {
+          "action": "transition",
+          "actor": "harness",
+          "evidence": "test gate pass in cycle-1b1abb3696dc; returncode=0; duration=0s; codex_work_duration=299s; artifacts=.team/runtime/cycles/harness/cycle-1b1abb3696dc/cycle.json",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "worker completed cycle; ready for review",
+          "timestamp": "2026-03-14T05:31:29Z",
+          "to_state": "review"
+        },
+        {
+          "action": "transition",
+          "actor": "coordinator",
+          "evidence": "coordinator auto-accepted review task; last_work=pass; last_test=pass",
+          "from_state": "review",
+          "override_no_review": false,
+          "reason": "auto-accepted green review task",
+          "timestamp": "2026-03-14T05:31:31Z",
+          "to_state": "done"
+        }
+      ],
+      "id": "TASK-0008",
+      "intake": {
+        "priority": "normal",
+        "reason": "granular v5 backlog",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding"
+      },
+      "last_progress_checkin": {
+        "kind": "progress",
+        "next_step": "Summarize changed files, exact behavior, and checks run with file references.",
+        "phase": "work",
+        "source": "stdout_marker",
+        "summary": "Verified the fix with unit tests, the harness role gate, and real `teamctl task feedback` flows in isolated temp projects.",
+        "timestamp": "2026-03-14T05:31:09Z"
+      },
+      "last_push_result": {
+        "reason": "no push command configured in MVP",
+        "status": "skipped"
+      },
+      "last_test_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/harness/cycle-1b1abb3696dc",
+          "cycle_manifest_path": ".team/runtime/cycles/harness/cycle-1b1abb3696dc/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-harness.log",
+          "metadata_path": ".team/runtime/cycles/harness/cycle-1b1abb3696dc/test.json",
+          "phase": "test",
+          "stdin_path": null,
+          "transcript_path": ".team/runtime/cycles/harness/cycle-1b1abb3696dc/test.log"
+        },
+        "command": "bash scripts/qa/role_gate.sh harness",
+        "duration_seconds": 0,
+        "output_tail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.243s\n\nOK\n",
+        "returncode": 0,
+        "status": "pass",
+        "work_duration_seconds": 299,
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "last_work_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/harness/cycle-1b1abb3696dc",
+          "cycle_manifest_path": ".team/runtime/cycles/harness/cycle-1b1abb3696dc/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-harness.log",
+          "metadata_path": ".team/runtime/cycles/harness/cycle-1b1abb3696dc/work.json",
+          "phase": "work",
+          "stdin_path": ".team/runtime/cycles/harness/cycle-1b1abb3696dc/work.stdin.txt",
+          "transcript_path": ".team/runtime/cycles/harness/cycle-1b1abb3696dc/work.log"
+        },
+        "command": "codex -a never exec --skip-git-repo-check --sandbox danger-full-access --cd /home/therealpananon/gatt-v5 -",
+        "duration_seconds": 299,
+        "output_tail": "blocked`, `done`, `canceled`, or no assigned task).\n - Regression coverage for this contract lives in `.team/harness/tests/test_on_demand_runtime.py` and runs from the harness gate.\n \n@@ -37,3 +38,9 @@\n - `docs/gameplay/capture-the-flag-asset-inventory.md`\n - `docs/gameplay/capture-the-flag-asset-manifest.json`\n - `scripts/gameplay/catalog_capture_the_flag_assets.py`\n+\n+## QA References\n+\n+- `docs/qa/gameplay_smoke_contract.md`\n+- `docs/qa/v5_acceptance_checklist.md`\n+- `scripts/qa/qa_gate.sh`\n\ntokens used\n126,119\nPatched the feedback-routing bug in [coordinator.py](/home/therealpananon/gatt-v5/.team/harness/src/agent_team_harness/coordinator.py):130 so an injected follow-up now claims the idle lane directly instead of accidentally assigning unrelated queued backlog. Active lanes still keep their current assignment and leave the follow-up queued. I treated that as the intended contract based on the `task feedback`/`task inject` semantics and documented it in [README.md](/home/therealpananon/gatt-v5/README.md):22.\n\nAdded regression coverage in [test_on_demand_runtime.py](/home/therealpananon/gatt-v5/.team/harness/tests/test_on_demand_runtime.py):53 for both cases: idle lane routes the follow-up itself, busy lane queues it without stealing the active task.\n\nChecks run:\n- `PYTHONPATH=\"$(pwd)/.team/harness/src\" python3 -m unittest discover -s .team/harness/tests -p 'test_on_demand_runtime.py'`\n- `bash scripts/qa/role_gate.sh harness`\n- Isolated CLI exercises with `./teamctl --project-root <tmpdir> task feedback ...`\n- Verified idle case returned `routing=assigned_injected_task` with the follow-up assigned.\n- Verified busy case returned `routing=queued_injected_task` with the active task untouched.\n\nFiles changed:\n- [coordinator.py](/home/therealpananon/gatt-v5/.team/harness/src/agent_team_harness/coordinator.py)\n- [test_on_demand_runtime.py](/home/therealpananon/gatt-v5/.team/harness/tests/test_on_demand_runtime.py)\n- [README.md](/home/therealpananon/gatt-v5/README.md)\n",
+        "returncode": 0,
+        "status": "pass",
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "recent_progress_checkins": [
+        {
+          "kind": "progress",
+          "next_step": "Inspect harness routing code, task assignment flow, and any operator feedback handlers.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Started TASK-0008 by locating on-demand feedback routing logic and related tests.",
+          "timestamp": "2026-03-14T05:26:57Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Read the handler implementations and reproduce the on-demand routing behavior with targeted commands or tests.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Located feedback intake and injected-task routing paths in cli/coordinator/tasks modules.",
+          "timestamp": "2026-03-14T05:27:20Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Reproduce the behavior in an isolated temp project, then patch coordinator routing and add regression coverage.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Identified a likely routing bug where feedback follow-ups can be left queued on idle lanes while another todo task is assigned instead.",
+          "timestamp": "2026-03-14T05:28:06Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Run harness tests and a temp-project reproduction of the feedback flow to verify the fix end to end.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Patched injected-task routing and added regression tests for idle-lane assignment versus active-lane queueing.",
+          "timestamp": "2026-03-14T05:30:02Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Summarize changed files, exact behavior, and checks run with file references.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Verified the fix with unit tests, the harness role gate, and real `teamctl task feedback` flows in isolated temp projects.",
+          "timestamp": "2026-03-14T05:31:09Z"
+        }
+      ],
+      "review_evidence": [
+        "test gate pass in cycle-1b1abb3696dc; returncode=0; duration=0s; codex_work_duration=299s; artifacts=.team/runtime/cycles/harness/cycle-1b1abb3696dc/cycle.json",
+        "coordinator auto-accepted review task; last_work=pass; last_test=pass"
+      ],
+      "role": "harness",
+      "state": "done",
+      "title": "Verify operator feedback routes cleanly to idle lanes",
+      "updated_at": "2026-03-14T05:31:31Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": null,
+      "created_at": "2026-03-14T01:27:13Z",
+      "description": "Review the current web Activity Viewer and identify the highest-value missing or unclear status signal for on-demand workers. Capture the finding in a concrete follow-up change or implement it if the fix is trivial.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:27:13Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-14T01:28:04Z",
+          "to_role": "viewer"
+        },
+        {
+          "action": "transition",
+          "actor": "viewer",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T01:28:07Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "transition",
+          "actor": "viewer",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "codex work failed (aborted_stop)",
+          "timestamp": "2026-03-14T01:28:27Z",
+          "to_state": "blocked"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "blocked",
+          "override_no_review": false,
+          "reason": "retry after monitor startup fix",
+          "timestamp": "2026-03-14T01:30:07Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "operator",
+          "from_role": null,
+          "reason": "retry after monitor startup fix",
+          "timestamp": "2026-03-14T01:30:07Z",
+          "to_role": "viewer"
+        },
+        {
+          "action": "transition",
+          "actor": "viewer",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T01:30:09Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "transition",
+          "actor": "viewer",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "codex work failed (timeout)",
+          "timestamp": "2026-03-14T01:33:10Z",
+          "to_state": "blocked"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "blocked",
+          "override_no_review": false,
+          "reason": "retry after increasing cycle timeout",
+          "timestamp": "2026-03-14T01:36:49Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-14T01:36:49Z",
+          "to_role": "viewer"
+        },
+        {
+          "action": "reassign",
+          "actor": "operator",
+          "from_role": "viewer",
+          "reason": "retry after increasing cycle timeout",
+          "timestamp": "2026-03-14T01:36:49Z",
+          "to_role": "viewer"
+        },
+        {
+          "action": "transition",
+          "actor": "viewer",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T01:36:52Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "transition",
+          "actor": "viewer",
+          "evidence": "test gate pass in cycle-43021e0fd8e5; returncode=0; duration=0s; codex_work_duration=500s; artifacts=.team/runtime/cycles/viewer/cycle-43021e0fd8e5/cycle.json",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "worker completed cycle; ready for review",
+          "timestamp": "2026-03-14T01:45:13Z",
+          "to_state": "review"
+        },
+        {
+          "action": "transition",
+          "actor": "coordinator",
+          "evidence": "coordinator auto-accepted review task; last_work=pass; last_test=pass",
+          "from_state": "review",
+          "override_no_review": false,
+          "reason": "auto-accepted green review task",
+          "timestamp": "2026-03-14T05:26:26Z",
+          "to_state": "done"
+        }
+      ],
+      "id": "TASK-0009",
+      "intake": {
+        "priority": "high",
+        "reason": "granular v5 backlog",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding"
+      },
+      "last_push_result": {
+        "reason": "no push command configured in MVP",
+        "status": "skipped"
+      },
+      "last_test_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/viewer/cycle-43021e0fd8e5",
+          "cycle_manifest_path": ".team/runtime/cycles/viewer/cycle-43021e0fd8e5/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-viewer.log",
+          "metadata_path": ".team/runtime/cycles/viewer/cycle-43021e0fd8e5/test.json",
+          "phase": "test",
+          "stdin_path": null,
+          "transcript_path": ".team/runtime/cycles/viewer/cycle-43021e0fd8e5/test.log"
+        },
+        "command": "bash scripts/qa/role_gate.sh viewer",
+        "duration_seconds": 0,
+        "output_tail": "",
+        "returncode": 0,
+        "status": "pass",
+        "work_duration_seconds": 500,
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "last_work_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/viewer/cycle-43021e0fd8e5",
+          "cycle_manifest_path": ".team/runtime/cycles/viewer/cycle-43021e0fd8e5/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-viewer.log",
+          "metadata_path": ".team/runtime/cycles/viewer/cycle-43021e0fd8e5/work.json",
+          "phase": "work",
+          "stdin_path": ".team/runtime/cycles/viewer/cycle-43021e0fd8e5/work.stdin.txt",
+          "transcript_path": ".team/runtime/cycles/viewer/cycle-43021e0fd8e5/work.log"
+        },
+        "command": "codex -a never exec --skip-git-repo-check --sandbox danger-full-access --cd /home/therealpananon/gatt-v5 -",
+        "duration_seconds": 500,
+        "output_tail": "              ? compactText(`${laneStatus} lane | ${lane.role_task_status_text}`, 60)\n\ntokens used\n203,822\nInspected the live viewer and the current snapshot bundle. The highest-value gap was that parked on-demand lanes were visible in detailed lane health but collapsed to plain `idle` in quick-scan summaries, which makes \u201cworker intentionally parked\u201d easy to miss. I fixed that by preserving the process qualifier in the role progress summary (`idle (parked)`, `blocked (parked)`, etc.) and by adding `Info` counts to the attention summary so parked lanes remain visible in the top scan. I left the timeline/status-lane label as `idle` because the documented status model intentionally treats parked as a subtype of idle.\n\nFiles changed:\n- [activity_viewer.html](/home/therealpananon/gatt-v5/.team/harness/src/agent_team_harness/assets/activity_viewer.html#L1292) adds `laneStatusSummaryLabel`, wires it into Role Task Progress, and adds `Info` to the attention summary at [activity_viewer.html](/home/therealpananon/gatt-v5/.team/harness/src/agent_team_harness/assets/activity_viewer.html#L1680) and [activity_viewer.html](/home/therealpananon/gatt-v5/.team/harness/src/agent_team_harness/assets/activity_viewer.html#L1935).\n- [ACTIVITY_VIEWER.md](/home/therealpananon/gatt-v5/.team/harness/src/agent_team_harness/assets/ACTIVITY_VIEWER.md#L135) documents the new parked-lane summary behavior.\n- [activity_viewer.html](/home/therealpananon/gatt-v5/.team/viewer-web/activity_viewer.html#L1292) was regenerated from the source asset; `./teamctl viewer-web --generate-only` also refreshed `.team/logs/activity_{events,summary,snapshot}.*`.\n\nChecks run:\n- `./teamctl viewer-web --generate-only`\n- `bash scripts/qa/role_gate.sh viewer`\n- Parsed the inline JS in both source and generated viewer HTML with Node to catch syntax errors.\n- Headless Playwright CLI snapshot of the live page confirmed the rendered attention summary now includes `Info` and the Role Task Progress row shows `idle (parked)`.\n",
+        "returncode": 0,
+        "status": "pass",
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "review_evidence": [
+        "test gate pass in cycle-43021e0fd8e5; returncode=0; duration=0s; codex_work_duration=500s; artifacts=.team/runtime/cycles/viewer/cycle-43021e0fd8e5/cycle.json",
+        "coordinator auto-accepted review task; last_work=pass; last_test=pass"
+      ],
+      "role": "viewer",
+      "state": "done",
+      "title": "Inspect viewer lane summaries for on-demand-worker gaps",
+      "updated_at": "2026-03-14T05:26:26Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": null,
+      "created_at": "2026-03-14T01:27:17Z",
+      "description": "After the initial viewer inspection, implement one focused Activity Viewer improvement that makes worker lifecycle or active-task state clearer for the operator.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:27:17Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-14T05:26:26Z",
+          "to_role": "viewer"
+        },
+        {
+          "action": "transition",
+          "actor": "viewer",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T05:26:29Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Locate viewer components, task data flow, and any current tests so I can choose one focused improvement with the highest operator value.",
+          "phase": "work",
+          "summary": "Starting TASK-0010 by inspecting the Activity Viewer code, current planning state, and existing viewer/task status cues.",
+          "timestamp": "2026-03-14T05:27:01Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Inspect the viewer app structure and current task/worker status presentation to pick the highest-value cue improvement.",
+          "phase": "work",
+          "summary": "Harness state is healthy and the planning store already contains active project work, so this task can proceed without fresh-project onboarding.",
+          "timestamp": "2026-03-14T05:27:09Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Read the viewer implementation, identify where worker/task state is rendered, and then patch one targeted UI/data improvement.",
+          "phase": "work",
+          "summary": "The viewer lives under `.team/viewer-web`; there is no git metadata here, so I\u2019ll work directly against the workspace files and verify with local checks.",
+          "timestamp": "2026-03-14T05:27:15Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Inspect snapshot producers/fixtures, decide the highest-value lifecycle cue, then patch the viewer and add or update verification.",
+          "phase": "work",
+          "summary": "The viewer is a single static HTML app. I\u2019ve isolated the lane/task rendering logic and am now checking the snapshot schema and existing viewer tests so the...",
+          "timestamp": "2026-03-14T05:27:37Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Read the Playwright skill instructions, patch the viewer asset/docs, then validate the rendered result in a browser against live snapshot data.",
+          "phase": "work",
+          "summary": "I\u2019ve confirmed the viewer already exposes lifecycle metadata in the snapshot, but the live lane table still buries it inside a dense status cell. I\u2019m switchi...",
+          "timestamp": "2026-03-14T05:28:40Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Patch the HTML asset and docs, then regenerate/sync the served viewer page before browser validation.",
+          "phase": "work",
+          "summary": "The change is narrowed: I\u2019m adding one explicit lifecycle/active-task cue in the live lane table so operators can see why a worker exists, what task it is ho...",
+          "timestamp": "2026-03-14T05:29:36Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Finish the HTML/JS patch, update the viewer notes, and regenerate the served page from the source asset.",
+          "phase": "work",
+          "summary": "Editing the viewer asset now. The live lane table is being split so runtime status stays compact while a new lifecycle/active-task column explains spawn/park...",
+          "timestamp": "2026-03-14T05:31:23Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Patch the lane table/header/helpers with exact context, then sync the generated page and continue validation.",
+          "phase": "work",
+          "summary": "The first patch missed one refresh-error context block. I\u2019m re-reading the exact table/render sections and will apply a tighter patch against the current asset.",
+          "timestamp": "2026-03-14T05:32:27Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Sync the generated page, inspect the rendered table with Playwright, and run the existing viewer role gate plus a targeted HTML sanity check.",
+          "phase": "work",
+          "summary": "The source viewer asset and viewer notes are patched. Next I\u2019m regenerating the served `.team/viewer-web` copy and then validating both the live snapshot ren...",
+          "timestamp": "2026-03-14T05:33:37Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Verify `npx`, open the local viewer page, confirm the new lifecycle column renders against live data, then inject a parked-lane snapshot to validate the on-d...",
+          "phase": "work",
+          "summary": "The generated viewer page is synced. I\u2019m moving into browser verification now and using the Playwright skill because this task needs an actual rendered UI ch...",
+          "timestamp": "2026-03-14T05:33:53Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Install the Playwright browser, open the local viewer page, and verify the new lifecycle column with live plus synthetic data.",
+          "phase": "work",
+          "summary": "Browser validation hit a missing Playwright browser binary. I\u2019m installing the required browser once, then I\u2019ll rerun the viewer checks against the rendered...",
+          "timestamp": "2026-03-14T05:34:45Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Install the browser with the local Playwright toolchain and resume the rendered-page validation.",
+          "phase": "work",
+          "summary": "`npx` is present, but the wrapper could not launch because no Playwright browser was installed locally. The default CLI install path tried to elevate to root...",
+          "timestamp": "2026-03-14T05:35:08Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Run the remaining sanity checks: browser console, screenshot artifact, and the existing viewer role gate.",
+          "phase": "work",
+          "summary": "Rendered validation is working. The live snapshot now shows the new lifecycle column surfacing parked idle lanes, a parked blocked lane, and the active viewe...",
+          "timestamp": "2026-03-14T05:36:26Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Tear down the temporary validation sessions, capture the changed files/checks, and prepare the concise task summary.",
+          "phase": "work",
+          "summary": "Verification is green: the rendered viewer shows the new lifecycle/active-task cue, the browser console is clean, and the viewer role gate still passes.",
+          "timestamp": "2026-03-14T05:36:47Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Capture line references for the viewer asset/docs and then emit the final summary of files changed and checks run.",
+          "phase": "work",
+          "summary": "All verification work is complete. I\u2019m collecting exact file references and the final check list now so the task can close with a concise operator-facing sum...",
+          "timestamp": "2026-03-14T05:37:12Z"
+        },
+        {
+          "action": "transition",
+          "actor": "viewer",
+          "evidence": "test gate pass in cycle-1a03165d15fa; returncode=0; duration=0s; codex_work_duration=670s; artifacts=.team/runtime/cycles/viewer/cycle-1a03165d15fa/cycle.json",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "worker completed cycle; ready for review",
+          "timestamp": "2026-03-14T05:37:40Z",
+          "to_state": "review"
+        },
+        {
+          "action": "transition",
+          "actor": "coordinator",
+          "evidence": "coordinator auto-accepted review task; last_work=pass; last_test=pass",
+          "from_state": "review",
+          "override_no_review": false,
+          "reason": "auto-accepted green review task",
+          "timestamp": "2026-03-14T05:37:42Z",
+          "to_state": "done"
+        }
+      ],
+      "id": "TASK-0010",
+      "intake": {
+        "priority": "normal",
+        "reason": "granular v5 backlog",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding"
+      },
+      "last_progress_checkin": {
+        "kind": "progress",
+        "next_step": "Capture line references for the viewer asset/docs and then emit the final summary of files changed and checks run.",
+        "phase": "work",
+        "source": "stdout_marker",
+        "summary": "All verification work is complete. I\u2019m collecting exact file references and the final check list now so the task can close with a concise operator-facing sum...",
+        "timestamp": "2026-03-14T05:37:12Z"
+      },
+      "last_push_result": {
+        "reason": "no push command configured in MVP",
+        "status": "skipped"
+      },
+      "last_test_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/viewer/cycle-1a03165d15fa",
+          "cycle_manifest_path": ".team/runtime/cycles/viewer/cycle-1a03165d15fa/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-viewer.log",
+          "metadata_path": ".team/runtime/cycles/viewer/cycle-1a03165d15fa/test.json",
+          "phase": "test",
+          "stdin_path": null,
+          "transcript_path": ".team/runtime/cycles/viewer/cycle-1a03165d15fa/test.log"
+        },
+        "command": "bash scripts/qa/role_gate.sh viewer",
+        "duration_seconds": 0,
+        "output_tail": "",
+        "returncode": 0,
+        "status": "pass",
+        "work_duration_seconds": 670,
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "last_work_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/viewer/cycle-1a03165d15fa",
+          "cycle_manifest_path": ".team/runtime/cycles/viewer/cycle-1a03165d15fa/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-viewer.log",
+          "metadata_path": ".team/runtime/cycles/viewer/cycle-1a03165d15fa/work.json",
+          "phase": "work",
+          "stdin_path": ".team/runtime/cycles/viewer/cycle-1a03165d15fa/work.stdin.txt",
+          "transcript_path": ".team/runtime/cycles/viewer/cycle-1a03165d15fa/work.log"
+        },
+        "command": "codex -a never exec --skip-git-repo-check --sandbox danger-full-access --cd /home/therealpananon/gatt-v5 -",
+        "duration_seconds": 670,
+        "output_tail": "     blockedWorkSummaryEl.innerHTML = `<span class=\"queue-stat\">Unable to refresh blocked work: ${escapeHtml(err)}</span>`;\n\ntokens used\n305,144\nImplemented a focused viewer improvement: the Live Lane Health table now has a dedicated `Lifecycle / Active Task` column that separates runtime status from worker-lifecycle context. It shows whether a lane was spawned or parked, why that happened, what task it is holding, open-cycle age, the latest coordinator hold/assignment decision, and per-role backlog state. I assumed the existing snapshot lifecycle fields were already the canonical source, so this stayed UI-only.\n\n**Files**\n- Source viewer asset: [activity_viewer.html](/home/therealpananon/gatt-v5/.team/harness/src/agent_team_harness/assets/activity_viewer.html#L601), helper/render logic at [activity_viewer.html](/home/therealpananon/gatt-v5/.team/harness/src/agent_team_harness/assets/activity_viewer.html#L1322) and [activity_viewer.html](/home/therealpananon/gatt-v5/.team/harness/src/agent_team_harness/assets/activity_viewer.html#L2218)\n- Viewer docs: [ACTIVITY_VIEWER.md](/home/therealpananon/gatt-v5/.team/harness/src/agent_team_harness/assets/ACTIVITY_VIEWER.md#L152)\n- Regenerated served page: [activity_viewer.html](/home/therealpananon/gatt-v5/.team/viewer-web/activity_viewer.html#L601)\n\n**Checks**\n- `PYTHONPATH=.team/harness/src python3 -m agent_team_harness.cli viewer-web --generate-only`\n- `bash scripts/qa/role_gate.sh viewer`\n- `python3 -m compileall .team/harness/src`\n- Playwright wrapper validation against the rendered viewer page:\n  - snapshot: [page-2026-03-14T05-36-07-347Z.yml](/home/therealpananon/gatt-v5/.playwright-cli/page-2026-03-14T05-36-07-347Z.yml)\n  - screenshot: [page-2026-03-14T05-36-27-579Z.png](/home/therealpananon/gatt-v5/.playwright-cli/page-2026-03-14T05-36-27-579Z.png)\n  - console log: [console-2026-03-14T05-36-27-617Z.log](/home/therealpananon/gatt-v5/.playwright-cli/console-2026-03-14T05-36-27-617Z.log) with `0` errors and `0` warnings\n",
+        "returncode": 0,
+        "status": "pass",
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "recent_progress_checkins": [
+        {
+          "kind": "progress",
+          "next_step": "Verify `npx`, open the local viewer page, confirm the new lifecycle column renders against live data, then inject a parked-lane snapshot to validate the on-d...",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "The generated viewer page is synced. I\u2019m moving into browser verification now and using the Playwright skill because this task needs an actual rendered UI ch...",
+          "timestamp": "2026-03-14T05:33:53Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Install the Playwright browser, open the local viewer page, and verify the new lifecycle column with live plus synthetic data.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Browser validation hit a missing Playwright browser binary. I\u2019m installing the required browser once, then I\u2019ll rerun the viewer checks against the rendered...",
+          "timestamp": "2026-03-14T05:34:45Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Install the browser with the local Playwright toolchain and resume the rendered-page validation.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "`npx` is present, but the wrapper could not launch because no Playwright browser was installed locally. The default CLI install path tried to elevate to root...",
+          "timestamp": "2026-03-14T05:35:08Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Run the remaining sanity checks: browser console, screenshot artifact, and the existing viewer role gate.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Rendered validation is working. The live snapshot now shows the new lifecycle column surfacing parked idle lanes, a parked blocked lane, and the active viewe...",
+          "timestamp": "2026-03-14T05:36:26Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Tear down the temporary validation sessions, capture the changed files/checks, and prepare the concise task summary.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Verification is green: the rendered viewer shows the new lifecycle/active-task cue, the browser console is clean, and the viewer role gate still passes.",
+          "timestamp": "2026-03-14T05:36:47Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Capture line references for the viewer asset/docs and then emit the final summary of files changed and checks run.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "All verification work is complete. I\u2019m collecting exact file references and the final check list now so the task can close with a concise operator-facing sum...",
+          "timestamp": "2026-03-14T05:37:12Z"
+        }
+      ],
+      "review_evidence": [
+        "test gate pass in cycle-1a03165d15fa; returncode=0; duration=0s; codex_work_duration=670s; artifacts=.team/runtime/cycles/viewer/cycle-1a03165d15fa/cycle.json",
+        "coordinator auto-accepted review task; last_work=pass; last_test=pass"
+      ],
+      "role": "viewer",
+      "state": "done",
+      "title": "Improve the highest-value on-demand viewer cue",
+      "updated_at": "2026-03-14T05:37:42Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": null,
+      "created_at": "2026-03-14T01:27:21Z",
+      "description": "Catalog the extractable art and data assets in /home/therealpananon/capture-the-flag and choose the specific subset worth importing into the fresh v5 game.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:27:21Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-14T01:28:04Z",
+          "to_role": "gameplay"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T01:28:07Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "codex work failed (timeout)",
+          "timestamp": "2026-03-14T01:31:45Z",
+          "to_state": "blocked"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "blocked",
+          "override_no_review": false,
+          "reason": "retry after increasing cycle timeout",
+          "timestamp": "2026-03-14T01:36:50Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "operator",
+          "from_role": null,
+          "reason": "retry after increasing cycle timeout",
+          "timestamp": "2026-03-14T01:36:50Z",
+          "to_role": "gameplay"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T01:36:52Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "evidence": "test gate pass in cycle-5150c12ffc15; returncode=0; duration=0s; codex_work_duration=556s; artifacts=.team/runtime/cycles/gameplay/cycle-5150c12ffc15/cycle.json",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "worker completed cycle; ready for review",
+          "timestamp": "2026-03-14T01:46:09Z",
+          "to_state": "review"
+        },
+        {
+          "action": "transition",
+          "actor": "coordinator",
+          "evidence": "coordinator auto-accepted review task; last_work=pass; last_test=pass",
+          "from_state": "review",
+          "override_no_review": false,
+          "reason": "auto-accepted green review task",
+          "timestamp": "2026-03-14T05:26:26Z",
+          "to_state": "done"
+        }
+      ],
+      "id": "TASK-0011",
+      "intake": {
+        "priority": "high",
+        "reason": "granular v5 backlog",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding"
+      },
+      "last_push_result": {
+        "reason": "no push command configured in MVP",
+        "status": "skipped"
+      },
+      "last_test_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/gameplay/cycle-5150c12ffc15",
+          "cycle_manifest_path": ".team/runtime/cycles/gameplay/cycle-5150c12ffc15/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-gameplay.log",
+          "metadata_path": ".team/runtime/cycles/gameplay/cycle-5150c12ffc15/test.json",
+          "phase": "test",
+          "stdin_path": null,
+          "transcript_path": ".team/runtime/cycles/gameplay/cycle-5150c12ffc15/test.log"
+        },
+        "command": "bash scripts/qa/role_gate.sh gameplay",
+        "duration_seconds": 0,
+        "output_tail": "",
+        "returncode": 0,
+        "status": "pass",
+        "work_duration_seconds": 556,
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "last_work_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/gameplay/cycle-5150c12ffc15",
+          "cycle_manifest_path": ".team/runtime/cycles/gameplay/cycle-5150c12ffc15/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-gameplay.log",
+          "metadata_path": ".team/runtime/cycles/gameplay/cycle-5150c12ffc15/work.json",
+          "phase": "work",
+          "stdin_path": ".team/runtime/cycles/gameplay/cycle-5150c12ffc15/work.stdin.txt",
+          "transcript_path": ".team/runtime/cycles/gameplay/cycle-5150c12ffc15/work.log"
+        },
+        "command": "codex -a never exec --skip-git-repo-check --sandbox danger-full-access --cd /home/therealpananon/gatt-v5 -",
+        "duration_seconds": 556,
+        "output_tail": "ts/gameplay/catalog_capture_the_flag_assets.py --output \"$TMP_MANIFEST\"\n+diff -u \"$MANIFEST\" \"$TMP_MANIFEST\"\n+python3 -m json.tool \"$MANIFEST\" >/dev/null\n+test -f \"$DOC\"\n\ntokens used\n85,525\nAdded a reproducible legacy-asset inventory flow in [scripts/gameplay/catalog_capture_the_flag_assets.py](/home/therealpananon/gatt-v5/scripts/gameplay/catalog_capture_the_flag_assets.py#L1), generated the checked-in manifest at [docs/gameplay/capture-the-flag-asset-manifest.json](/home/therealpananon/gatt-v5/docs/gameplay/capture-the-flag-asset-manifest.json), and documented the import decision in [docs/gameplay/capture-the-flag-asset-inventory.md](/home/therealpananon/gatt-v5/docs/gameplay/capture-the-flag-asset-inventory.md#L1). The recommended first-pass subset is `capture-alpha.png`, `title.png`, `title-banner.png`, `WOODRDS1.MAP`, `MERCED2.MAP`, and `HW2.MAP`; those three maps cover `71/71` unique shareware raw terrain codes, so `BARREN4.MAP` is deferred as redundant. I also added a gameplay gate in [scripts/qa/gameplay_gate.sh](/home/therealpananon/gatt-v5/scripts/qa/gameplay_gate.sh#L1) and linked the new references from [README.md](/home/therealpananon/gatt-v5/README.md#L35).\n\nFiles changed: [scripts/gameplay/catalog_capture_the_flag_assets.py](/home/therealpananon/gatt-v5/scripts/gameplay/catalog_capture_the_flag_assets.py#L1), [docs/gameplay/capture-the-flag-asset-manifest.json](/home/therealpananon/gatt-v5/docs/gameplay/capture-the-flag-asset-manifest.json), [docs/gameplay/capture-the-flag-asset-inventory.md](/home/therealpananon/gatt-v5/docs/gameplay/capture-the-flag-asset-inventory.md#L1), [scripts/qa/gameplay_gate.sh](/home/therealpananon/gatt-v5/scripts/qa/gameplay_gate.sh#L1), [README.md](/home/therealpananon/gatt-v5/README.md#L35).\n\nChecks run:\n- `python3 -m py_compile scripts/gameplay/catalog_capture_the_flag_assets.py`\n- `python3 scripts/gameplay/catalog_capture_the_flag_assets.py`\n- `bash scripts/qa/gameplay_gate.sh`\n- `bash scripts/qa/role_gate.sh gameplay`\n",
+        "returncode": 0,
+        "status": "pass",
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "review_evidence": [
+        "test gate pass in cycle-5150c12ffc15; returncode=0; duration=0s; codex_work_duration=556s; artifacts=.team/runtime/cycles/gameplay/cycle-5150c12ffc15/cycle.json",
+        "coordinator auto-accepted review task; last_work=pass; last_test=pass"
+      ],
+      "role": "gameplay",
+      "state": "done",
+      "title": "Inventory reusable capture-the-flag assets for v5",
+      "updated_at": "2026-03-14T05:26:26Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": null,
+      "created_at": "2026-03-14T01:27:28Z",
+      "description": "Define the first playable v5 game slice: objective, board structure, controls, turn flow, movement rules, capture condition, win/reset loop, and visual scope.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:27:28Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-14T05:26:26Z",
+          "to_role": "gameplay"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T05:26:29Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Inspect the workspace for existing game docs, planning artifacts, and any spec/template files to extend.",
+          "phase": "work",
+          "summary": "Starting TASK-0012 to define the first playable v5 game slice spec and land the documentation changes in-repo.",
+          "timestamp": "2026-03-14T05:26:55Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Read the existing gameplay docs and project README to align the new spec with current scope, terminology, and QA expectations.",
+          "phase": "work",
+          "summary": "The repo has asset-inventory and smoke-test docs, but no dedicated playable v5 slice spec yet.",
+          "timestamp": "2026-03-14T05:27:04Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Extract map and asset details from the manifest, then draft the gameplay spec with explicit assumptions and a concrete first-slice ruleset.",
+          "phase": "work",
+          "summary": "Planning files confirm this task is purely about locking the first playable game slice, not implementing the game itself.",
+          "timestamp": "2026-03-14T05:27:26Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Validate the spec details and run lightweight checks: terrain-grid sanity, repo health via teamctl doctor, and diff hygiene.",
+          "phase": "work",
+          "summary": "The first playable slice spec is now checked in as a dedicated gameplay doc and linked from the README.",
+          "timestamp": "2026-03-14T05:32:59Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Summarize the changed files and the checks that passed, including why the gameplay smoke gate was not part of this task.",
+          "phase": "work",
+          "summary": "TASK-0012 is complete: the repo now has a concrete v5 playable-slice spec with board layout, turn rules, controls, win loop, visual scope, and QA hooks.",
+          "timestamp": "2026-03-14T05:34:04Z"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "test gate failed (fail)",
+          "timestamp": "2026-03-14T05:34:35Z",
+          "to_state": "blocked"
+        },
+        {
+          "action": "set_verification_profile",
+          "actor": "operator",
+          "from_profile": "role_default",
+          "timestamp": "2026-03-14T06:33:28Z",
+          "to_profile": "gameplay_spec"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "blocked",
+          "override_no_review": false,
+          "reason": "rerun gameplay spec task under task-aware verification profile",
+          "timestamp": "2026-03-14T06:36:18Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "operator",
+          "from_role": null,
+          "reason": "rerun gameplay spec task under task-aware verification profile",
+          "timestamp": "2026-03-14T06:36:18Z",
+          "to_role": "gameplay"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T06:36:21Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Inspect the current planning, docs, and verification hooks to find where the slice spec belongs and what the targeted check expects.",
+          "phase": "work",
+          "summary": "Starting TASK-0012 to define the first playable v5 game slice spec and verify the gameplay_spec path.",
+          "timestamp": "2026-03-14T06:36:46Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Re-run the gameplay_spec verification path, including the harness role gate entrypoint, to confirm the updated spec still passes.",
+          "phase": "work",
+          "summary": "Clarified the slice spec with deterministic UI-state, turn-start selection, overlay input lockout, and no-op invalid input rules so later gameplay tasks have...",
+          "timestamp": "2026-03-14T06:38:30Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Close the task with the file changed and the checks run for TASK-0012.",
+          "phase": "work",
+          "summary": "The updated slice spec passes both the direct gameplay_spec gate and the gameplay role gate entrypoint, with deterministic turn/UI behavior clarified for dow...",
+          "timestamp": "2026-03-14T06:38:40Z"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "evidence": "test gate pass in cycle-0e66d124cb22; returncode=0; duration=0s; codex_work_duration=153s; artifacts=.team/runtime/cycles/gameplay/cycle-0e66d124cb22/cycle.json",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "worker completed cycle; ready for review",
+          "timestamp": "2026-03-14T06:38:55Z",
+          "to_state": "review"
+        },
+        {
+          "action": "transition",
+          "actor": "reviewer",
+          "evidence": "agent review via TASK-0019: Approved: docs/gameplay/v5-game-slice-spec.md stays within scope and fully defines the requested first playable slice, including objective, board, controls, turn flow, movement, capture, win/reset loop, visual scope, and QA hooks. Parent evidence is coherent with the gameplay_spec gate, and both python3 scripts/qa/gameplay_gate.py --profile gameplay_spec and the gameplay role gate re-passed during review.",
+          "from_state": "review",
+          "override_no_review": false,
+          "reason": "agent review approved task",
+          "timestamp": "2026-03-14T06:40:32Z",
+          "to_state": "done"
+        }
+      ],
+      "id": "TASK-0012",
+      "intake": {
+        "priority": "high",
+        "reason": "granular v5 backlog",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding",
+        "verification_profile": "gameplay_spec"
+      },
+      "last_progress_checkin": {
+        "kind": "progress",
+        "next_step": "Close the task with the file changed and the checks run for TASK-0012.",
+        "phase": "work",
+        "source": "stdout_marker",
+        "summary": "The updated slice spec passes both the direct gameplay_spec gate and the gameplay role gate entrypoint, with deterministic turn/UI behavior clarified for dow...",
+        "timestamp": "2026-03-14T06:38:40Z"
+      },
+      "last_push_result": {
+        "reason": "no push command configured in MVP",
+        "status": "skipped"
+      },
+      "last_test_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/gameplay/cycle-0e66d124cb22",
+          "cycle_manifest_path": ".team/runtime/cycles/gameplay/cycle-0e66d124cb22/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-gameplay.log",
+          "metadata_path": ".team/runtime/cycles/gameplay/cycle-0e66d124cb22/test.json",
+          "phase": "test",
+          "stdin_path": null,
+          "transcript_path": ".team/runtime/cycles/gameplay/cycle-0e66d124cb22/test.log"
+        },
+        "command": "bash scripts/qa/role_gate.sh gameplay",
+        "duration_seconds": 0,
+        "output_tail": "[gameplay-gate] profile=gameplay_spec task=TASK-0012 title=Write the v5 game slice spec\n[gameplay-gate] running gameplay_spec checks\n[gameplay-gate] gameplay_spec checks passed\n",
+        "returncode": 0,
+        "status": "pass",
+        "work_duration_seconds": 153,
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "last_work_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/gameplay/cycle-0e66d124cb22",
+          "cycle_manifest_path": ".team/runtime/cycles/gameplay/cycle-0e66d124cb22/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-gameplay.log",
+          "metadata_path": ".team/runtime/cycles/gameplay/cycle-0e66d124cb22/work.json",
+          "phase": "work",
+          "stdin_path": ".team/runtime/cycles/gameplay/cycle-0e66d124cb22/work.stdin.txt",
+          "transcript_path": ".team/runtime/cycles/gameplay/cycle-0e66d124cb22/work.log"
+        },
+        "command": "codex -a never exec --skip-git-repo-check --sandbox danger-full-access --cd /home/therealpananon/gatt-v5 -",
+        "duration_seconds": 153,
+        "output_tail": "ff mode fully obscures the board state and disables all unit interaction until `Continue` is pressed.\n+- Victory mode freezes board state, preserves the final unit positions, and disables movement until `Play Again` or `Back to Title`.\n+- `Tab` cycles through the active side's units with remaining move points in reading order, wrapping when needed.\n+\n ## Visual Scope\n \n - Use `assets/legacy/ui/title-banner.png` for the title screen, turn handoff overlay, and victory header once the import task lands.\n@@ -132,11 +144,13 @@\n - `render_game_to_text()` should include at least:\n   - `mode`\n   - `turn`\n+  - `activeTeam`\n   - `winner`\n   - `selectedUnitId`\n   - unit positions and remaining move points\n   - flag positions\n   - whether a winning capture is currently reachable for the selected unit\n+- The `mode` field should use the exact literals defined in `Deterministic UI State` so the smoke runner can assert state transitions without UI scraping.\n \n ## Deferred from Slice 1\n \n\ntokens used\n33,872\nUpdated [docs/gameplay/v5-game-slice-spec.md](/home/therealpananon/gatt-v5/docs/gameplay/v5-game-slice-spec.md#L72) to tighten the first playable slice contract. The spec already covered the board, controls, turn flow, capture, win/reset loop, and visual scope; this pass made the downstream implementation and smoke expectations more explicit by locking overlay input suspension, no preselected unit at turn start, same-turn reuse of leftover move points, illegal-input no-op behavior, deterministic `mode` values, `Tab` cycling order, and the `activeTeam`/exact `mode` requirements for `render_game_to_text()`.\n\nFiles changed:\n- [docs/gameplay/v5-game-slice-spec.md](/home/therealpananon/gatt-v5/docs/gameplay/v5-game-slice-spec.md#L72)\n\nChecks run:\n- `python3 scripts/qa/gameplay_gate.py --profile gameplay_spec`\n- `GATT_TASK_ID=TASK-0012 GATT_TASK_TITLE='Write the v5 game slice spec' GATT_TASK_VERIFICATION_PROFILE=gameplay_spec bash scripts/qa/role_gate.sh gameplay`\n- `./teamctl doctor`\n",
+        "returncode": 0,
+        "status": "pass",
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "recent_progress_checkins": [
+        {
+          "kind": "progress",
+          "next_step": "Extract map and asset details from the manifest, then draft the gameplay spec with explicit assumptions and a concrete first-slice ruleset.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Planning files confirm this task is purely about locking the first playable game slice, not implementing the game itself.",
+          "timestamp": "2026-03-14T05:27:26Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Validate the spec details and run lightweight checks: terrain-grid sanity, repo health via teamctl doctor, and diff hygiene.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "The first playable slice spec is now checked in as a dedicated gameplay doc and linked from the README.",
+          "timestamp": "2026-03-14T05:32:59Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Summarize the changed files and the checks that passed, including why the gameplay smoke gate was not part of this task.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "TASK-0012 is complete: the repo now has a concrete v5 playable-slice spec with board layout, turn rules, controls, win loop, visual scope, and QA hooks.",
+          "timestamp": "2026-03-14T05:34:04Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Inspect the current planning, docs, and verification hooks to find where the slice spec belongs and what the targeted check expects.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Starting TASK-0012 to define the first playable v5 game slice spec and verify the gameplay_spec path.",
+          "timestamp": "2026-03-14T06:36:46Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Re-run the gameplay_spec verification path, including the harness role gate entrypoint, to confirm the updated spec still passes.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Clarified the slice spec with deterministic UI-state, turn-start selection, overlay input lockout, and no-op invalid input rules so later gameplay tasks have...",
+          "timestamp": "2026-03-14T06:38:30Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Close the task with the file changed and the checks run for TASK-0012.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "The updated slice spec passes both the direct gameplay_spec gate and the gameplay role gate entrypoint, with deterministic turn/UI behavior clarified for dow...",
+          "timestamp": "2026-03-14T06:38:40Z"
+        }
+      ],
+      "review_evidence": [
+        "test gate pass in cycle-0e66d124cb22; returncode=0; duration=0s; codex_work_duration=153s; artifacts=.team/runtime/cycles/gameplay/cycle-0e66d124cb22/cycle.json",
+        "agent review via TASK-0019: Approved: docs/gameplay/v5-game-slice-spec.md stays within scope and fully defines the requested first playable slice, including objective, board, controls, turn flow, movement, capture, win/reset loop, visual scope, and QA hooks. Parent evidence is coherent with the gameplay_spec gate, and both python3 scripts/qa/gameplay_gate.py --profile gameplay_spec and the gameplay role gate re-passed during review."
+      ],
+      "role": "gameplay",
+      "state": "done",
+      "title": "Write the v5 game slice spec",
+      "updated_at": "2026-03-14T06:40:32Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": null,
+      "created_at": "2026-03-14T01:27:33Z",
+      "description": "Create the initial browser-first project structure in gatt-v5, including a runnable app shell and a path for loading imported legacy assets.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:27:33Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "set_verification_profile",
+          "actor": "operator",
+          "from_profile": "role_default",
+          "timestamp": "2026-03-14T06:33:29Z",
+          "to_profile": "gameplay_scaffold"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-14T06:38:55Z",
+          "to_role": "gameplay"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T06:38:56Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Read the relevant skill instructions and examine project files that control the app shell, tooling, and targeted checks.",
+          "phase": "work",
+          "summary": "Starting TASK-0013 for the gameplay lane: I\u2019m inspecting the current repo, scaffold state, and verification hooks for a browser-first game app plus legacy as...",
+          "timestamp": "2026-03-14T06:39:27Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Read the QA gate, existing gameplay smoke fixture, and top-level docs so I can scaffold the app to satisfy the gameplay_scaffold verification path without co...",
+          "phase": "work",
+          "summary": "The workspace is very minimal: there is no existing browser app scaffold or Node package yet, only QA scripts and a capture-the-flag asset catalog helper.",
+          "timestamp": "2026-03-14T06:39:39Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Tighten the scaffold for smoke stability, import the recommended legacy assets into assets/legacy, and run the gameplay_scaffold verification loop with artif...",
+          "phase": "work",
+          "summary": "The core scaffold is in place: browser entrypoint, fixed board shell, deterministic smoke hooks, and the asset importer script are all added.",
+          "timestamp": "2026-03-14T06:48:06Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Inspect the smoke artifacts, then run the lightweight browser interaction loop from the web-game skill for an extra manual sanity pass.",
+          "phase": "work",
+          "summary": "The gameplay_scaffold gate is now green after one smoke-driven CSS fix. I\u2019m reviewing the produced screenshot and state snapshots to verify the shell actuall...",
+          "timestamp": "2026-03-14T06:49:33Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Append the completed verification details to progress.md and prepare the final task handoff.",
+          "phase": "work",
+          "summary": "All task-targeted checks are green, including the real role gate path. I\u2019m writing the final progress note and then I\u2019ll summarize the scaffold files, import...",
+          "timestamp": "2026-03-14T06:51:34Z"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "evidence": "test gate pass in cycle-47ad6cf2438d; returncode=0; duration=4s; codex_work_duration=802s; artifacts=.team/runtime/cycles/gameplay/cycle-47ad6cf2438d/cycle.json",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "worker completed cycle; ready for review",
+          "timestamp": "2026-03-14T06:52:23Z",
+          "to_state": "review"
+        },
+        {
+          "action": "transition",
+          "actor": "reviewer",
+          "evidence": "agent review via TASK-0020: Reviewed cycle-47ad6cf2438d and the delivered scaffold files. Re-ran py_compile, import_legacy_assets.py --dry-run, and GATT_TASK_VERIFICATION_PROFILE=gameplay_scaffold bash scripts/qa/role_gate.sh gameplay successfully. Smoke state/screenshot confirm the title-to-turn browser shell with imported legacy assets, selectors, QA hooks, and scope-aligned docs is in place.",
+          "from_state": "review",
+          "override_no_review": false,
+          "reason": "agent review approved task",
+          "timestamp": "2026-03-14T06:55:16Z",
+          "to_state": "done"
+        }
+      ],
+      "id": "TASK-0013",
+      "intake": {
+        "priority": "high",
+        "reason": "granular v5 backlog",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding",
+        "verification_profile": "gameplay_scaffold"
+      },
+      "last_progress_checkin": {
+        "kind": "progress",
+        "next_step": "Append the completed verification details to progress.md and prepare the final task handoff.",
+        "phase": "work",
+        "source": "stdout_marker",
+        "summary": "All task-targeted checks are green, including the real role gate path. I\u2019m writing the final progress note and then I\u2019ll summarize the scaffold files, import...",
+        "timestamp": "2026-03-14T06:51:34Z"
+      },
+      "last_push_result": {
+        "reason": "no push command configured in MVP",
+        "status": "skipped"
+      },
+      "last_test_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/gameplay/cycle-47ad6cf2438d",
+          "cycle_manifest_path": ".team/runtime/cycles/gameplay/cycle-47ad6cf2438d/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-gameplay.log",
+          "metadata_path": ".team/runtime/cycles/gameplay/cycle-47ad6cf2438d/test.json",
+          "phase": "test",
+          "stdin_path": null,
+          "transcript_path": ".team/runtime/cycles/gameplay/cycle-47ad6cf2438d/test.log"
+        },
+        "command": "bash scripts/qa/role_gate.sh gameplay",
+        "duration_seconds": 4,
+        "output_tail": "[gameplay-gate] profile=gameplay_scaffold task=TASK-0013 title=Scaffold the browser game app and asset pipeline\n[gameplay-gate] $ GAMEPLAY_SMOKE_CONFIG=scripts/qa/gameplay_smoke.bootstrap.config.json bash scripts/qa/gameplay_smoke.sh\ngameplay smoke passed\nconfig: scripts/qa/gameplay_smoke.bootstrap.config.json\napp: static server /home/therealpananon/gatt-v5\nartifacts: output/playwright/gameplay-smoke/2026-03-14T06-52-21-431Z\n",
+        "returncode": 0,
+        "status": "pass",
+        "work_duration_seconds": 802,
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "last_work_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/gameplay/cycle-47ad6cf2438d",
+          "cycle_manifest_path": ".team/runtime/cycles/gameplay/cycle-47ad6cf2438d/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-gameplay.log",
+          "metadata_path": ".team/runtime/cycles/gameplay/cycle-47ad6cf2438d/work.json",
+          "phase": "work",
+          "stdin_path": ".team/runtime/cycles/gameplay/cycle-47ad6cf2438d/work.stdin.txt",
+          "transcript_path": ".team/runtime/cycles/gameplay/cycle-47ad6cf2438d/work.log"
+        },
+        "command": "codex -a never exec --skip-git-repo-check --sandbox danger-full-access --cd /home/therealpananon/gatt-v5 -",
+        "duration_seconds": 802,
+        "output_tail": "art/capture-alpha.png), [assets/legacy/ui/title.png](/home/therealpananon/gatt-v5/assets/legacy/ui/title.png), [assets/legacy/ui/title-banner.png](/home/therealpananon/gatt-v5/assets/legacy/ui/title-banner.png), [assets/legacy/maps/woodrds1.map](/home/therealpananon/gatt-v5/assets/legacy/maps/woodrds1.map), [assets/legacy/maps/merced2.map](/home/therealpananon/gatt-v5/assets/legacy/maps/merced2.map), and [assets/legacy/maps/hw2.map](/home/therealpananon/gatt-v5/assets/legacy/maps/hw2.map), and wired the scaffold verification profile in [scripts/qa/gameplay_smoke.bootstrap.config.json](/home/therealpananon/gatt-v5/scripts/qa/gameplay_smoke.bootstrap.config.json). Docs were updated in [docs/gameplay/browser_game_scaffold.md](/home/therealpananon/gatt-v5/docs/gameplay/browser_game_scaffold.md), [docs/gameplay/capture-the-flag-asset-inventory.md](/home/therealpananon/gatt-v5/docs/gameplay/capture-the-flag-asset-inventory.md), [README.md](/home/therealpananon/gatt-v5/README.md), and [progress.md](/home/therealpananon/gatt-v5/progress.md). Assumption documented: map parsing and sprite extraction are deferred, but the runtime paths and shell state are now stable for later gameplay tasks.\n\nChecks run:\n- `python3 -m py_compile scripts/gameplay/import_legacy_assets.py scripts/gameplay/catalog_capture_the_flag_assets.py scripts/qa/gameplay_gate.py`\n- `python3 scripts/gameplay/import_legacy_assets.py --dry-run`\n- `python3 scripts/gameplay/import_legacy_assets.py`\n- `python3 scripts/qa/gameplay_gate.py --profile gameplay_scaffold`\n- `GATT_TASK_VERIFICATION_PROFILE=gameplay_scaffold bash scripts/qa/role_gate.sh gameplay`\n- Extra Playwright sanity pass via the web-game client; artifacts in [output/web-game/task-0013/shot-0.png](/home/therealpananon/gatt-v5/output/web-game/task-0013/shot-0.png) and [output/playwright/gameplay-smoke/2026-03-14T06-51-29-472Z/gameplay-smoke.png](/home/therealpananon/gatt-v5/output/playwright/gameplay-smoke/2026-03-14T06-51-29-472Z/gameplay-smoke.png)\n",
+        "returncode": 0,
+        "status": "pass",
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "recent_progress_checkins": [
+        {
+          "kind": "progress",
+          "next_step": "Read the relevant skill instructions and examine project files that control the app shell, tooling, and targeted checks.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Starting TASK-0013 for the gameplay lane: I\u2019m inspecting the current repo, scaffold state, and verification hooks for a browser-first game app plus legacy as...",
+          "timestamp": "2026-03-14T06:39:27Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Read the QA gate, existing gameplay smoke fixture, and top-level docs so I can scaffold the app to satisfy the gameplay_scaffold verification path without co...",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "The workspace is very minimal: there is no existing browser app scaffold or Node package yet, only QA scripts and a capture-the-flag asset catalog helper.",
+          "timestamp": "2026-03-14T06:39:39Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Tighten the scaffold for smoke stability, import the recommended legacy assets into assets/legacy, and run the gameplay_scaffold verification loop with artif...",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "The core scaffold is in place: browser entrypoint, fixed board shell, deterministic smoke hooks, and the asset importer script are all added.",
+          "timestamp": "2026-03-14T06:48:06Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Inspect the smoke artifacts, then run the lightweight browser interaction loop from the web-game skill for an extra manual sanity pass.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "The gameplay_scaffold gate is now green after one smoke-driven CSS fix. I\u2019m reviewing the produced screenshot and state snapshots to verify the shell actuall...",
+          "timestamp": "2026-03-14T06:49:33Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Append the completed verification details to progress.md and prepare the final task handoff.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "All task-targeted checks are green, including the real role gate path. I\u2019m writing the final progress note and then I\u2019ll summarize the scaffold files, import...",
+          "timestamp": "2026-03-14T06:51:34Z"
+        }
+      ],
+      "review_evidence": [
+        "test gate pass in cycle-47ad6cf2438d; returncode=0; duration=4s; codex_work_duration=802s; artifacts=.team/runtime/cycles/gameplay/cycle-47ad6cf2438d/cycle.json",
+        "agent review via TASK-0020: Reviewed cycle-47ad6cf2438d and the delivered scaffold files. Re-ran py_compile, import_legacy_assets.py --dry-run, and GATT_TASK_VERIFICATION_PROFILE=gameplay_scaffold bash scripts/qa/role_gate.sh gameplay successfully. Smoke state/screenshot confirm the title-to-turn browser shell with imported legacy assets, selectors, QA hooks, and scope-aligned docs is in place."
+      ],
+      "role": "gameplay",
+      "state": "done",
+      "title": "Scaffold the browser game app and asset pipeline",
+      "updated_at": "2026-03-14T06:55:16Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": null,
+      "created_at": "2026-03-14T01:27:37Z",
+      "description": "Use the chosen imported asset subset to render the first board scene in the browser app so v5 has a visible playfield instead of a placeholder shell.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:27:37Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "set_verification_profile",
+          "actor": "operator",
+          "from_profile": "role_default",
+          "timestamp": "2026-03-14T06:33:29Z",
+          "to_profile": "gameplay_board_render"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-14T06:52:23Z",
+          "to_role": "gameplay"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T06:52:26Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Read the web-game skill instructions and scan the project structure around the browser app",
+          "phase": "work",
+          "summary": "Inspecting the current board renderer, imported assets, and the gameplay_board_render verification target",
+          "timestamp": "2026-03-14T06:52:57Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Finalize the task summary with files changed and checks run",
+          "phase": "work",
+          "summary": "Implemented the atlas-backed board scene, added the board-render smoke profile, and verified the selected-unit acceptance path with browser artifacts",
+          "timestamp": "2026-03-14T07:04:01Z"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "evidence": "test gate pass in cycle-7cdb82eeeee7; returncode=0; duration=4s; codex_work_duration=716s; artifacts=.team/runtime/cycles/gameplay/cycle-7cdb82eeeee7/cycle.json",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "worker completed cycle; ready for review",
+          "timestamp": "2026-03-14T07:04:27Z",
+          "to_state": "review"
+        },
+        {
+          "action": "transition",
+          "actor": "reviewer",
+          "evidence": "agent review via TASK-0021: Reviewed cycle-7cdb82eeeee7 and current workspace: the board scene now renders with imported legacy atlas/title/banner assets, the smoke artifacts are coherent, and the gameplay_board_render verification path reproduced cleanly in review.",
+          "from_state": "review",
+          "override_no_review": false,
+          "reason": "agent review approved task",
+          "timestamp": "2026-03-14T07:07:10Z",
+          "to_state": "done"
+        }
+      ],
+      "id": "TASK-0014",
+      "intake": {
+        "priority": "normal",
+        "reason": "granular v5 backlog",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding",
+        "verification_profile": "gameplay_board_render"
+      },
+      "last_progress_checkin": {
+        "kind": "progress",
+        "next_step": "Finalize the task summary with files changed and checks run",
+        "phase": "work",
+        "source": "stdout_marker",
+        "summary": "Implemented the atlas-backed board scene, added the board-render smoke profile, and verified the selected-unit acceptance path with browser artifacts",
+        "timestamp": "2026-03-14T07:04:01Z"
+      },
+      "last_push_result": {
+        "reason": "no push command configured in MVP",
+        "status": "skipped"
+      },
+      "last_test_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/gameplay/cycle-7cdb82eeeee7",
+          "cycle_manifest_path": ".team/runtime/cycles/gameplay/cycle-7cdb82eeeee7/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-gameplay.log",
+          "metadata_path": ".team/runtime/cycles/gameplay/cycle-7cdb82eeeee7/test.json",
+          "phase": "test",
+          "stdin_path": null,
+          "transcript_path": ".team/runtime/cycles/gameplay/cycle-7cdb82eeeee7/test.log"
+        },
+        "command": "bash scripts/qa/role_gate.sh gameplay",
+        "duration_seconds": 4,
+        "output_tail": "[gameplay-gate] profile=gameplay_board_render task=TASK-0014 title=Render the first board scene with imported assets\n[gameplay-gate] $ GAMEPLAY_SMOKE_CONFIG=scripts/qa/gameplay_smoke.board_render.config.json bash scripts/qa/gameplay_smoke.sh\ngameplay smoke passed\nconfig: scripts/qa/gameplay_smoke.board_render.config.json\napp: static server /home/therealpananon/gatt-v5\nartifacts: output/playwright/gameplay-smoke/2026-03-14T07-04-26-073Z\n",
+        "returncode": 0,
+        "status": "pass",
+        "work_duration_seconds": 716,
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "last_work_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/gameplay/cycle-7cdb82eeeee7",
+          "cycle_manifest_path": ".team/runtime/cycles/gameplay/cycle-7cdb82eeeee7/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-gameplay.log",
+          "metadata_path": ".team/runtime/cycles/gameplay/cycle-7cdb82eeeee7/work.json",
+          "phase": "work",
+          "stdin_path": ".team/runtime/cycles/gameplay/cycle-7cdb82eeeee7/work.stdin.txt",
+          "transcript_path": ".team/runtime/cycles/gameplay/cycle-7cdb82eeeee7/work.log"
+        },
+        "command": "codex -a never exec --skip-git-repo-check --sandbox danger-full-access --cd /home/therealpananon/gatt-v5 -",
+        "duration_seconds": 716,
+        "output_tail": "ered sprite regions defined in [gameplay/src/game/legacy-atlas.js](/home/therealpananon/gatt-v5/gameplay/src/game/legacy-atlas.js), and the UI copy/layout in [gameplay/index.html](/home/therealpananon/gatt-v5/gameplay/index.html) and [gameplay/src/styles.css](/home/therealpananon/gatt-v5/gameplay/src/styles.css) was tightened so the first board scene reads as a real playfield instead of a shell. I also added stable board metadata to `render_game_to_text()` and switched the stage marker to `board-render`.\n\nFor verification, I added [scripts/qa/gameplay_smoke.board_render.config.json](/home/therealpananon/gatt-v5/scripts/qa/gameplay_smoke.board_render.config.json) so the `gameplay_board_render` profile asserts the board scene, atlas render style, and first unit selection via `Tab`. Docs/progress were updated in [docs/gameplay/browser_game_scaffold.md](/home/therealpananon/gatt-v5/docs/gameplay/browser_game_scaffold.md), [docs/qa/gameplay_smoke_contract.md](/home/therealpananon/gatt-v5/docs/qa/gameplay_smoke_contract.md), and [progress.md](/home/therealpananon/gatt-v5/progress.md). Assumption documented: terrain classes currently use representative atlas slots until exact raw-code map parsing lands.\n\nChecks run:\n- `node --check gameplay/src/main.js`\n- `node --check gameplay/src/game/legacy-atlas.js`\n- Playwright client pass against `http://127.0.0.1:4175/gameplay/index.html` with artifacts in [output/web-game/task-0014](/home/therealpananon/gatt-v5/output/web-game/task-0014)\n- `python3 scripts/qa/gameplay_gate.py --profile gameplay_board_render`\n- `GATT_TASK_VERIFICATION_PROFILE=gameplay_board_render bash scripts/qa/role_gate.sh gameplay`\n\nAcceptance smoke artifacts are in [output/playwright/gameplay-smoke/2026-03-14T07-03-12-798Z](/home/therealpananon/gatt-v5/output/playwright/gameplay-smoke/2026-03-14T07-03-12-798Z) and [output/playwright/gameplay-smoke/2026-03-14T07-03-31-528Z](/home/therealpananon/gatt-v5/output/playwright/gameplay-smoke/2026-03-14T07-03-31-528Z).\n",
+        "returncode": 0,
+        "status": "pass",
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "recent_progress_checkins": [
+        {
+          "kind": "progress",
+          "next_step": "Read the web-game skill instructions and scan the project structure around the browser app",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Inspecting the current board renderer, imported assets, and the gameplay_board_render verification target",
+          "timestamp": "2026-03-14T06:52:57Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Finalize the task summary with files changed and checks run",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Implemented the atlas-backed board scene, added the board-render smoke profile, and verified the selected-unit acceptance path with browser artifacts",
+          "timestamp": "2026-03-14T07:04:01Z"
+        }
+      ],
+      "review_evidence": [
+        "test gate pass in cycle-7cdb82eeeee7; returncode=0; duration=4s; codex_work_duration=716s; artifacts=.team/runtime/cycles/gameplay/cycle-7cdb82eeeee7/cycle.json",
+        "agent review via TASK-0021: Reviewed cycle-7cdb82eeeee7 and current workspace: the board scene now renders with imported legacy atlas/title/banner assets, the smoke artifacts are coherent, and the gameplay_board_render verification path reproduced cleanly in review."
+      ],
+      "role": "gameplay",
+      "state": "done",
+      "title": "Render the first board scene with imported assets",
+      "updated_at": "2026-03-14T07:07:10Z"
+    },
+    {
+      "assigned_role": "gameplay",
+      "blocker": {
+        "raised_at": "2026-03-14T07:19:55Z",
+        "reason": "test gate failed (fail)"
+      },
+      "canceled_reason": null,
+      "created_at": "2026-03-14T01:27:40Z",
+      "description": "Add the first playable turn loop for the v5 game: selection, movement, turn handoff, and basic interaction feedback.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:27:40Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "set_verification_profile",
+          "actor": "operator",
+          "from_profile": "role_default",
+          "timestamp": "2026-03-14T06:33:29Z",
+          "to_profile": "gameplay_turn_loop"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-14T07:04:27Z",
+          "to_role": "gameplay"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T07:04:29Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Read the relevant skill instructions and scan the game source, tests, and verification hooks.",
+          "phase": "work",
+          "summary": "Starting TASK-0015 gameplay implementation. I\u2019m loading the web-game workflow and inspecting the current turn/movement code path before editing.",
+          "timestamp": "2026-03-14T07:04:54Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Patch the gameplay shell to add legal-move selection, movement resolution, handoff refresh, feedback state, and turn-loop verification artifacts.",
+          "phase": "work",
+          "summary": "Finished inspection. The board scene already renders with legacy assets, but movement, per-turn move refresh, keyboard navigation, and the dedicated turn-loo...",
+          "timestamp": "2026-03-14T07:06:48Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Run syntax and targeted gameplay verification, then inspect the generated state and screenshots for any regressions.",
+          "phase": "work",
+          "summary": "Core implementation patch is in place: the board now tracks per-unit move points, legal movement, handoff transitions, a victory overlay, and the dedicated `...",
+          "timestamp": "2026-03-14T07:16:53Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Prepare the final task summary with changed files, verification results, and the repo-bootstrap caveat for `role_gate.sh`.",
+          "phase": "work",
+          "summary": "Targeted verification is complete. The `gameplay_turn_loop` smoke profile passes, the browser-client replay matches the expected turn-2 red state, and the on...",
+          "timestamp": "2026-03-14T07:19:15Z"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "test gate failed (fail)",
+          "timestamp": "2026-03-14T07:19:55Z",
+          "to_state": "blocked"
+        }
+      ],
+      "id": "TASK-0015",
+      "intake": {
+        "priority": "normal",
+        "reason": "granular v5 backlog",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding",
+        "verification_profile": "gameplay_turn_loop"
+      },
+      "last_progress_checkin": {
+        "kind": "progress",
+        "next_step": "Prepare the final task summary with changed files, verification results, and the repo-bootstrap caveat for `role_gate.sh`.",
+        "phase": "work",
+        "source": "stdout_marker",
+        "summary": "Targeted verification is complete. The `gameplay_turn_loop` smoke profile passes, the browser-client replay matches the expected turn-2 red state, and the on...",
+        "timestamp": "2026-03-14T07:19:15Z"
+      },
+      "last_push_result": {
+        "reason": "task blocked by failed test gate",
+        "status": "not_attempted"
+      },
+      "last_test_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/gameplay/cycle-7014749e0c99",
+          "cycle_manifest_path": ".team/runtime/cycles/gameplay/cycle-7014749e0c99/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-gameplay.log",
+          "metadata_path": ".team/runtime/cycles/gameplay/cycle-7014749e0c99/test.json",
+          "phase": "test",
+          "stdin_path": null,
+          "transcript_path": ".team/runtime/cycles/gameplay/cycle-7014749e0c99/test.log"
+        },
+        "command": "bash scripts/qa/role_gate.sh gameplay",
+        "duration_seconds": 0,
+        "output_tail": "",
+        "returncode": 2,
+        "status": "fail",
+        "work_duration_seconds": 925,
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "last_work_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/gameplay/cycle-7014749e0c99",
+          "cycle_manifest_path": ".team/runtime/cycles/gameplay/cycle-7014749e0c99/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-gameplay.log",
+          "metadata_path": ".team/runtime/cycles/gameplay/cycle-7014749e0c99/work.json",
+          "phase": "work",
+          "stdin_path": ".team/runtime/cycles/gameplay/cycle-7014749e0c99/work.stdin.txt",
+          "transcript_path": ".team/runtime/cycles/gameplay/cycle-7014749e0c99/work.log"
+        },
+        "command": "codex -a never exec --skip-git-repo-check --sandbox danger-full-access --cd /home/therealpananon/gatt-v5 -",
+        "duration_seconds": 925,
+        "output_tail": "\": {\n+    \"advanceTimeMs\": 16,\n+    \"selector\": \"[data-game-start]\"\n+  }\n+}\n\ntokens used\n196,483\nImplemented the first playable turn loop in [main.js](/home/therealpananon/gatt-v5/gameplay/src/main.js#L306) and [main.js](/home/therealpananon/gatt-v5/gameplay/src/main.js#L427): turns now refresh move points per side, scouts can be selected by click or keyboard, movement resolves one orthogonal tile at a time with terrain costs and occupancy checks, handoff hides the board until continue, and enemy-flag entry triggers victory. The renderer and QA state output in [main.js](/home/therealpananon/gatt-v5/gameplay/src/main.js#L545) and [main.js](/home/therealpananon/gatt-v5/gameplay/src/main.js#L1022) now expose feedback text, legal moves, and reachable-flag state. I updated the UI in [index.html](/home/therealpananon/gatt-v5/gameplay/index.html#L34) and [styles.css](/home/therealpananon/gatt-v5/gameplay/src/styles.css#L139), added the shared move-point constant in [scaffold-data.js](/home/therealpananon/gatt-v5/gameplay/src/game/scaffold-data.js#L1), added the targeted smoke profile in [gameplay_smoke.turn_loop.config.json](/home/therealpananon/gatt-v5/scripts/qa/gameplay_smoke.turn_loop.config.json#L1), documented the profile in [gameplay_smoke_contract.md](/home/therealpananon/gatt-v5/docs/qa/gameplay_smoke_contract.md#L85), and recorded assumptions/results in [progress.md](/home/therealpananon/gatt-v5/progress.md#L30).\n\nChecks run:\n- `node --check gameplay/src/main.js`\n- `python3 scripts/qa/gameplay_gate.py --profile gameplay_turn_loop` passed\n- Shared web-game client replay passed against a local static server; artifacts are in `output/playwright/gameplay-smoke/2026-03-14T07-16-56-346Z/` and `output/web-game/task-0015/`\n\n`bash scripts/qa/role_gate.sh gameplay` still exits before gameplay checks because `./teamctl doctor` fails `git_worktree_ready`: this workspace is not a git repo, so that wrapper remains blocked by repo bootstrap state rather than the gameplay code.\n",
+        "returncode": 0,
+        "status": "pass",
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "recent_progress_checkins": [
+        {
+          "kind": "progress",
+          "next_step": "Read the relevant skill instructions and scan the game source, tests, and verification hooks.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Starting TASK-0015 gameplay implementation. I\u2019m loading the web-game workflow and inspecting the current turn/movement code path before editing.",
+          "timestamp": "2026-03-14T07:04:54Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Patch the gameplay shell to add legal-move selection, movement resolution, handoff refresh, feedback state, and turn-loop verification artifacts.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Finished inspection. The board scene already renders with legacy assets, but movement, per-turn move refresh, keyboard navigation, and the dedicated turn-loo...",
+          "timestamp": "2026-03-14T07:06:48Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Run syntax and targeted gameplay verification, then inspect the generated state and screenshots for any regressions.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Core implementation patch is in place: the board now tracks per-unit move points, legal movement, handoff transitions, a victory overlay, and the dedicated `...",
+          "timestamp": "2026-03-14T07:16:53Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Prepare the final task summary with changed files, verification results, and the repo-bootstrap caveat for `role_gate.sh`.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Targeted verification is complete. The `gameplay_turn_loop` smoke profile passes, the browser-client replay matches the expected turn-2 red state, and the on...",
+          "timestamp": "2026-03-14T07:19:15Z"
+        }
+      ],
+      "review_evidence": [],
+      "role": "gameplay",
+      "state": "blocked",
+      "title": "Implement turn handoff and movement loop",
+      "updated_at": "2026-03-14T07:19:55Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": null,
+      "created_at": "2026-03-14T01:27:44Z",
+      "description": "Add flag capture, victory detection, and round reset behavior so the first local-playable objective loop is complete.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:27:44Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "set_verification_profile",
+          "actor": "operator",
+          "from_profile": "role_default",
+          "timestamp": "2026-03-14T06:33:29Z",
+          "to_profile": "gameplay_capture_reset"
+        }
+      ],
+      "id": "TASK-0016",
+      "intake": {
+        "priority": "normal",
+        "reason": "granular v5 backlog",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding",
+        "verification_profile": "gameplay_capture_reset"
+      },
+      "review_evidence": [],
+      "role": "gameplay",
+      "state": "todo",
+      "title": "Implement flag capture and round reset",
+      "updated_at": "2026-03-14T06:33:29Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": null,
+      "created_at": "2026-03-14T01:27:48Z",
+      "description": "Create a real gameplay smoke script for the browser game and wire it into scripts/qa/gameplay_gate.sh so gameplay tasks stop relying on the bootstrap baseline.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:27:48Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-14T01:28:04Z",
+          "to_role": "qa"
+        },
+        {
+          "action": "transition",
+          "actor": "qa",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T01:28:07Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "transition",
+          "actor": "qa",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "codex work failed (aborted_stop)",
+          "timestamp": "2026-03-14T01:28:27Z",
+          "to_state": "blocked"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "blocked",
+          "override_no_review": false,
+          "reason": "retry after monitor startup fix",
+          "timestamp": "2026-03-14T01:30:07Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "operator",
+          "from_role": null,
+          "reason": "retry after monitor startup fix",
+          "timestamp": "2026-03-14T01:30:07Z",
+          "to_role": "qa"
+        },
+        {
+          "action": "transition",
+          "actor": "qa",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T01:30:09Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "transition",
+          "actor": "qa",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "codex work failed (timeout)",
+          "timestamp": "2026-03-14T01:33:10Z",
+          "to_state": "blocked"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "blocked",
+          "override_no_review": false,
+          "reason": "retry after increasing cycle timeout",
+          "timestamp": "2026-03-14T01:36:50Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "operator",
+          "from_role": null,
+          "reason": "retry after increasing cycle timeout",
+          "timestamp": "2026-03-14T01:36:50Z",
+          "to_role": "qa"
+        },
+        {
+          "action": "transition",
+          "actor": "qa",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T01:36:52Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "transition",
+          "actor": "qa",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "codex work failed (timeout)",
+          "timestamp": "2026-03-14T01:46:53Z",
+          "to_state": "blocked"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "blocked",
+          "override_no_review": false,
+          "reason": "retry after progress-timeout fix",
+          "timestamp": "2026-03-14T02:33:28Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "operator",
+          "from_role": null,
+          "reason": "retry after progress-timeout fix",
+          "timestamp": "2026-03-14T02:33:28Z",
+          "to_role": "qa"
+        },
+        {
+          "action": "transition",
+          "actor": "qa",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T02:33:29Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "transition",
+          "actor": "qa",
+          "evidence": "test gate pass in cycle-45bef36e22f7; returncode=0; duration=0s; codex_work_duration=571s; artifacts=.team/runtime/cycles/qa/cycle-45bef36e22f7/cycle.json",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "worker completed cycle; ready for review",
+          "timestamp": "2026-03-14T02:43:00Z",
+          "to_state": "review"
+        },
+        {
+          "action": "transition",
+          "actor": "coordinator",
+          "evidence": "coordinator auto-accepted review task; last_work=pass; last_test=pass",
+          "from_state": "review",
+          "override_no_review": false,
+          "reason": "auto-accepted green review task",
+          "timestamp": "2026-03-14T05:26:26Z",
+          "to_state": "done"
+        }
+      ],
+      "id": "TASK-0017",
+      "intake": {
+        "priority": "high",
+        "reason": "granular v5 backlog",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding"
+      },
+      "last_push_result": {
+        "reason": "no push command configured in MVP",
+        "status": "skipped"
+      },
+      "last_test_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/qa/cycle-45bef36e22f7",
+          "cycle_manifest_path": ".team/runtime/cycles/qa/cycle-45bef36e22f7/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-qa.log",
+          "metadata_path": ".team/runtime/cycles/qa/cycle-45bef36e22f7/test.json",
+          "phase": "test",
+          "stdin_path": null,
+          "transcript_path": ".team/runtime/cycles/qa/cycle-45bef36e22f7/test.log"
+        },
+        "command": "bash scripts/qa/role_gate.sh qa",
+        "duration_seconds": 0,
+        "output_tail": "qa gate: no cross-project acceptance script yet; bootstrap baseline only\n",
+        "returncode": 0,
+        "status": "pass",
+        "work_duration_seconds": 571,
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "last_work_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/qa/cycle-45bef36e22f7",
+          "cycle_manifest_path": ".team/runtime/cycles/qa/cycle-45bef36e22f7/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-qa.log",
+          "metadata_path": ".team/runtime/cycles/qa/cycle-45bef36e22f7/work.json",
+          "phase": "work",
+          "stdin_path": ".team/runtime/cycles/qa/cycle-45bef36e22f7/work.stdin.txt",
+          "transcript_path": ".team/runtime/cycles/qa/cycle-45bef36e22f7/work.log"
+        },
+        "command": "codex -a never exec --skip-git-repo-check --sandbox danger-full-access --cd /home/therealpananon/gatt-v5 -",
+        "duration_seconds": 571,
+        "output_tail": "gate instead of being swallowed, which was the last loophole keeping gameplay checks effectively on the bootstrap baseline.\n\nI updated the contract doc at [docs/qa/gameplay_smoke_contract.md](/home/therealpananon/gatt-v5/docs/qa/gameplay_smoke_contract.md) and logged the assumption in [progress.md](/home/therealpananon/gatt-v5/progress.md): there is still no real browser game in this workspace, so the default gameplay gate is intentionally failing until `scripts/qa/gameplay_smoke.config.json` exists. I removed the obsolete Playwright Test config file because the smoke now runs as a standalone Node script instead of `playwright test`.\n\nFiles changed: [scripts/qa/gameplay_gate.sh](/home/therealpananon/gatt-v5/scripts/qa/gameplay_gate.sh), [scripts/qa/gameplay_smoke.sh](/home/therealpananon/gatt-v5/scripts/qa/gameplay_smoke.sh), [scripts/qa/gameplay_smoke.spec.cjs](/home/therealpananon/gatt-v5/scripts/qa/gameplay_smoke.spec.cjs), [scripts/qa/role_gate.sh](/home/therealpananon/gatt-v5/scripts/qa/role_gate.sh), [docs/qa/gameplay_smoke_contract.md](/home/therealpananon/gatt-v5/docs/qa/gameplay_smoke_contract.md), [progress.md](/home/therealpananon/gatt-v5/progress.md), plus removal of the obsolete Playwright Test config.\n\nChecks run:\n- `./teamctl doctor`\n- `bash -n scripts/qa/gameplay_smoke.sh`\n- `bash -n scripts/qa/gameplay_gate.sh`\n- `bash -n scripts/qa/role_gate.sh`\n- `node --check scripts/qa/gameplay_smoke.spec.cjs`\n- `GAMEPLAY_SMOKE_CONFIG=scripts/qa/fixtures/gameplay-smoke/config.json bash scripts/qa/gameplay_smoke.sh`\n- `GAMEPLAY_SMOKE_CONFIG=scripts/qa/fixtures/gameplay-smoke/config.json bash scripts/qa/gameplay_gate.sh`\n- `bash scripts/qa/gameplay_gate.sh` (expected failure: missing real smoke config)\n- `bash scripts/qa/role_gate.sh gameplay` (expected failure: missing real smoke config)\n\nI also visually checked the latest smoke artifact at `output/playwright/gameplay-smoke/2026-03-14T02-42-05-589Z/gameplay-smoke.png`; it matches the expected captured end state.\n",
+        "returncode": 0,
+        "status": "pass",
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "review_evidence": [
+        "test gate pass in cycle-45bef36e22f7; returncode=0; duration=0s; codex_work_duration=571s; artifacts=.team/runtime/cycles/qa/cycle-45bef36e22f7/cycle.json",
+        "coordinator auto-accepted review task; last_work=pass; last_test=pass"
+      ],
+      "role": "qa",
+      "state": "done",
+      "title": "Replace the provisional gameplay gate",
+      "updated_at": "2026-03-14T05:26:26Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": null,
+      "created_at": "2026-03-14T01:27:55Z",
+      "description": "Create a cross-project QA gate for harness, viewer, and gameplay touchpoints, and write the v5 acceptance checklist it should enforce.",
+      "history": [
+        {
+          "action": "create",
+          "actor": "operator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T01:27:55Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-14T05:26:26Z",
+          "to_role": "qa"
+        },
+        {
+          "action": "transition",
+          "actor": "qa",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T05:26:29Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Inspect repo files for team config, task docs, QA scripts, and existing gates",
+          "phase": "work",
+          "summary": "Starting TASK-0018 as QA. I\u2019m locating the current provisional QA gate, acceptance docs, and relevant config so I can replace the gate and wire in a cross-pr...",
+          "timestamp": "2026-03-14T05:26:57Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Open role gate, team config, package scripts, and any existing QA docs",
+          "phase": "work",
+          "summary": "Found the current gap: the `qa` role still routes through a placeholder branch in `scripts/qa/role_gate.sh` and likely lacks a real `scripts/qa/qa_gate.sh`....",
+          "timestamp": "2026-03-14T05:27:10Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Inspect harness tests, viewer assets, and existing QA/gameplay scripts to define the cross-project gate contract",
+          "phase": "work",
+          "summary": "The repo has no `package.json` and no `scripts/qa/qa_gate.sh`; the `qa` role is still an optional placeholder in `scripts/qa/role_gate.sh`. I\u2019m mapping the e...",
+          "timestamp": "2026-03-14T05:27:22Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Probe the viewer HTML and gameplay asset flow docs for stable assertions, then implement the acceptance manifest and gate runner",
+          "phase": "work",
+          "summary": "The harness already has real on-demand lifecycle tests, the viewer is a single static HTML surface, and gameplay now exposes a real smoke gate contract. I\u2019m...",
+          "timestamp": "2026-03-14T05:27:47Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Add the QA gate runner, wire `role_gate.sh` to require it, and write the checklist document",
+          "phase": "work",
+          "summary": "The gate design is set. I\u2019m implementing a real `qa` gate that runs reproducible harness, viewer, and gameplay touchpoint checks, plus a v5 acceptance checkl...",
+          "timestamp": "2026-03-14T05:28:27Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Run `teamctl doctor` and the gameplay smoke fixture directly, then patch the gate files",
+          "phase": "work",
+          "summary": "I\u2019ve narrowed the enforced contract to current, runnable touchpoints: harness health, viewer surface markers, reproducible asset flow, and the gameplay smoke...",
+          "timestamp": "2026-03-14T05:29:41Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Wait for the smoke fixture result, then patch the gate and checklist files",
+          "phase": "work",
+          "summary": "`teamctl doctor` is green. The gameplay smoke fixture is still running, which is the main external dependency for the new QA gate.",
+          "timestamp": "2026-03-14T05:29:46Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Patch `scripts/qa/role_gate.sh`, add `scripts/qa/qa_gate.sh` and `scripts/qa/qa_gate.py`, and write the v5 acceptance checklist doc",
+          "phase": "work",
+          "summary": "The environment assumptions held: `teamctl doctor` passed and the gameplay smoke fixture passed. I\u2019m editing the gate wiring now to remove the provisional QA...",
+          "timestamp": "2026-03-14T05:29:50Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Mark the new scripts executable, inspect the patched files, and execute the QA gate and role gate",
+          "phase": "work",
+          "summary": "The new QA gate and checklist are in place. I\u2019m tightening the last details now: executable bits, a quick review of the new files, and then I\u2019ll run the gate...",
+          "timestamp": "2026-03-14T05:30:55Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Tighten the checklist wording and add a README pointer if it improves discoverability, then execute the new gate",
+          "phase": "work",
+          "summary": "The gate code looks correct. I\u2019m making one small documentation cleanup so the checklist reads as an actual acceptance contract before I run the gate end-to-...",
+          "timestamp": "2026-03-14T05:31:11Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Execute `bash scripts/qa/qa_gate.sh` and `bash scripts/qa/role_gate.sh qa`, then capture the final diff summary",
+          "phase": "work",
+          "summary": "The acceptance checklist is cleaned up and linked from the README. I\u2019m running the new gate directly and through the qa role entrypoint now to verify both th...",
+          "timestamp": "2026-03-14T05:31:31Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Wait for both smoke runs to finish, then capture changed files and command results",
+          "phase": "work",
+          "summary": "Both entrypoints are through the final gameplay smoke step now. If they both finish green, the gate is fully wired; if they diverge, it means the role wrappe...",
+          "timestamp": "2026-03-14T05:31:37Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Inspect git status and diff summary, then finalize with files changed and checks run",
+          "phase": "work",
+          "summary": "The new QA gate passed both directly and through `role_gate.sh qa`. I\u2019m collecting the final file diff and checking whether the verification runs left any ou...",
+          "timestamp": "2026-03-14T05:31:46Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Read the changed files with line numbers and prepare the final summary",
+          "phase": "work",
+          "summary": "The implementation and verification are complete. I\u2019m capturing line references for the main changes so the handoff is precise.",
+          "timestamp": "2026-03-14T05:32:02Z"
+        },
+        {
+          "action": "transition",
+          "actor": "qa",
+          "evidence": "test gate pass in cycle-c566f8c88164; returncode=0; duration=5s; codex_work_duration=358s; artifacts=.team/runtime/cycles/qa/cycle-c566f8c88164/cycle.json",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "worker completed cycle; ready for review",
+          "timestamp": "2026-03-14T05:32:33Z",
+          "to_state": "review"
+        },
+        {
+          "action": "transition",
+          "actor": "coordinator",
+          "evidence": "coordinator auto-accepted review task; last_work=pass; last_test=pass",
+          "from_state": "review",
+          "override_no_review": false,
+          "reason": "auto-accepted green review task",
+          "timestamp": "2026-03-14T05:32:34Z",
+          "to_state": "done"
+        }
+      ],
+      "id": "TASK-0018",
+      "intake": {
+        "priority": "normal",
+        "reason": "granular v5 backlog",
+        "requested_by": "operator",
+        "source": "bootstrap_onboarding"
+      },
+      "last_progress_checkin": {
+        "kind": "progress",
+        "next_step": "Read the changed files with line numbers and prepare the final summary",
+        "phase": "work",
+        "source": "stdout_marker",
+        "summary": "The implementation and verification are complete. I\u2019m capturing line references for the main changes so the handoff is precise.",
+        "timestamp": "2026-03-14T05:32:02Z"
+      },
+      "last_push_result": {
+        "reason": "no push command configured in MVP",
+        "status": "skipped"
+      },
+      "last_test_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/qa/cycle-c566f8c88164",
+          "cycle_manifest_path": ".team/runtime/cycles/qa/cycle-c566f8c88164/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-qa.log",
+          "metadata_path": ".team/runtime/cycles/qa/cycle-c566f8c88164/test.json",
+          "phase": "test",
+          "stdin_path": null,
+          "transcript_path": ".team/runtime/cycles/qa/cycle-c566f8c88164/test.log"
+        },
+        "command": "bash scripts/qa/role_gate.sh qa",
+        "duration_seconds": 5,
+        "output_tail": "[qa] checking bootstrap and harness contract\n[qa] $ ./teamctl doctor\n[PASS] python_version: Detected Python 3.12.3\n[PASS] tmux_installed: tmux command available\n[PASS] harness_initialized: Required harness files found\n[PASS] config_valid: Loaded config with 4 role(s), session=gatt-v5\n[PASS] planning_store: tasks.json is readable and lockable\n[PASS] runtime_writable: runtime directory writable: /home/therealpananon/gatt-v5/.team/runtime\n[qa] $ python3 -m compileall .team/harness/src\nListing '.team/harness/src'...\nListing '.team/harness/src/agent_team_harness'...\nListing '.team/harness/src/agent_team_harness/assets'...\n[qa] $ python3 -m unittest discover -s .team/harness/tests -p 'test_*.py'\n......\n----------------------------------------------------------------------\nRan 6 tests in 0.249s\n\nOK\n[qa] checking viewer touchpoints\n[qa] checking gameplay asset flow\n[qa] $ python3 scripts/gameplay/catalog_capture_the_flag_assets.py --legacy-root /home/therealpananon/capture-the-flag --output /home/therealpananon/gatt-v5/qa-asset-manifest-m71i_c3o/manifest.json\n[qa] checking gameplay smoke contract\n[qa] $ bash scripts/qa/gameplay_smoke.sh\ngameplay smoke passed\nconfig: scripts/qa/fixtures/gameplay-smoke/config.json\napp: static server /home/therealpananon/gatt-v5/scripts/qa/fixtures/gameplay-smoke\nartifacts: output/playwright/gameplay-smoke/2026-03-14T05-32-32-371Z\n[qa] PASS: cross-project QA gate is green\n",
+        "returncode": 0,
+        "status": "pass",
+        "work_duration_seconds": 358,
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "last_work_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/qa/cycle-c566f8c88164",
+          "cycle_manifest_path": ".team/runtime/cycles/qa/cycle-c566f8c88164/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-qa.log",
+          "metadata_path": ".team/runtime/cycles/qa/cycle-c566f8c88164/work.json",
+          "phase": "work",
+          "stdin_path": ".team/runtime/cycles/qa/cycle-c566f8c88164/work.stdin.txt",
+          "transcript_path": ".team/runtime/cycles/qa/cycle-c566f8c88164/work.log"
+        },
+        "command": "codex -a never exec --skip-git-repo-check --sandbox danger-full-access --cd /home/therealpananon/gatt-v5 -",
+        "duration_seconds": 358,
+        "output_tail": "te.sh\"; then\n-      :\n-    else\n-      status=$?\n-      if [[ $status -ne 2 ]]; then\n-        exit $status\n-      fi\n-      echo \"qa gate: no cross-project acceptance script yet; bootstrap baseline only\" >&2\n-    fi\n+    bash scripts/qa/qa_gate.sh\n     ;;\n   *)\n     echo \"unknown role: $ROLE\" >&2\n\ntokens used\n77,985\nReplaced the provisional QA fallback with a required cross-project gate. The `qa` role in [scripts/qa/role_gate.sh](/home/therealpananon/gatt-v5/scripts/qa/role_gate.sh#L51) now runs [scripts/qa/qa_gate.sh](/home/therealpananon/gatt-v5/scripts/qa/qa_gate.sh#L1), which delegates to [scripts/qa/qa_gate.py](/home/therealpananon/gatt-v5/scripts/qa/qa_gate.py#L1). That runner enforces the current v5 contract across bootstrap/config, harness health, viewer surface markers, reproducible asset-manifest regeneration, and the gameplay smoke fixture. The enforced checklist is documented in [docs/qa/v5_acceptance_checklist.md](/home/therealpananon/gatt-v5/docs/qa/v5_acceptance_checklist.md#L1), and [README.md](/home/therealpananon/gatt-v5/README.md#L42) now points at the QA references.\n\nAssumption documented in the checklist: until gameplay lands a real `scripts/qa/gameplay_smoke.config.json`, the cross-project QA gate validates the smoke runner with the shipped fixture instead of pretending the real browser game exists.\n\nChecks run:\n- `./teamctl doctor`\n- `python3 -m compileall .team/harness/src`\n- `PYTHONPATH=.team/harness/src python3 -m unittest discover -s .team/harness/tests -p 'test_*.py'`\n- `python3 scripts/gameplay/catalog_capture_the_flag_assets.py --legacy-root /home/therealpananon/capture-the-flag --output <tempfile>` and compared output to the checked-in manifest\n- `GAMEPLAY_SMOKE_CONFIG=scripts/qa/fixtures/gameplay-smoke/config.json bash scripts/qa/gameplay_smoke.sh`\n- `bash scripts/qa/qa_gate.sh`\n- `bash scripts/qa/role_gate.sh qa`\n\nAll of those passed. The workspace is not a git repo, so the file summary above is manual rather than from `git status`.\n",
+        "returncode": 0,
+        "status": "pass",
+        "workspace": {
+          "created": false,
+          "kind": "project_root",
+          "reason": "git_worktree_unavailable",
+          "reused": true,
+          "root": "."
+        }
+      },
+      "recent_progress_checkins": [
+        {
+          "kind": "progress",
+          "next_step": "Mark the new scripts executable, inspect the patched files, and execute the QA gate and role gate",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "The new QA gate and checklist are in place. I\u2019m tightening the last details now: executable bits, a quick review of the new files, and then I\u2019ll run the gate...",
+          "timestamp": "2026-03-14T05:30:55Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Tighten the checklist wording and add a README pointer if it improves discoverability, then execute the new gate",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "The gate code looks correct. I\u2019m making one small documentation cleanup so the checklist reads as an actual acceptance contract before I run the gate end-to-...",
+          "timestamp": "2026-03-14T05:31:11Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Execute `bash scripts/qa/qa_gate.sh` and `bash scripts/qa/role_gate.sh qa`, then capture the final diff summary",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "The acceptance checklist is cleaned up and linked from the README. I\u2019m running the new gate directly and through the qa role entrypoint now to verify both th...",
+          "timestamp": "2026-03-14T05:31:31Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Wait for both smoke runs to finish, then capture changed files and command results",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Both entrypoints are through the final gameplay smoke step now. If they both finish green, the gate is fully wired; if they diverge, it means the role wrappe...",
+          "timestamp": "2026-03-14T05:31:37Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Inspect git status and diff summary, then finalize with files changed and checks run",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "The new QA gate passed both directly and through `role_gate.sh qa`. I\u2019m collecting the final file diff and checking whether the verification runs left any ou...",
+          "timestamp": "2026-03-14T05:31:46Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Read the changed files with line numbers and prepare the final summary",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "The implementation and verification are complete. I\u2019m capturing line references for the main changes so the handoff is precise.",
+          "timestamp": "2026-03-14T05:32:02Z"
+        }
+      ],
+      "review_evidence": [
+        "test gate pass in cycle-c566f8c88164; returncode=0; duration=5s; codex_work_duration=358s; artifacts=.team/runtime/cycles/qa/cycle-c566f8c88164/cycle.json",
+        "coordinator auto-accepted review task; last_work=pass; last_test=pass"
+      ],
+      "role": "qa",
+      "state": "done",
+      "title": "Replace the provisional QA gate and write acceptance checks",
+      "updated_at": "2026-03-14T05:32:34Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": null,
+      "created_at": "2026-03-14T06:38:55Z",
+      "description": "Review the parent task `TASK-0012` for role `gameplay` and decide whether to approve, request rework, or block it.\n\nReview expectations:\n- Inspect the parent task workspace and the latest cycle artifacts before deciding.\n- Verify the task stayed within scope and that the claimed checks/evidence are coherent.\n- Prefer approve only when the evidence is strong enough that the task should land as done.\n- If changes are needed, send the parent task back to todo so the originating role can continue from the same worktree.\n- If the task is materially unsafe or fundamentally failing, block it with a concrete reason.\n\nWhen you decide, record it with:\n./teamctl task review {this_task_id} --decision <approve|rework|block> --summary \"...\" --actor reviewer\n\nParent task context:\n- Parent task: TASK-0012\n- Parent role: gameplay\n- Parent title: Write the v5 game slice spec\n- Parent description:\nDefine the first playable v5 game slice: objective, board structure, controls, turn flow, movement rules, capture condition, win/reset loop, and visual scope.\n\nLatest execution evidence:\n- Last work: work=pass rc=0 duration=153s\n- Last test: test=pass rc=0 duration=0s\n- Last push: push=skipped\n- Latest review evidence: test gate pass in cycle-0e66d124cb22; returncode=0; duration=0s; codex_work_duration=153s; artifacts=.team/runtime/cycles/gameplay/cycle-0e66d124cb22/cycle.json\n- Latest cycle manifest: .team/runtime/cycles/gameplay/cycle-0e66d124cb22/cycle.json\n- Latest live log: .team/runtime/logs/worker-gameplay.log\n",
+      "history": [
+        {
+          "action": "create",
+          "actor": "coordinator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T06:38:55Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-14T06:38:55Z",
+          "to_role": "reviewer"
+        },
+        {
+          "action": "transition",
+          "actor": "reviewer",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T06:38:56Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Open the task records, cycle manifest, and relevant spec files before deciding approve, rework, or block.",
+          "phase": "work",
+          "summary": "Starting reviewer pass for TASK-0012 by inspecting the parent task artifacts, claimed evidence, and current workspace state.",
+          "timestamp": "2026-03-14T06:39:20Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Record the approval decision on TASK-0019 with a summary that cites scope alignment and verification coherence.",
+          "phase": "work",
+          "summary": "Reviewed the parent cycle artifacts and the current spec: TASK-0012 stays within scope, the document covers all requested slice elements, and the targeted ga...",
+          "timestamp": "2026-03-14T06:40:24Z"
+        },
+        {
+          "action": "transition",
+          "actor": "reviewer",
+          "evidence": "agent review via TASK-0019: Approved: docs/gameplay/v5-game-slice-spec.md stays within scope and fully defines the requested first playable slice, including objective, board, controls, turn flow, movement, capture, win/reset loop, visual scope, and QA hooks. Parent evidence is coherent with the gameplay_spec gate, and both python3 scripts/qa/gameplay_gate.py --profile gameplay_spec and the gameplay role gate re-passed during review.",
+          "from_state": "in_progress",
+          "override_no_review": true,
+          "reason": "agent review completed: approve",
+          "timestamp": "2026-03-14T06:40:32Z",
+          "to_state": "done"
+        }
+      ],
+      "id": "TASK-0019",
+      "intake": {
+        "parent_task_id": "TASK-0012",
+        "priority": "high",
+        "reason": "agent review follow-up for TASK-0012",
+        "requested_by": "coordinator",
+        "source": "manual"
+      },
+      "kind": "agent_review",
+      "last_progress_checkin": {
+        "kind": "progress",
+        "next_step": "Record the approval decision on TASK-0019 with a summary that cites scope alignment and verification coherence.",
+        "phase": "work",
+        "source": "stdout_marker",
+        "summary": "Reviewed the parent cycle artifacts and the current spec: TASK-0012 stays within scope, the document covers all requested slice elements, and the targeted ga...",
+        "timestamp": "2026-03-14T06:40:24Z"
+      },
+      "last_task_signal": null,
+      "recent_progress_checkins": [
+        {
+          "kind": "progress",
+          "next_step": "Open the task records, cycle manifest, and relevant spec files before deciding approve, rework, or block.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Starting reviewer pass for TASK-0012 by inspecting the parent task artifacts, claimed evidence, and current workspace state.",
+          "timestamp": "2026-03-14T06:39:20Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Record the approval decision on TASK-0019 with a summary that cites scope alignment and verification coherence.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Reviewed the parent cycle artifacts and the current spec: TASK-0012 stays within scope, the document covers all requested slice elements, and the targeted ga...",
+          "timestamp": "2026-03-14T06:40:24Z"
+        }
+      ],
+      "review_evidence": [
+        "agent review via TASK-0019: Approved: docs/gameplay/v5-game-slice-spec.md stays within scope and fully defines the requested first playable slice, including objective, board, controls, turn flow, movement, capture, win/reset loop, visual scope, and QA hooks. Parent evidence is coherent with the gameplay_spec gate, and both python3 scripts/qa/gameplay_gate.py --profile gameplay_spec and the gameplay role gate re-passed during review."
+      ],
+      "role": "reviewer",
+      "state": "done",
+      "title": "Review TASK-0012: Write the v5 game slice spec",
+      "updated_at": "2026-03-14T06:40:32Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": null,
+      "created_at": "2026-03-14T06:52:23Z",
+      "description": "Review the parent task `TASK-0013` for role `gameplay` and decide whether to approve, request rework, or block it.\n\nReview expectations:\n- Inspect the parent task workspace and the latest cycle artifacts before deciding.\n- Verify the task stayed within scope and that the claimed checks/evidence are coherent.\n- Prefer approve only when the evidence is strong enough that the task should land as done.\n- If changes are needed, send the parent task back to todo so the originating role can continue from the same worktree.\n- If the task is materially unsafe or fundamentally failing, block it with a concrete reason.\n\nWhen you decide, record it with:\n./teamctl task review {this_task_id} --decision <approve|rework|block> --summary \"...\" --actor reviewer\n\nParent task context:\n- Parent task: TASK-0013\n- Parent role: gameplay\n- Parent title: Scaffold the browser game app and asset pipeline\n- Parent description:\nCreate the initial browser-first project structure in gatt-v5, including a runnable app shell and a path for loading imported legacy assets.\n\nLatest execution evidence:\n- Last work: work=pass rc=0 duration=802s\n- Last test: test=pass rc=0 duration=4s\n- Last push: push=skipped\n- Latest review evidence: test gate pass in cycle-47ad6cf2438d; returncode=0; duration=4s; codex_work_duration=802s; artifacts=.team/runtime/cycles/gameplay/cycle-47ad6cf2438d/cycle.json\n- Latest cycle manifest: .team/runtime/cycles/gameplay/cycle-47ad6cf2438d/cycle.json\n- Latest live log: .team/runtime/logs/worker-gameplay.log\n",
+      "history": [
+        {
+          "action": "create",
+          "actor": "coordinator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T06:52:23Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-14T06:52:23Z",
+          "to_role": "reviewer"
+        },
+        {
+          "action": "transition",
+          "actor": "reviewer",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T06:52:26Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Open the task artifacts, review manifest/logs, and compare the workspace changes against the stated scope.",
+          "phase": "work",
+          "summary": "Inspecting TASK-0013 evidence and worktree state for review.",
+          "timestamp": "2026-03-14T06:52:56Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Record an approve decision for TASK-0020 with a summary tied to the rerun checks and reviewed evidence.",
+          "phase": "work",
+          "summary": "Review complete: the scaffold work is reproducible, within scope, and the smoke artifacts match the delivered browser shell.",
+          "timestamp": "2026-03-14T06:55:14Z"
+        },
+        {
+          "action": "transition",
+          "actor": "reviewer",
+          "evidence": "agent review via TASK-0020: Reviewed cycle-47ad6cf2438d and the delivered scaffold files. Re-ran py_compile, import_legacy_assets.py --dry-run, and GATT_TASK_VERIFICATION_PROFILE=gameplay_scaffold bash scripts/qa/role_gate.sh gameplay successfully. Smoke state/screenshot confirm the title-to-turn browser shell with imported legacy assets, selectors, QA hooks, and scope-aligned docs is in place.",
+          "from_state": "in_progress",
+          "override_no_review": true,
+          "reason": "agent review completed: approve",
+          "timestamp": "2026-03-14T06:55:16Z",
+          "to_state": "done"
+        }
+      ],
+      "id": "TASK-0020",
+      "intake": {
+        "parent_task_id": "TASK-0013",
+        "priority": "high",
+        "reason": "agent review follow-up for TASK-0013",
+        "requested_by": "coordinator",
+        "source": "manual"
+      },
+      "kind": "agent_review",
+      "last_progress_checkin": {
+        "kind": "progress",
+        "next_step": "Record an approve decision for TASK-0020 with a summary tied to the rerun checks and reviewed evidence.",
+        "phase": "work",
+        "source": "stdout_marker",
+        "summary": "Review complete: the scaffold work is reproducible, within scope, and the smoke artifacts match the delivered browser shell.",
+        "timestamp": "2026-03-14T06:55:14Z"
+      },
+      "last_task_signal": null,
+      "recent_progress_checkins": [
+        {
+          "kind": "progress",
+          "next_step": "Open the task artifacts, review manifest/logs, and compare the workspace changes against the stated scope.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Inspecting TASK-0013 evidence and worktree state for review.",
+          "timestamp": "2026-03-14T06:52:56Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Record an approve decision for TASK-0020 with a summary tied to the rerun checks and reviewed evidence.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Review complete: the scaffold work is reproducible, within scope, and the smoke artifacts match the delivered browser shell.",
+          "timestamp": "2026-03-14T06:55:14Z"
+        }
+      ],
+      "review_evidence": [
+        "agent review via TASK-0020: Reviewed cycle-47ad6cf2438d and the delivered scaffold files. Re-ran py_compile, import_legacy_assets.py --dry-run, and GATT_TASK_VERIFICATION_PROFILE=gameplay_scaffold bash scripts/qa/role_gate.sh gameplay successfully. Smoke state/screenshot confirm the title-to-turn browser shell with imported legacy assets, selectors, QA hooks, and scope-aligned docs is in place."
+      ],
+      "role": "reviewer",
+      "state": "done",
+      "title": "Review TASK-0013: Scaffold the browser game app and asset pipeline",
+      "updated_at": "2026-03-14T06:55:16Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": null,
+      "created_at": "2026-03-14T07:04:27Z",
+      "description": "Review the parent task `TASK-0014` for role `gameplay` and decide whether to approve, request rework, or block it.\n\nReview expectations:\n- Inspect the parent task workspace and the latest cycle artifacts before deciding.\n- Verify the task stayed within scope and that the claimed checks/evidence are coherent.\n- Prefer approve only when the evidence is strong enough that the task should land as done.\n- If changes are needed, send the parent task back to todo so the originating role can continue from the same worktree.\n- If the task is materially unsafe or fundamentally failing, block it with a concrete reason.\n\nWhen you decide, record it with:\n./teamctl task review {this_task_id} --decision <approve|rework|block> --summary \"...\" --actor reviewer\n\nParent task context:\n- Parent task: TASK-0014\n- Parent role: gameplay\n- Parent title: Render the first board scene with imported assets\n- Parent description:\nUse the chosen imported asset subset to render the first board scene in the browser app so v5 has a visible playfield instead of a placeholder shell.\n\nLatest execution evidence:\n- Last work: work=pass rc=0 duration=716s\n- Last test: test=pass rc=0 duration=4s\n- Last push: push=skipped\n- Latest review evidence: test gate pass in cycle-7cdb82eeeee7; returncode=0; duration=4s; codex_work_duration=716s; artifacts=.team/runtime/cycles/gameplay/cycle-7cdb82eeeee7/cycle.json\n- Latest cycle manifest: .team/runtime/cycles/gameplay/cycle-7cdb82eeeee7/cycle.json\n- Latest live log: .team/runtime/logs/worker-gameplay.log\n",
+      "history": [
+        {
+          "action": "create",
+          "actor": "coordinator",
+          "reason": "task created",
+          "timestamp": "2026-03-14T07:04:27Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-14T07:04:27Z",
+          "to_role": "reviewer"
+        },
+        {
+          "action": "transition",
+          "actor": "reviewer",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T07:04:29Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Inspect cycle manifest, task metadata, and current diff to identify what changed and what was tested.",
+          "phase": "work",
+          "summary": "Started reviewer pass for TASK-0014; gathering task artifacts, workspace status, and verification signals.",
+          "timestamp": "2026-03-14T07:05:00Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Read the gameplay renderer, smoke config, and docs, then rerun the gameplay_board_render gate locally.",
+          "phase": "work",
+          "summary": "Loaded the parent cycle manifest and task metadata; moving from claimed evidence to direct file and behavior inspection.",
+          "timestamp": "2026-03-14T07:05:21Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Inspect visual artifacts and rerun the gameplay_board_render verification path locally.",
+          "phase": "work",
+          "summary": "Reviewed the current renderer and smoke artifacts; evidence is internally consistent so far.",
+          "timestamp": "2026-03-14T07:06:01Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Record the approve decision in teamctl and finish with the reviewed files and checks.",
+          "phase": "work",
+          "summary": "Decision reached: parent evidence is coherent, scope-aligned, and the board-render verification path reproduces cleanly in the current workspace.",
+          "timestamp": "2026-03-14T07:07:04Z"
+        },
+        {
+          "action": "transition",
+          "actor": "reviewer",
+          "evidence": "agent review via TASK-0021: Reviewed cycle-7cdb82eeeee7 and current workspace: the board scene now renders with imported legacy atlas/title/banner assets, the smoke artifacts are coherent, and the gameplay_board_render verification path reproduced cleanly in review.",
+          "from_state": "in_progress",
+          "override_no_review": true,
+          "reason": "agent review completed: approve",
+          "timestamp": "2026-03-14T07:07:10Z",
+          "to_state": "done"
+        }
+      ],
+      "id": "TASK-0021",
+      "intake": {
+        "parent_task_id": "TASK-0014",
+        "priority": "normal",
+        "reason": "agent review follow-up for TASK-0014",
+        "requested_by": "coordinator",
+        "source": "manual"
+      },
+      "kind": "agent_review",
+      "last_progress_checkin": {
+        "kind": "progress",
+        "next_step": "Record the approve decision in teamctl and finish with the reviewed files and checks.",
+        "phase": "work",
+        "source": "stdout_marker",
+        "summary": "Decision reached: parent evidence is coherent, scope-aligned, and the board-render verification path reproduces cleanly in the current workspace.",
+        "timestamp": "2026-03-14T07:07:04Z"
+      },
+      "last_task_signal": null,
+      "recent_progress_checkins": [
+        {
+          "kind": "progress",
+          "next_step": "Inspect cycle manifest, task metadata, and current diff to identify what changed and what was tested.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Started reviewer pass for TASK-0014; gathering task artifacts, workspace status, and verification signals.",
+          "timestamp": "2026-03-14T07:05:00Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Read the gameplay renderer, smoke config, and docs, then rerun the gameplay_board_render gate locally.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Loaded the parent cycle manifest and task metadata; moving from claimed evidence to direct file and behavior inspection.",
+          "timestamp": "2026-03-14T07:05:21Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Inspect visual artifacts and rerun the gameplay_board_render verification path locally.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Reviewed the current renderer and smoke artifacts; evidence is internally consistent so far.",
+          "timestamp": "2026-03-14T07:06:01Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Record the approve decision in teamctl and finish with the reviewed files and checks.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Decision reached: parent evidence is coherent, scope-aligned, and the board-render verification path reproduces cleanly in the current workspace.",
+          "timestamp": "2026-03-14T07:07:04Z"
+        }
+      ],
+      "review_evidence": [
+        "agent review via TASK-0021: Reviewed cycle-7cdb82eeeee7 and current workspace: the board scene now renders with imported legacy atlas/title/banner assets, the smoke artifacts are coherent, and the gameplay_board_render verification path reproduced cleanly in review."
+      ],
+      "role": "reviewer",
+      "state": "done",
+      "title": "Review TASK-0014: Render the first board scene with imported assets",
+      "updated_at": "2026-03-14T07:07:10Z"
+    }
+  ]
+}

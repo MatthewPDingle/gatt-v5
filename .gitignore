@@ -1,0 +1,5 @@
+output/
+.playwright-cli/
+.pytest_cache/
+__pycache__/
+*.pyc

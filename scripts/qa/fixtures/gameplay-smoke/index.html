@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gameplay Smoke Fixture</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: monospace;
+      }
+
+      body {
+        background: linear-gradient(180deg, #dfe8f5 0%, #f5efe2 100%);
+        margin: 0;
+        min-height: 100vh;
+        padding: 24px;
+      }
+
+      main {
+        margin: 0 auto;
+        max-width: 720px;
+      }
+
+      canvas {
+        background: #f6f0de;
+        border: 3px solid #222;
+        display: block;
+        margin-top: 16px;
+      }
+
+      button {
+        background: #1c5d7a;
+        border: 0;
+        color: #fff;
+        cursor: pointer;
+        font: inherit;
+        padding: 10px 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Gameplay Smoke Fixture</h1>
+      <p>This fixture exists to validate the QA smoke runner before the real game lands.</p>
+      <button data-smoke-start type="button">Start Match</button>
+      <canvas id="game-canvas" width="480" height="224"></canvas>
+    </main>
+    <script src="./game.js"></script>
+  </body>
+</html>

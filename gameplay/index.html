@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GATT v5 Turn Loop</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="shell" data-game-shell data-ready="false">
+      <header class="shell__masthead">
+        <div class="shell__headline">
+          <p class="shell__eyebrow">Fresh browser validation game</p>
+          <h1>GATT v5 Field Board</h1>
+          <p class="shell__lede">
+            The first playable turn loop is live on the imported legacy board: select scouts, spend
+            terrain-cost movement, and hand the match across a private hot-seat overlay.
+          </p>
+        </div>
+
+        <div class="shell__banner-frame">
+          <img
+            alt="Legacy Capture the Flag title banner"
+            class="shell__banner"
+            data-asset-image="banner"
+            width="640"
+            height="180"
+          />
+        </div>
+      </header>
+
+      <section class="shell__content">
+        <section class="playfield-card">
+          <div class="playfield-card__hud">
+            <div class="hud-chip">
+              <span class="hud-chip__label">Mode</span>
+              <strong data-mode-label>Title</strong>
+            </div>
+            <div class="hud-chip">
+              <span class="hud-chip__label">Active Team</span>
+              <strong data-team-label>Blue</strong>
+            </div>
+            <div class="hud-chip">
+              <span class="hud-chip__label">Turn</span>
+              <strong data-turn-label>1</strong>
+            </div>
+            <div class="hud-chip">
+              <span class="hud-chip__label">Last Action</span>
+              <strong data-action-label>boot</strong>
+            </div>
+            <div class="hud-chip">
+              <span class="hud-chip__label">Selected</span>
+              <strong data-selected-label>None</strong>
+            </div>
+            <div class="hud-chip">
+              <span class="hud-chip__label">Move Points</span>
+              <strong data-move-label>-</strong>
+            </div>
+          </div>
+
+          <p class="playfield-card__status" data-status-label>
+            Load the legacy art, then start the match.
+          </p>
+
+          <div class="playfield-card__viewport" data-playfield-viewport>
+            <canvas
+              id="game-canvas"
+              data-ready="false"
+              width="1080"
+              height="760"
+            ></canvas>
+
+            <section class="overlay overlay--title" data-overlay="title">
+              <p class="overlay__eyebrow">Hot-seat tactical capture</p>
+              <img
+                alt=""
+                aria-hidden="true"
+                class="overlay__banner"
+                src="/assets/legacy/ui/title-banner.png"
+                width="640"
+                height="180"
+              />
+              <h2>Turn loop is live</h2>
+              <p class="overlay__copy">
+                Imported legacy art is loaded from <code>assets/legacy/</code>. Start the match to
+                select a scout, spend move points, and pass the field between blue and red players.
+              </p>
+              <div class="overlay__actions">
+                <button data-game-start type="button">Start Match</button>
+                <button data-shell-reset type="button">Reset Shell</button>
+              </div>
+            </section>
+
+            <section class="overlay overlay--handoff" data-overlay="handoff" hidden>
+              <p class="overlay__eyebrow">Private hot-seat handoff</p>
+              <img
+                alt=""
+                aria-hidden="true"
+                class="overlay__banner"
+                src="/assets/legacy/ui/title-banner.png"
+                width="640"
+                height="180"
+              />
+              <h2><span data-handoff-team>Red</span> is next</h2>
+              <p class="overlay__copy" data-handoff-copy>
+                Pass the screen to the red player. Turn 2 begins after you continue.
+              </p>
+              <div class="overlay__actions">
+                <button data-turn-continue type="button">Continue</button>
+              </div>
+            </section>
+
+            <section class="overlay overlay--victory" data-overlay="victory" hidden>
+              <p class="overlay__eyebrow">Flag captured</p>
+              <img
+                alt=""
+                aria-hidden="true"
+                class="overlay__banner"
+                src="/assets/legacy/ui/title-banner.png"
+                width="640"
+                height="180"
+              />
+              <h2><span data-victory-team>Blue</span> Wins</h2>
+              <p class="overlay__copy" data-victory-copy>
+                Blue captured the opposing flag on turn <span data-victory-turn>1</span>.
+              </p>
+              <div class="overlay__actions">
+                <button data-reset-match data-reset-match-mode="replay" type="button">Play Again</button>
+                <button data-back-to-title type="button">Back to Title</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="sidebar-card">
+            <div class="sidebar-card__header">
+              <h2>Legacy Import Status</h2>
+              <p data-ready-copy>Waiting for imported legacy board assets.</p>
+            </div>
+            <ul class="asset-status" data-asset-status-list></ul>
+            <p class="sidebar-card__meta">
+              Import command: <code>python3 scripts/gameplay/import_legacy_assets.py</code>
+            </p>
+          </section>
+
+          <section class="sidebar-card">
+            <div class="sidebar-card__header">
+              <h2>Imported Art Preview</h2>
+              <p>The playfield draws from these imported legacy PNGs while the turn loop and hot-seat overlays stay deterministic for QA.</p>
+            </div>
+            <div class="asset-gallery">
+              <figure class="asset-card">
+                <img
+                  alt="Imported legacy title art"
+                  class="asset-card__image asset-card__image--poster"
+                  data-asset-image="title"
+                  width="640"
+                  height="480"
+                />
+                <figcaption>Full title art</figcaption>
+              </figure>
+
+              <figure class="asset-card">
+                <img
+                  alt="Imported legacy gameplay atlas"
+                  class="asset-card__image"
+                  data-asset-image="atlas"
+                  width="640"
+                  height="480"
+                />
+                <figcaption>Gameplay atlas</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="sidebar-card">
+            <div class="sidebar-card__header">
+              <h2>Imported Maps</h2>
+              <p>The runtime paths are stable even though the browser slice still uses the curated 20x12 scenario instead of parsing the original binaries.</p>
+            </div>
+            <ul class="map-links" data-map-links></ul>
+          </section>
+
+          <section class="sidebar-card sidebar-card--controls">
+            <div class="sidebar-card__header">
+              <h2>Turn Controls</h2>
+              <p>Mouse and keyboard both drive the same deterministic movement loop.</p>
+            </div>
+            <div class="control-actions">
+              <button data-end-turn type="button" disabled>End Turn</button>
+              <button data-reset-match data-reset-match-mode="title" type="button">Reset Match</button>
+            </div>
+            <ul class="control-copy">
+              <li><kbd>Enter</kbd> starts, continues, or replays from overlays.</li>
+              <li><kbd>Tab</kbd> or <kbd>Space</kbd> cycles selectable scouts.</li>
+              <li><kbd>Arrow keys</kbd> or <kbd>WASD</kbd> move one legal tile.</li>
+              <li><kbd>E</kbd> ends the active side's turn.</li>
+              <li><kbd>R</kbd> resets back to title.</li>
+            </ul>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "review": {
+    "auto_accept_on_green": true,
+    "agent_role": "reviewer",
+    "agent_required_roles": [
+      "gameplay"
+    ],
+    "manual_required_roles": []
+  },
+  "roles": [
+    {
+      "name": "harness",
+      "test_gate": "bash scripts/qa/role_gate.sh harness"
+    },
+    {
+      "name": "viewer",
+      "test_gate": "bash scripts/qa/role_gate.sh viewer"
+    },
+    {
+      "name": "gameplay",
+      "test_gate": "bash scripts/qa/role_gate.sh gameplay"
+    },
+    {
+      "name": "qa",
+      "test_gate": "bash scripts/qa/role_gate.sh qa"
+    },
+    {
+      "name": "reviewer",
+      "test_gate": "bash scripts/qa/role_gate.sh reviewer"
+    }
+  ],
+  "startup": {
+    "monitor_session_enabled": true,
+    "monitor_web_port": 8877,
+    "reset_runtime_on_start": false,
+    "resume_coordinator": true,
+    "resume_workers": true,
+    "worker_lifecycle": "on_demand"
+  },
+  "timeouts": {
+    "cycle_seconds": 1800,
+    "heartbeat_seconds": 8,
+    "heartbeat_timeout_seconds": 40,
+    "progress_checkin_stale_seconds": 300,
+    "start_grace_seconds": 20,
+    "supervisor_poll_seconds": 3
+  },
+  "tmux": {
+    "session_name": "gatt-v5"
+  },
+  "version": 2,
+  "viewer": {
+    "recent_events": 6,
+    "refresh_seconds": 2
+  },
+  "worker_execution": {
+    "codex_command": "codex -a never exec --skip-git-repo-check --sandbox danger-full-access --cd {project_root} -",
+    "mode": "codex_then_test_gate"
+  }
+}

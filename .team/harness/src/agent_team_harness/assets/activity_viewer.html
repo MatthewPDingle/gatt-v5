@@ -1,0 +1,2653 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Activity Viewer</title>
+    <style>
+      :root {
+        --bg: #f4f6f8;
+        --panel: #ffffff;
+        --text: #102027;
+        --muted: #546e7a;
+        --border: #cfd8dc;
+        --shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+      }
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+        background: radial-gradient(circle at top right, #e0f2f1 0%, var(--bg) 45%);
+        color: var(--text);
+      }
+      .wrap {
+        max-width: 1500px;
+        margin: 18px auto;
+        padding: 0 16px 30px;
+      }
+      .header,
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+      }
+      .header {
+        padding: 16px;
+        margin-bottom: 12px;
+      }
+      .panel {
+        padding: 12px;
+        margin-bottom: 12px;
+        box-shadow: var(--shadow);
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 24px;
+      }
+      h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 14px;
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .overview-card {
+        position: relative;
+        overflow: hidden;
+        min-height: 126px;
+        padding: 16px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: linear-gradient(140deg, rgba(255, 255, 255, 0.96), rgba(247, 250, 252, 0.92));
+        box-shadow: var(--shadow);
+      }
+      .overview-card::after {
+        content: "";
+        position: absolute;
+        inset: auto -22px -34px auto;
+        width: 120px;
+        height: 120px;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0));
+        pointer-events: none;
+      }
+      .overview-card-ok {
+        border-color: #b7d7c0;
+        background: linear-gradient(150deg, #f7fcf7, #ecf7ef 72%);
+      }
+      .overview-card-info {
+        border-color: #bbdefb;
+        background: linear-gradient(150deg, #f5fbff, #e8f3ff 72%);
+      }
+      .overview-card-watch {
+        border-color: #ffe082;
+        background: linear-gradient(150deg, #fffdf5, #fff6d8 72%);
+      }
+      .overview-card-warning {
+        border-color: #ffcc80;
+        background: linear-gradient(150deg, #fffaf3, #ffe9cf 72%);
+      }
+      .overview-card-critical {
+        border-color: #ef9a9a;
+        background: linear-gradient(150deg, #fff7f7, #ffe0df 72%);
+      }
+      .overview-eyebrow {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .overview-value {
+        margin: 10px 0 8px;
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1;
+        color: #102027;
+      }
+      .overview-detail {
+        min-height: 38px;
+        font-size: 14px;
+        line-height: 1.35;
+      }
+      .overview-meta {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .dashboard-grid .panel {
+        margin-bottom: 0;
+      }
+      .panel-span-full {
+        grid-column: 1 / -1;
+      }
+      .panel-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+      .panel-copy {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.35;
+      }
+      .controls {
+        display: grid;
+        grid-template-columns: repeat(8, minmax(180px, 1fr));
+        gap: 12px;
+        align-items: end;
+      }
+      .lane-controls {
+        margin: 4px 0 10px;
+      }
+      .compact-control {
+        max-width: 260px;
+      }
+      .control label {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      .control input[type="number"],
+      .control input[type="range"],
+      .control input[type="text"] {
+        width: 100%;
+      }
+      .control .value {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        color: #263238;
+        margin-top: 4px;
+      }
+      .hidden-controls {
+        display: none;
+      }
+      .inline {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid #90a4ae;
+        background: #eceff1;
+        color: #263238;
+        border-radius: 6px;
+        padding: 6px 10px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #dfe5e9;
+      }
+      .chart-scroll {
+        overflow-x: auto;
+        overflow-y: hidden;
+        border: 1px solid #e0e6ea;
+        border-radius: 8px;
+        background: #fff;
+      }
+      #status-svg {
+        display: block;
+      }
+      .legend {
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .color-legend {
+        margin-top: 10px;
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: #263238;
+      }
+      .color-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .swatch {
+        width: 14px;
+        height: 10px;
+        border: 1px solid #90a4ae;
+      }
+      .summary {
+        margin: 0;
+        padding: 12px;
+        background: #0f172a;
+        color: #e2e8f0;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      .warn {
+        color: #ffab91;
+      }
+      .lane-table-wrap {
+        overflow-x: auto;
+        border: 1px solid #e0e6ea;
+        border-radius: 8px;
+      }
+      .lane-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .lane-table th,
+      .lane-table td {
+        border-bottom: 1px solid #eceff1;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .lane-table th {
+        background: #f7fafc;
+        color: #455a64;
+        font-size: 12px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+      .lane-table tr:last-child td {
+        border-bottom: none;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 2px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      .badge-ok {
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+      .badge-watch {
+        background: #fff8e1;
+        color: #ef6c00;
+      }
+      .badge-info {
+        background: #e3f2fd;
+        color: #1565c0;
+      }
+      .badge-warning {
+        background: #fff3e0;
+        color: #d84315;
+      }
+      .badge-critical {
+        background: #ffebee;
+        color: #c62828;
+      }
+      .role-kind {
+        color: #607d8b;
+        font-size: 11px;
+        text-transform: uppercase;
+      }
+      .activity-stack {
+        display: grid;
+        gap: 4px;
+      }
+      .activity-tail {
+        padding: 6px 8px;
+        border: 1px solid #e0e6ea;
+        border-radius: 6px;
+        background: #f8fafc;
+        color: #263238;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.35;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .path-ref {
+        color: #455a64;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        word-break: break-word;
+      }
+      .muted-copy {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .status-stale {
+        color: #d84315;
+        font-weight: 600;
+      }
+      .queue-summary {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      .queue-stat {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: 1px solid #d6dde3;
+        background: #f8fafc;
+        color: #263238;
+        font-size: 12px;
+      }
+      .queue-note {
+        display: grid;
+        gap: 4px;
+      }
+      .task-chip {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 2px 8px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+      .task-chip-todo {
+        background: #eceff1;
+        color: #455a64;
+      }
+      .task-chip-in_progress {
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+      .task-chip-review {
+        background: #e8eaf6;
+        color: #3949ab;
+      }
+      .task-chip-blocked {
+        background: #ffebee;
+        color: #c62828;
+      }
+      .task-chip-unassigned {
+        background: #fff8e1;
+        color: #ef6c00;
+      }
+      .progress-cell {
+        min-width: 190px;
+      }
+      .progress-meter {
+        width: 100%;
+        height: 8px;
+        margin-bottom: 6px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #e4ebef;
+      }
+      .progress-meter-fill {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #1565c0, #26a69a);
+      }
+      .recent-activity-list {
+        display: grid;
+        gap: 10px;
+      }
+      .activity-feed-item {
+        border: 1px solid #e0e6ea;
+        border-radius: 10px;
+        padding: 10px 12px;
+        background: linear-gradient(180deg, #ffffff, #f8fbfd 100%);
+      }
+      .activity-feed-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+      .activity-feed-role {
+        color: #1565c0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .activity-feed-type {
+        color: #455a64;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .activity-feed-summary {
+        color: #102027;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      .activity-feed-meta {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .empty-state {
+        color: var(--muted);
+        font-size: 13px;
+        padding: 12px 0;
+      }
+      .role-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .role-table th,
+      .role-table td {
+        border-bottom: 1px solid #eceff1;
+        padding: 8px 10px;
+        text-align: left;
+      }
+      .role-table th {
+        background: #f7fafc;
+        color: #455a64;
+        font-size: 12px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+      .role-table tr:last-child td {
+        border-bottom: none;
+      }
+      @media (max-width: 1100px) {
+        .overview-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .controls {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 960px) {
+        .dashboard-grid {
+          grid-template-columns: 1fr;
+        }
+        .panel-span-full {
+          grid-column: auto;
+        }
+      }
+      @media (max-width: 640px) {
+        h1 {
+          font-size: 20px;
+        }
+        .overview-grid {
+          grid-template-columns: 1fr;
+        }
+        .controls {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="header">
+        <h1>Codex Team Activity Viewer (Web)</h1>
+        <div class="meta">
+          <span id="status">Refreshing every 5s</span>
+          <span id="updated">Last refresh: never</span>
+          <span id="window-label">Window: last 1.00h</span>
+          <span id="events-label">Events: 0</span>
+          <span id="roles-label">Roles: 0</span>
+          <span id="attention-label">Attention: -</span>
+          <span id="health-label">Health: -</span>
+          <span id="progress-label">Progress: -</span>
+        </div>
+      </div>
+
+      <div id="overview-card-grid" class="overview-grid" aria-label="Project overview cards">
+        <article class="overview-card overview-card-info">
+          <div class="overview-eyebrow">Project Health</div>
+          <div class="overview-value">-</div>
+          <div class="overview-detail">Waiting for the first viewer snapshot.</div>
+          <div class="overview-meta">Signals will appear after data loads.</div>
+        </article>
+        <article class="overview-card overview-card-info">
+          <div class="overview-eyebrow">Attention Lanes</div>
+          <div class="overview-value">-</div>
+          <div class="overview-detail">Waiting for lanes needing operator attention.</div>
+          <div class="overview-meta">Critical, warning, watch, and info counts appear here.</div>
+        </article>
+        <article class="overview-card overview-card-info">
+          <div class="overview-eyebrow">Blocked Work</div>
+          <div class="overview-value">-</div>
+          <div class="overview-detail">Waiting for blocked-task visibility.</div>
+          <div class="overview-meta">Oldest blocker age and notes appear here.</div>
+        </article>
+        <article class="overview-card overview-card-info">
+          <div class="overview-eyebrow">Operator Activity</div>
+          <div class="overview-value">-</div>
+          <div class="overview-detail">Waiting for feedback and task-injection activity.</div>
+          <div class="overview-meta">Latest operator event summary will appear here.</div>
+        </article>
+      </div>
+
+      <div class="panel">
+        <h2>Status Lanes</h2>
+        <div class="lane-controls controls" aria-label="View controls">
+          <div class="control compact-control">
+            <label for="duration-hours">Window Duration (hours)</label>
+            <input id="duration-hours" type="number" min="0.25" max="168" step="0.25" value="1" />
+          </div>
+        </div>
+        <div class="hidden-controls" aria-hidden="true">
+          <input id="attention-only" type="checkbox" />
+          <input id="role-filter" type="text" />
+          <input id="show-system" type="checkbox" />
+          <button id="reset-view" type="button" hidden>Reset View</button>
+          <input id="zoom-level" type="range" min="1" max="12" step="0.25" value="1" />
+          <span id="zoom-value">1.00x</span>
+          <input id="offset-hours" type="range" min="0" max="24" step="0.25" value="0" />
+          <span id="offset-value">0.00h</span>
+          <input id="follow-now" type="checkbox" checked />
+        </div>
+        <div id="chart-scroll" class="chart-scroll">
+          <svg id="status-svg" width="1200" height="420" role="img" aria-label="Agent status lanes"></svg>
+        </div>
+        <div class="color-legend">
+          <span class="color-item"><span class="swatch" style="background:#76B900"></span>Active</span>
+          <span class="color-item"><span class="swatch" style="background:#b0bec5"></span>Idle</span>
+          <span class="color-item"><span class="swatch" style="background:#fb8c00"></span>Testing</span>
+          <span class="color-item"><span class="swatch" style="background:#3949ab"></span>Review</span>
+          <span class="color-item"><span class="swatch" style="background:#e53935"></span>Blocked</span>
+          <span class="color-item"><span class="swatch" style="background:#00897b"></span>Done</span>
+          <span class="color-item"><span class="swatch" style="background:#d81b60"></span>Needs Input</span>
+          <span class="color-item"><span class="swatch" style="background:#455a64"></span>Offline</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Status Meanings</h2>
+        <div class="legend">
+          <div><strong>Active</strong>: lane is actively processing work.</div>
+          <div><strong>Idle</strong>: lane is healthy but not currently executing work (including parked on-demand lanes).</div>
+          <div><strong>Testing</strong>: lane is running test gate/verification work.</div>
+          <div><strong>Review</strong>: task is waiting for review/approval.</div>
+          <div><strong>Blocked</strong>: task is blocked and needs intervention.</div>
+          <div><strong>Done</strong>: lane's current task completed in this window.</div>
+          <div><strong>Needs Input</strong>: lane appears stalled or awaiting intervention.</div>
+          <div><strong>Offline</strong>: lane process is not running.</div>
+          <div><strong>Timeline</strong>: solid segments show recorded history, but the trailing open segment is reconciled to the canonical live snapshot status so the bar, lane tint, and label stay aligned.</div>
+          <div><strong>Attention</strong>: urgency badge is separate from the canonical lane status color.</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="panel panel-span-full">
+          <div class="panel-header">
+            <div>
+              <h2>Live Lane Health</h2>
+              <div class="panel-copy">Real-time lane status, worker lifecycle ownership cues, and the most actionable role details.</div>
+            </div>
+          </div>
+          <div class="lane-table-wrap">
+            <table class="lane-table" aria-label="Live lane health table">
+              <thead>
+                <tr>
+                  <th>Role</th>
+                  <th>Task</th>
+                  <th>Status</th>
+                  <th>Lifecycle / Active Task</th>
+                  <th>Attention</th>
+                  <th>Heartbeat Age</th>
+                  <th>Task Age</th>
+                  <th>Last Event Age</th>
+                  <th>Activity / Inspect</th>
+                </tr>
+              </thead>
+              <tbody id="lane-table-body">
+                <tr>
+                  <td colspan="9" class="mono">Loading lane health...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Lanes Needing Attention</h2>
+              <div class="panel-copy">A compact view of non-healthy lanes so blockers and intervention requests do not get buried in the full lane table.</div>
+            </div>
+          </div>
+          <div id="attention-summary" class="queue-summary" aria-label="Attention lane summary">
+            <span class="queue-stat">Waiting for attention metrics...</span>
+          </div>
+          <div class="lane-table-wrap">
+            <table class="lane-table" aria-label="Attention lanes table">
+              <thead>
+                <tr>
+                  <th>Role</th>
+                  <th>Task</th>
+                  <th>Status</th>
+                  <th>Why</th>
+                </tr>
+              </thead>
+              <tbody id="attention-body">
+                <tr>
+                  <td colspan="4" class="mono">Loading attention lanes...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Blocked Work</h2>
+              <div class="panel-copy">Blocked tasks separated from the broader queue so operators can see explicit unblock requests immediately.</div>
+            </div>
+          </div>
+          <div id="blocked-work-summary" class="queue-summary" aria-label="Blocked work summary">
+            <span class="queue-stat">Waiting for blocker metrics...</span>
+          </div>
+          <div class="lane-table-wrap">
+            <table class="lane-table" aria-label="Blocked work table">
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Role</th>
+                  <th>Age</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="blocked-work-body">
+                <tr>
+                  <td colspan="4" class="mono">Loading blocked work...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Operator Activity</h2>
+              <div id="operator-activity-summary" class="panel-copy">Waiting for operator feedback and task-injection activity...</div>
+            </div>
+          </div>
+          <div id="operator-activity-body" class="recent-activity-list" aria-label="Operator activity feed">
+            <div class="empty-state mono">Loading operator activity...</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Queue Health</h2>
+              <div class="panel-copy">Open work ordered by urgency so operators can see backlog pressure and assignment gaps quickly.</div>
+            </div>
+          </div>
+          <div id="queue-summary" class="queue-summary" aria-label="Queue health summary">
+            <span class="queue-stat">Waiting for queue metrics...</span>
+          </div>
+          <div class="lane-table-wrap">
+            <table class="lane-table" aria-label="Queue health table">
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Role</th>
+                  <th>State</th>
+                  <th>Age</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="queue-health-body">
+                <tr>
+                  <td colspan="5" class="mono">Loading queue health...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Cross-Role Activity</h2>
+              <div id="recent-activity-summary" class="panel-copy">Waiting for recent cross-role activity...</div>
+            </div>
+          </div>
+          <div id="recent-activity-body" class="recent-activity-list" aria-label="Recent activity feed">
+            <div class="empty-state mono">Loading recent activity...</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Role Task Progress</h2>
+              <div class="panel-copy">Backlog and completion by role, paired with the current lane status to show execution pressure.</div>
+            </div>
+          </div>
+          <div class="lane-table-wrap">
+            <table class="role-table" aria-label="Role task progress table">
+              <thead>
+                <tr>
+                  <th>Role</th>
+                  <th>Total</th>
+                  <th>Todo</th>
+                  <th>In Progress</th>
+                  <th>Review</th>
+                  <th>Blocked</th>
+                  <th>Done</th>
+                  <th>Canceled</th>
+                  <th>Progress</th>
+                </tr>
+              </thead>
+              <tbody id="role-progress-body">
+                <tr>
+                  <td colspan="9" class="mono">Loading role progress...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Summary</h2>
+              <div class="panel-copy">Markdown snapshot exported from the harness for terminal and artifact consumers.</div>
+            </div>
+          </div>
+          <pre id="summary" class="summary">Loading summary...</pre>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const STATUS_COLORS = {
+        idle: "#b0bec5",
+        active: "#76B900",
+        testing: "#fb8c00",
+        review: "#3949ab",
+        blocked: "#e53935",
+        done: "#00897b",
+        needs_input: "#d81b60",
+        offline: "#455a64",
+      };
+      const LIVE_TAIL_MIN_PX = 32;
+      const LIVE_TAIL_MAX_PX = 112;
+      const LIVE_TAIL_RATIO = 0.08;
+      const ROLE_PALETTE = ["#1565c0", "#2e7d32", "#6a1b9a", "#ef6c00", "#00838f", "#283593", "#00897b", "#ad1457"];
+      const KNOWN_STATUSES = new Set(Object.keys(STATUS_COLORS));
+
+      const REFRESH_MS = 5000;
+      const REFRESH_GENERATION_ATTEMPTS = 3;
+      const REFRESH_GENERATION_RETRY_MS = 120;
+      const DEFAULT_DURATION_HOURS = 1;
+      const state = {
+        events: [],
+        snapshot: null,
+        generationId: null,
+        roles: [],
+        durationHours: DEFAULT_DURATION_HOURS,
+        zoom: 1,
+        offsetHours: 0,
+        followNow: true,
+        attentionOnly: false,
+        roleQuery: "",
+        showSystem: false,
+      };
+
+      const durationInput = document.getElementById("duration-hours");
+      const zoomInput = document.getElementById("zoom-level");
+      const offsetInput = document.getElementById("offset-hours");
+      const followNowInput = document.getElementById("follow-now");
+      const attentionOnlyInput = document.getElementById("attention-only");
+      const roleFilterInput = document.getElementById("role-filter");
+      const showSystemInput = document.getElementById("show-system");
+      const resetBtn = document.getElementById("reset-view");
+      const zoomValue = document.getElementById("zoom-value");
+      const offsetValue = document.getElementById("offset-value");
+      const statusEl = document.getElementById("status");
+      const updatedEl = document.getElementById("updated");
+      const windowLabelEl = document.getElementById("window-label");
+      const eventsLabelEl = document.getElementById("events-label");
+      const rolesLabelEl = document.getElementById("roles-label");
+      const attentionLabelEl = document.getElementById("attention-label");
+      const healthLabelEl = document.getElementById("health-label");
+      const progressLabelEl = document.getElementById("progress-label");
+      const overviewCardGrid = document.getElementById("overview-card-grid");
+      const summaryEl = document.getElementById("summary");
+      const chartScroll = document.getElementById("chart-scroll");
+      const statusSvg = document.getElementById("status-svg");
+      const laneTableBody = document.getElementById("lane-table-body");
+      const attentionSummaryEl = document.getElementById("attention-summary");
+      const attentionBody = document.getElementById("attention-body");
+      const blockedWorkSummaryEl = document.getElementById("blocked-work-summary");
+      const blockedWorkBody = document.getElementById("blocked-work-body");
+      const queueSummaryEl = document.getElementById("queue-summary");
+      const queueHealthBody = document.getElementById("queue-health-body");
+      const operatorActivitySummaryEl = document.getElementById("operator-activity-summary");
+      const operatorActivityBody = document.getElementById("operator-activity-body");
+      const recentActivitySummaryEl = document.getElementById("recent-activity-summary");
+      const recentActivityBody = document.getElementById("recent-activity-body");
+      const roleProgressBody = document.getElementById("role-progress-body");
+
+      function stampUrl(url) {
+        const ts = Date.now();
+        const sep = url.includes("?") ? "&" : "?";
+        return `${url}${sep}t=${ts}`;
+      }
+
+      function sleep(ms) {
+        return new Promise((resolve) => window.setTimeout(resolve, ms));
+      }
+
+      function escapeHtml(text) {
+        return String(text)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      }
+
+      function roleColor(role, idx) {
+        return ROLE_PALETTE[idx % ROLE_PALETTE.length];
+      }
+
+      function parseCsvLine(line) {
+        const fields = [];
+        let current = "";
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i += 1) {
+          const ch = line[i];
+          if (inQuotes) {
+            if (ch === '"') {
+              if (line[i + 1] === '"') {
+                current += '"';
+                i += 1;
+              } else {
+                inQuotes = false;
+              }
+            } else {
+              current += ch;
+            }
+          } else if (ch === ',') {
+            fields.push(current);
+            current = "";
+          } else if (ch === '"') {
+            inQuotes = true;
+          } else {
+            current += ch;
+          }
+        }
+        fields.push(current);
+        return fields;
+      }
+
+      function parseEventsCsv(text) {
+        const lines = text.split(/\r?\n/).filter((line) => line.trim().length > 0);
+        if (lines.length <= 1) {
+          return { rows: [], generationId: null };
+        }
+        const header = parseCsvLine(lines[0]).map((field) => String(field || "").trim().toLowerCase());
+        const generationColumn = header.indexOf("generation_id");
+        const rows = [];
+        let generationId = null;
+        for (let i = 1; i < lines.length; i += 1) {
+          const fields = parseCsvLine(lines[i]);
+          const [timestamp, role, kind] = fields;
+          const rowGeneration = generationColumn >= 0 ? String(fields[generationColumn] || "").trim() : "";
+          const message = generationColumn >= 0 ? fields[4] || "" : fields[3] || "";
+          const ts = Date.parse(timestamp);
+          if (!Number.isFinite(ts) || !role) {
+            continue;
+          }
+          if (!generationId && rowGeneration) {
+            generationId = rowGeneration;
+          }
+          rows.push({ ts, role, kind, message, generationId: rowGeneration || null });
+        }
+        rows.sort((a, b) => a.ts - b.ts);
+        return { rows, generationId };
+      }
+
+      function snapshotGenerationId(snapshot) {
+        const raw = snapshot?.generation_id || snapshot?.timestamp;
+        const value = String(raw || "").trim();
+        return value || null;
+      }
+
+      function summaryGenerationId(text) {
+        const match = String(text || "").match(/^Generation:\s*(.+)$/m);
+        if (!match) {
+          return null;
+        }
+        const value = String(match[1] || "").trim();
+        return value || null;
+      }
+
+      function generationMismatchLabel(snapshotGeneration, eventsGeneration, summaryGeneration) {
+        return `snapshot=${snapshotGeneration || "-"} events=${eventsGeneration || "-"} summary=${summaryGeneration || "-"}`;
+      }
+
+      function deriveRoles(events, snapshot) {
+        const seen = new Set();
+        const ordered = [];
+        const lanes = Array.isArray(snapshot?.lanes) ? snapshot.lanes : [];
+        for (const lane of lanes) {
+          const role = lane?.role;
+          if (role && !seen.has(role)) {
+            seen.add(role);
+            ordered.push(role);
+          }
+        }
+        for (const event of events) {
+          if (!seen.has(event.role)) {
+            seen.add(event.role);
+            ordered.push(event.role);
+          }
+        }
+        return ordered;
+      }
+
+      function normalizeStatus(raw) {
+        if (!raw) {
+          return null;
+        }
+        const token = String(raw).toLowerCase();
+        if (token === "online") {
+          return "active";
+        }
+        if (KNOWN_STATUSES.has(token)) {
+          return token;
+        }
+        return null;
+      }
+
+      function inferStatus(kind, message) {
+        const text = (message || "").toLowerCase();
+        const match = text.match(/status=([a-z_]+)/);
+        if (match) {
+          const parsed = normalizeStatus(match[1]);
+          if (parsed) {
+            return parsed;
+          }
+        }
+        if (kind === "blocker" || text.includes("blocked") || text.includes("blocker")) return "blocked";
+        if (text.includes("review")) return "review";
+        if (text.includes("done")) return "done";
+        if (text.includes("test")) return "testing";
+        if (text.includes("idle")) return "idle";
+        if (text.includes("offline")) return "offline";
+        if (text.includes("needs_input")) return "needs_input";
+        if (kind === "runtime") {
+          return "active";
+        }
+        return "active";
+      }
+
+      function fmtAxisTime(ms) {
+        const d = new Date(ms);
+        const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+        const dd = String(d.getUTCDate()).padStart(2, "0");
+        const hh = String(d.getUTCHours()).padStart(2, "0");
+        const mi = String(d.getUTCMinutes()).padStart(2, "0");
+        return `${mm}-${dd} ${hh}:${mi}`;
+      }
+
+      function mergeStatusSegments(segments) {
+        const merged = [];
+        for (const segment of segments) {
+          if (!segment || !Number.isFinite(segment.start) || !Number.isFinite(segment.end)) {
+            continue;
+          }
+          if (segment.end <= segment.start) {
+            continue;
+          }
+          const status = normalizeStatus(segment.status) || "idle";
+          const previous = merged[merged.length - 1];
+          if (previous && previous.status === status && Math.abs(previous.end - segment.start) <= 1) {
+            previous.end = segment.end;
+            continue;
+          }
+          merged.push({ start: segment.start, end: segment.end, status });
+        }
+        return merged;
+      }
+
+      function reconcileLiveTailStatus(segments, liveStatus) {
+        const normalized = normalizeStatus(liveStatus);
+        if (!normalized || !segments.length) {
+          return segments;
+        }
+
+        const reconciled = segments.map((segment) => ({ ...segment }));
+        reconciled[reconciled.length - 1].status = normalized;
+        return mergeStatusSegments(reconciled);
+      }
+
+      function buildSegmentsForRole(role, startMs, endMs, liveStatus) {
+        const roleEvents = state.events.filter((event) => event.role === role && event.ts <= endMs);
+        let currentStatus = "idle";
+        let cursor = startMs;
+        const segments = [];
+
+        for (const event of roleEvents) {
+          const nextStatus = inferStatus(event.kind, event.message);
+
+          if (event.ts < startMs) {
+            currentStatus = nextStatus;
+            continue;
+          }
+
+          const t = Math.min(endMs, Math.max(startMs, event.ts));
+          if (t > cursor) {
+            segments.push({ start: cursor, end: t, status: currentStatus });
+          }
+          currentStatus = nextStatus;
+          cursor = t;
+        }
+
+        if (cursor < endMs) {
+          segments.push({ start: cursor, end: endMs, status: currentStatus });
+        }
+
+        if (!segments.length) {
+          segments.push({ start: startMs, end: endMs, status: currentStatus });
+        }
+
+        const reconciledSegments = reconcileLiveTailStatus(segments, liveStatus);
+        return {
+          segments: reconciledSegments.length ? reconciledSegments : segments,
+          latest: currentStatus,
+          current: normalizeStatus(liveStatus) || currentStatus,
+        };
+      }
+
+      function updateOffsetBounds(nowMs) {
+        let oldest = nowMs;
+        if (state.events.length > 0) {
+          oldest = state.events[0].ts;
+        }
+        const maxOffset = Math.max(24, Math.ceil((nowMs - oldest) / (60 * 60 * 1000)) + 1);
+        offsetInput.max = String(maxOffset);
+        if (state.offsetHours > maxOffset) {
+          state.offsetHours = maxOffset;
+          offsetInput.value = String(maxOffset);
+        }
+      }
+
+      function fmtAge(seconds) {
+        if (!Number.isFinite(seconds) || seconds < 0) {
+          return "-";
+        }
+        if (seconds < 60) {
+          return `${Math.floor(seconds)}s`;
+        }
+        const mins = Math.floor(seconds / 60);
+        if (mins < 60) {
+          return `${mins}m`;
+        }
+        const hours = Math.floor(mins / 60);
+        const rem = mins % 60;
+        return rem === 0 ? `${hours}h` : `${hours}h ${rem}m`;
+      }
+
+      function fmtAgeClock(seconds) {
+        if (!Number.isFinite(seconds) || seconds < 0) {
+          return "-";
+        }
+        const total = Math.floor(seconds);
+        const hh = Math.floor(total / 3600);
+        const mm = Math.floor((total % 3600) / 60);
+        const ss = total % 60;
+        return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
+      }
+
+      function compactText(value, maxLen = 58) {
+        if (value === null || value === undefined || String(value).trim() === "") {
+          return "-";
+        }
+        const text = String(value).trim();
+        if (text.length <= maxLen) {
+          return text;
+        }
+        return `${text.slice(0, maxLen - 3)}...`;
+      }
+
+      function resultStatus(result) {
+        if (result && typeof result === "object" && result.status !== undefined && result.status !== null) {
+          return String(result.status);
+        }
+        return "-";
+      }
+
+      function latestResultContext(lane) {
+        const ordered = [
+          { label: "push", result: lane?.last_push_result },
+          { label: "test", result: lane?.last_test_result },
+          { label: "work", result: lane?.last_work_result },
+        ];
+        for (const entry of ordered) {
+          if (entry.result && typeof entry.result === "object") {
+            return entry;
+          }
+        }
+        return null;
+      }
+
+      function inspectionRefsForLane(lane) {
+        if (lane?.inspection_refs && typeof lane.inspection_refs === "object") {
+          return lane.inspection_refs;
+        }
+        return null;
+      }
+
+      function renderActivityInspectCell(lane) {
+        const workStatus = escapeHtml(resultStatus(lane?.last_work_result));
+        const testStatus = escapeHtml(resultStatus(lane?.last_test_result));
+        const pushStatus = escapeHtml(resultStatus(lane?.last_push_result));
+        const progressCheckin = lane?.last_progress_checkin && typeof lane.last_progress_checkin === "object" ? lane.last_progress_checkin : null;
+        const activeSignal = lane?.active_signal && typeof lane.active_signal === "object" ? lane.active_signal : null;
+        const sections = [
+          `<div class="mono">Work: ${workStatus}</div>`,
+          `<div class="mono">Test: ${testStatus}</div>`,
+          `<div class="mono">Push: ${pushStatus}</div>`,
+        ];
+
+        const checkinStatus = compactText(lane?.progress_checkin_status || "-", 18);
+        const checkinAge = fmtAge(Number(lane?.last_progress_checkin_age_seconds));
+        if (progressCheckin) {
+          const kind = escapeHtml(compactText(progressCheckin.kind || "progress", 16));
+          const summary = escapeHtml(compactText(progressCheckin.summary || "-", 120));
+          sections.push(`<div class="mono">Check-in: ${kind} status=${escapeHtml(checkinStatus)} age=${escapeHtml(checkinAge)}</div>`);
+          sections.push(`<div>${summary}</div>`);
+          if (progressCheckin.next_step) {
+            sections.push(`<div class="muted-copy">next=${escapeHtml(compactText(progressCheckin.next_step, 120))}</div>`);
+          }
+        } else if (lane?.progress_checkin_status && lane.progress_checkin_status !== "not_applicable") {
+          sections.push(
+            `<div class="mono">Check-in: ${escapeHtml(checkinStatus)} age=${escapeHtml(checkinAge)}</div><div class="muted-copy">${escapeHtml(compactText(lane?.progress_checkin_reason || "-", 140))}</div>`,
+          );
+        }
+
+        if (activeSignal) {
+          const signalName = escapeHtml(compactText(activeSignal.signal || "needs_decision", 20));
+          const severity = escapeHtml(compactText(activeSignal.severity || "warning", 16));
+          const action = escapeHtml(compactText(activeSignal.recommended_action || "review_soon", 20));
+          sections.push(`<div class="mono">Signal: ${signalName} severity=${severity} action=${action}</div>`);
+          sections.push(`<div>${escapeHtml(compactText(activeSignal.summary || "-", 140))}</div>`);
+          if (activeSignal.next_step) {
+            sections.push(`<div class="muted-copy">next=${escapeHtml(compactText(activeSignal.next_step, 120))}</div>`);
+          }
+        }
+
+        const active = lane?.active_command && typeof lane.active_command === "object" ? lane.active_command : null;
+        const latest = latestResultContext(lane);
+        if (active) {
+          const phase = escapeHtml(compactText(active.phase || "-", 16));
+          const status = escapeHtml(compactText(active.status || "running", 16));
+          const age = escapeHtml(fmtAge(Number(active.age_seconds)));
+          sections.push(`<div class="mono">Active: ${phase} ${status} age=${age}</div>`);
+          if (active.command) {
+            sections.push(`<div class="path-ref">cmd=${escapeHtml(compactText(active.command, 120))}</div>`);
+          }
+        } else if (latest?.result?.command) {
+          sections.push(
+            `<div class="mono">Recent: ${escapeHtml(latest.label)} ${escapeHtml(compactText(latest.result.status || "-", 16))}</div>`,
+          );
+          sections.push(`<div class="path-ref">cmd=${escapeHtml(compactText(latest.result.command, 120))}</div>`);
+        }
+
+        const tailSource = active?.output_tail
+          ? { label: "live tail", text: active.output_tail }
+          : latest?.result?.output_tail
+            ? { label: `${latest.label} tail`, text: latest.result.output_tail }
+            : null;
+        if (tailSource) {
+          sections.push(
+            `<div class="activity-tail"><strong>${escapeHtml(tailSource.label)}:</strong> ${escapeHtml(compactText(tailSource.text, 220))}</div>`,
+          );
+        }
+
+        const refs = inspectionRefsForLane(lane);
+        const refLines = [];
+        const showDefaultRefs =
+          refs &&
+          refs.source === "lane_default" &&
+          (lane?.current_task_id || attentionRank(lane?.attention_level) > 0 || laneViewerStatus(lane) !== "idle");
+        if (refs && (refs.source !== "lane_default" || showDefaultRefs)) {
+          const inspectSource = compactText(
+            refs.phase ? `${refs.source || "inspect"}/${refs.phase}` : refs.source || "inspect",
+            32,
+          );
+          refLines.push(`<div class="muted-copy">Inspect: ${escapeHtml(inspectSource)}</div>`);
+          for (const [label, value] of [
+            ["log", refs.live_log_path],
+            ["transcript", refs.transcript_path],
+            ["meta", refs.metadata_path],
+            ["manifest", refs.cycle_manifest_path],
+            ["stdin", refs.stdin_path],
+            ["cycles", refs.cycle_root_path],
+          ]) {
+            if (value) {
+              refLines.push(`<div class="path-ref">${label}=${escapeHtml(compactText(value, 112))}</div>`);
+            }
+          }
+        }
+
+        if (!active && !latest && !refLines.length) {
+          sections.push('<div class="muted-copy">No recent command context.</div>');
+        }
+        if (refLines.length) {
+          sections.push(...refLines);
+        }
+        return `<div class="activity-stack">${sections.join("")}</div>`;
+      }
+
+      function heartbeatViewerStatus(raw) {
+        const lowered = String(raw || "").trim().toLowerCase();
+        if (!lowered || lowered === "-") {
+          return null;
+        }
+        if (lowered === "idle" || lowered === "sleeping") return "idle";
+        if (lowered === "awaiting_review" || lowered === "review") return "review";
+        if (lowered === "blocked") return "blocked";
+        if (lowered === "needs_input") return "needs_input";
+        if (lowered === "executing_test_gate") return "testing";
+        if (lowered === "done" || lowered === "completed") return "done";
+        if (lowered === "offline" || lowered === "down") return "offline";
+        return "active";
+      }
+
+      function taskViewerStatus(raw) {
+        const lowered = String(raw || "").trim().toLowerCase();
+        if (!lowered || lowered === "todo" || lowered === "idle" || lowered === "canceled") return "idle";
+        if (lowered === "in_progress") return "active";
+        if (lowered === "review") return "review";
+        if (lowered === "blocked") return "blocked";
+        if (lowered === "done") return "done";
+        return "active";
+      }
+
+      function laneViewerStatus(lane) {
+        if (!lane || typeof lane !== "object") {
+          return null;
+        }
+        const explicit = normalizeStatus(lane?.viewer_status);
+        if (explicit) {
+          return explicit;
+        }
+
+        const laneState = String(lane?.lane_process_state || "idle").trim().toLowerCase();
+        const taskState = String(lane?.fsm_state || "idle").trim().toLowerCase();
+        const taskStatus = taskViewerStatus(taskState);
+        const heartbeatStatus = heartbeatViewerStatus(lane?.last_heartbeat_status);
+
+        if (laneState === "offline") return "offline";
+        if (laneState === "stalled") return "needs_input";
+        if (taskStatus === "blocked") return "blocked";
+        if (heartbeatStatus === "needs_input") return "needs_input";
+        if (laneState === "starting") return taskState === "in_progress" ? "active" : "idle";
+        if (laneState === "parked") return "idle";
+        if (heartbeatStatus && heartbeatStatus !== "active") {
+          return heartbeatStatus;
+        }
+
+        if (heartbeatStatus === "active" && taskStatus === "idle") {
+          return "active";
+        }
+        return taskStatus;
+      }
+
+      function humanizeToken(raw, fallback = "-") {
+        const text = String(raw || "").trim();
+        if (!text) {
+          return fallback;
+        }
+        return text.replaceAll("_", " ");
+      }
+
+      function lifecycleBadgeClass(lane) {
+        const roleKind = laneRoleKind(lane);
+        const laneState = String(lane?.lane_process_state || "").trim().toLowerCase();
+        const lifecycleAction = String(lane?.worker_lifecycle?.action || "").trim().toLowerCase();
+
+        if (roleKind === "system") return "badge badge-ok";
+        if (laneState === "offline") return "badge badge-critical";
+        if (laneState === "stalled") return "badge badge-warning";
+        if (laneState === "starting") return "badge badge-watch";
+        if (laneState === "parked" || lifecycleAction === "parked") return "badge badge-info";
+        return "badge badge-ok";
+      }
+
+      function lifecycleLabelForLane(lane) {
+        const roleKind = laneRoleKind(lane);
+        const laneState = String(lane?.lane_process_state || "idle").trim().toLowerCase();
+        const lifecycleAction = String(lane?.worker_lifecycle?.action || "").trim().toLowerCase();
+
+        if (roleKind === "system") {
+          if (laneState === "active") return "service online";
+          if (laneState === "starting") return "service starting";
+          if (laneState === "offline") return "service offline";
+          return "system lane";
+        }
+        if (lifecycleAction === "spawned") return "worker spawned";
+        if (lifecycleAction === "parked") return "worker parked";
+        if (lifecycleAction === "restarted") return "worker restarted";
+        if (laneState === "parked") return "worker parked";
+        if (laneState === "starting") return "worker starting";
+        if (laneState === "stalled") return "worker stalled";
+        if (laneState === "offline") return "worker offline";
+        if (laneState === "active") return "worker running";
+        return "worker idle";
+      }
+
+      function lifecycleReasonForLane(lane) {
+        const lifecycleReason = String(lane?.worker_lifecycle?.reason || "").trim().toLowerCase();
+        if (lifecycleReason === "spawn_for_assigned_task") {
+          return "Spawned because an assigned task became executable.";
+        }
+        if (lifecycleReason === "parked_idle") {
+          return "Parked because the lane has no assigned executable work.";
+        }
+        if (lifecycleReason) {
+          return humanizeToken(lifecycleReason);
+        }
+
+        const laneReason = String(lane?.lane_process_reason || "").trim();
+        if (laneReason) {
+          return laneReason;
+        }
+
+        const laneState = String(lane?.lane_process_state || "idle").trim().toLowerCase();
+        if (laneState === "parked") {
+          return "Lane is intentionally parked until executable work is assigned.";
+        }
+        if (laneState === "active") {
+          return "Worker is running and reporting healthy heartbeats.";
+        }
+        if (laneState === "starting") {
+          return "Worker launched and is still inside startup grace.";
+        }
+        if (laneState === "stalled") {
+          return "Worker heartbeat is stale or missing.";
+        }
+        if (laneState === "offline") {
+          return "Worker process is not running.";
+        }
+        return "No lifecycle reason recorded.";
+      }
+
+      function lifecycleAgeText(lane) {
+        const lifecycleAge = Number(lane?.worker_lifecycle_age_seconds);
+        if (Number.isFinite(lifecycleAge)) {
+          return fmtAgeClock(lifecycleAge);
+        }
+        const launchAge = Number(lane?.worker_launch_age_seconds);
+        if (Number.isFinite(launchAge)) {
+          return fmtAgeClock(launchAge);
+        }
+        return "-";
+      }
+
+      function taskOwnershipSummary(lane) {
+        const roleKind = laneRoleKind(lane);
+        const taskId = String(lane?.current_task_id || "").trim();
+        const laneState = String(lane?.lane_process_state || "idle").trim().toLowerCase();
+        const taskState = String(lane?.fsm_state || "").trim().toLowerCase();
+        const taskAge = fmtAgeClock(Number(lane?.current_task_age_seconds));
+
+        if (roleKind === "system") {
+          return "System lane; no project task is assigned.";
+        }
+        if (!taskId || taskId === "-") {
+          if (laneState === "parked") {
+            return "No executable task assigned; lane is parked.";
+          }
+          return "No assigned task recorded.";
+        }
+
+        let prefix = "Holding assigned task";
+        if (taskState === "in_progress") prefix = "Holding active task";
+        else if (taskState === "review") prefix = "Holding review task";
+        else if (taskState === "blocked") prefix = "Holding blocked task";
+        else if (taskState === "todo") prefix = "Holding queued task";
+        else if (taskState === "done") prefix = "Holding completed task";
+
+        return taskAge !== "-" ? `${prefix} ${taskId} | updated ${taskAge}` : `${prefix} ${taskId}`;
+      }
+
+      function renderLifecycleTaskCell(lane) {
+        const lifecycleLabel = escapeHtml(compactText(lifecycleLabelForLane(lane), 28));
+        const lifecycleAge = lifecycleAgeText(lane);
+        const lifecycleReason = escapeHtml(compactText(lifecycleReasonForLane(lane), 88));
+        const taskSummary = escapeHtml(compactText(taskOwnershipSummary(lane), 88));
+        const coordinator =
+          lane?.last_coordinator_decision && typeof lane.last_coordinator_decision === "object"
+            ? lane.last_coordinator_decision
+            : null;
+        const coordinatorDecision = compactText(humanizeToken(coordinator?.decision || "", "-"), 28);
+        const coordinatorReason = compactText(coordinator?.reason || "", 72);
+        const coordinatorAge = fmtAgeClock(Number(lane?.last_coordinator_decision_age_seconds));
+        const openCycleId = compactText(lane?.open_cycle_id || "", 22);
+        const openCycleAge = fmtAgeClock(Number(lane?.open_cycle_age_seconds));
+        const roleStatus = compactText(lane?.role_task_status_text || "", 72);
+        const sections = [
+          `<div class="inline"><span class="${lifecycleBadgeClass(lane)}">${lifecycleLabel}</span>${lifecycleAge !== "-" ? `<span class="mono">${escapeHtml(lifecycleAge)}</span>` : ""}</div>`,
+          `<div>${lifecycleReason}</div>`,
+          `<div class="mono">${taskSummary}</div>`,
+        ];
+
+        if (openCycleId && openCycleId !== "-") {
+          sections.push(`<div class="muted-copy">cycle=${escapeHtml(openCycleId)} age=${escapeHtml(openCycleAge)}</div>`);
+        }
+        if (coordinatorDecision !== "-") {
+          sections.push(
+            `<div class="muted-copy">coord=${escapeHtml(coordinatorDecision)}${coordinatorAge !== "-" ? ` age=${escapeHtml(coordinatorAge)}` : ""}</div>`,
+          );
+          if (coordinatorReason && coordinatorReason !== "-") {
+            sections.push(`<div class="muted-copy">${escapeHtml(coordinatorReason)}</div>`);
+          }
+        }
+        if (roleStatus && roleStatus !== "-") {
+          sections.push(`<div class="muted-copy">${escapeHtml(roleStatus)}</div>`);
+        }
+
+        return `<div class="activity-stack">${sections.join("")}</div>`;
+      }
+
+      function statusChip(status) {
+        const normalized = normalizeStatus(status) || "idle";
+        const background = STATUS_COLORS[normalized] || STATUS_COLORS.idle;
+        const foreground = normalized === "idle" ? "#263238" : "#ffffff";
+        return `<span class="mono" style="display:inline-flex;align-items:center;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;letter-spacing:0.03em;text-transform:uppercase;background:${background};color:${foreground}">${escapeHtml(normalized)}</span>`;
+      }
+
+      function toCount(value) {
+        const parsed = Number(value);
+        if (!Number.isFinite(parsed)) {
+          return 0;
+        }
+        return Math.trunc(parsed);
+      }
+
+      function snapshotTaskItems() {
+        const items = state.snapshot?.tasks?.items;
+        return Array.isArray(items) ? items : [];
+      }
+
+      function recentActivityItems() {
+        const items = state.snapshot?.recent_activity?.items;
+        return Array.isArray(items) ? items : [];
+      }
+
+      function attentionItems() {
+        const items = state.snapshot?.attention?.items;
+        return Array.isArray(items) ? items : [];
+      }
+
+      function blockedWorkItems() {
+        const items = state.snapshot?.blockers?.items;
+        return Array.isArray(items) ? items : [];
+      }
+
+      function operatorActivityItems() {
+        const items = state.snapshot?.operator_activity?.items;
+        return Array.isArray(items) ? items : [];
+      }
+
+      function roleLaneMap() {
+        const laneByRole = new Map();
+        for (const lane of laneList()) {
+          if (lane?.role && !laneByRole.has(lane.role)) {
+            laneByRole.set(lane.role, lane);
+          }
+        }
+        return laneByRole;
+      }
+
+      function fmtTimestamp(value) {
+        const parsed = Date.parse(String(value || ""));
+        if (!Number.isFinite(parsed)) {
+          return "-";
+        }
+        return new Date(parsed).toLocaleString();
+      }
+
+      function attentionBadgeClass(level) {
+        const normalized = String(level || "ok").toLowerCase();
+        if (normalized === "critical") return "badge badge-critical";
+        if (normalized === "warning") return "badge badge-warning";
+        if (normalized === "watch") return "badge badge-watch";
+        if (normalized === "info") return "badge badge-info";
+        return "badge badge-ok";
+      }
+
+      function attentionRank(level) {
+        const normalized = String(level || "ok").toLowerCase();
+        if (normalized === "critical") return 4;
+        if (normalized === "warning") return 3;
+        if (normalized === "watch") return 2;
+        if (normalized === "info") return 1;
+        return 0;
+      }
+
+      function laneList() {
+        if (!Array.isArray(state.snapshot?.lanes)) {
+          return [];
+        }
+        return state.snapshot.lanes;
+      }
+
+      function laneRoleKind(lane) {
+        return String(lane?.role_kind || "worker").toLowerCase() === "system" ? "system" : "worker";
+      }
+
+      function roleMatchesFilters(role, roleKind = "worker") {
+        const query = state.roleQuery;
+        if (query && !String(role || "").toLowerCase().includes(query)) {
+          return false;
+        }
+        if (!state.showSystem && roleKind === "system") {
+          return false;
+        }
+        return true;
+      }
+
+      function filteredLanes() {
+        const lanes = laneList().filter((lane) => roleMatchesFilters(lane?.role, laneRoleKind(lane)));
+        if (state.attentionOnly) {
+          return lanes.filter((lane) => attentionRank(lane?.attention_level) > 0);
+        }
+        return lanes;
+      }
+
+      function filteredRoles() {
+        const lanes = filteredLanes();
+        if (lanes.length) {
+          const laneRoles = new Set(lanes.map((lane) => lane.role).filter(Boolean));
+          return state.roles.filter((role) => laneRoles.has(role));
+        }
+        const laneByRole = new Map();
+        for (const lane of laneList()) {
+          if (lane?.role && !laneByRole.has(lane.role)) {
+            laneByRole.set(lane.role, lane);
+          }
+        }
+        return state.roles.filter((role) => roleMatchesFilters(role, laneRoleKind(laneByRole.get(role))));
+      }
+
+      function updateAttentionLabel() {
+        const lanes = laneList();
+        if (!lanes.length) {
+          attentionLabelEl.textContent = "Attention: -";
+          return;
+        }
+        let critical = 0;
+        let warning = 0;
+        let watch = 0;
+        let info = 0;
+        for (const lane of lanes) {
+          const rank = attentionRank(lane?.attention_level);
+          if (rank === 4) critical += 1;
+          else if (rank === 3) warning += 1;
+          else if (rank === 2) watch += 1;
+          else if (rank === 1) info += 1;
+        }
+        attentionLabelEl.textContent = `Attention: critical=${critical} warning=${warning} watch=${watch} info=${info}`;
+      }
+
+      function updateHealthLabel() {
+        const health = state.snapshot?.health;
+        if (!health || typeof health !== "object") {
+          healthLabelEl.textContent = "Health: -";
+          return;
+        }
+        const level = compactText(health.level || "ok", 16);
+        const summary = compactText(health.summary || "-", 84);
+        healthLabelEl.textContent = `Health: ${level} | ${summary}`;
+      }
+
+      function overviewCardMarkup({ eyebrow, value, detail, meta, tone = "info" }) {
+        return `
+          <article class="overview-card ${escapeHtml(`overview-card-${tone}`)}">
+            <div class="overview-eyebrow">${escapeHtml(eyebrow)}</div>
+            <div class="overview-value">${escapeHtml(value)}</div>
+            <div class="overview-detail">${escapeHtml(detail)}</div>
+            <div class="overview-meta">${escapeHtml(meta)}</div>
+          </article>
+        `;
+      }
+
+      function renderOverviewCards() {
+        if (!overviewCardGrid) {
+          return;
+        }
+        const snapshot = state.snapshot;
+        if (!snapshot || typeof snapshot !== "object") {
+          overviewCardGrid.innerHTML = [
+            {
+              eyebrow: "Project Health",
+              value: "-",
+              detail: "Waiting for the first viewer snapshot.",
+              meta: "Signals will appear after data loads.",
+              tone: "info",
+            },
+            {
+              eyebrow: "Attention Lanes",
+              value: "-",
+              detail: "Waiting for lanes needing operator attention.",
+              meta: "Critical, warning, watch, and info counts appear here.",
+              tone: "info",
+            },
+            {
+              eyebrow: "Blocked Work",
+              value: "-",
+              detail: "Waiting for blocked-task visibility.",
+              meta: "Oldest blocker age and notes appear here.",
+              tone: "info",
+            },
+            {
+              eyebrow: "Operator Activity",
+              value: "-",
+              detail: "Waiting for feedback and task-injection activity.",
+              meta: "Latest operator event summary will appear here.",
+              tone: "info",
+            },
+          ]
+            .map(overviewCardMarkup)
+            .join("\n");
+          return;
+        }
+
+        const health = snapshot.health && typeof snapshot.health === "object" ? snapshot.health : {};
+        const attentionSection = snapshot.attention && typeof snapshot.attention === "object" ? snapshot.attention : {};
+        const blockedSection = snapshot.blockers && typeof snapshot.blockers === "object" ? snapshot.blockers : {};
+        const operatorSection = snapshot.operator_activity && typeof snapshot.operator_activity === "object" ? snapshot.operator_activity : {};
+        const signalCounts =
+          health.signal_counts && typeof health.signal_counts === "object" ? health.signal_counts : {};
+        const attentionLevels =
+          attentionSection.by_level && typeof attentionSection.by_level === "object" ? attentionSection.by_level : {};
+        const blockedItems = blockedWorkItems();
+        const oldestBlocked = blockedItems[0];
+        const operatorItems = operatorActivityItems();
+        const latestOperator = operatorItems[0];
+        const operatorCounts =
+          operatorSection.by_event_type && typeof operatorSection.by_event_type === "object"
+            ? operatorSection.by_event_type
+            : {};
+
+        overviewCardGrid.innerHTML = [
+          {
+            eyebrow: "Project Health",
+            value: compactText(health.level || "ok", 18),
+            detail: compactText(health.summary || "No notable health signals.", 108),
+            meta: `critical ${toCount(signalCounts.critical)} | warning ${toCount(signalCounts.warning)} | info ${toCount(signalCounts.info)}`,
+            tone: String(health.level || "ok").toLowerCase(),
+          },
+          {
+            eyebrow: "Attention Lanes",
+            value: `${toCount(attentionSection.count)} lanes`,
+            detail:
+              toCount(attentionSection.count) > 0
+                ? compactText(
+                    `${attentionSection.highest_level || "info"} attention: ${attentionItems()[0]?.role || "-"} ${attentionItems()[0]?.attention_reason || ""}`,
+                    108,
+                  )
+                : "No lanes currently require operator attention.",
+            meta: `critical ${toCount(attentionLevels.critical)} | warning ${toCount(attentionLevels.warning)} | watch ${toCount(attentionLevels.watch)} | info ${toCount(attentionLevels.info)}`,
+            tone: String(attentionSection.highest_level || "ok").toLowerCase(),
+          },
+          {
+            eyebrow: "Blocked Work",
+            value: `${toCount(blockedSection.count)} blocked`,
+            detail: oldestBlocked
+              ? compactText(`${oldestBlocked.id || "-"}: ${oldestBlocked.blocker_reason || oldestBlocked.title || "-"}`, 108)
+              : "No blocked tasks recorded in the latest snapshot.",
+            meta: oldestBlocked
+              ? `oldest ${fmtAge(Number(oldestBlocked.blocker_age_seconds ?? oldestBlocked.age_seconds))} | role ${compactText(oldestBlocked.role || "-", 18)}`
+              : "Oldest blocker age will appear here when work is blocked.",
+            tone: toCount(blockedSection.count) > 0 ? "critical" : "ok",
+          },
+          {
+            eyebrow: "Operator Activity",
+            value: `${toCount(operatorSection.count)} items`,
+            detail: latestOperator
+              ? compactText(`${latestOperator.role || "-"}: ${latestOperator.summary || latestOperator.event_type || "-"}`, 108)
+              : "No feedback or task-injection activity recorded yet.",
+            meta: latestOperator
+              ? `feedback ${toCount(operatorCounts.feedback_intake)} | injected ${toCount(operatorCounts.task_injected)} | latest ${fmtAge(Number(latestOperator.age_seconds))} ago`
+              : "Feedback and injected-task counts appear here once operator activity is recorded.",
+            tone: latestOperator ? "info" : "ok",
+          },
+        ]
+          .map(overviewCardMarkup)
+          .join("\n");
+      }
+
+      function taskStateLabel(state) {
+        const normalized = String(state || "todo").trim().toLowerCase();
+        if (normalized === "in_progress") {
+          return "in progress";
+        }
+        if (normalized === "blocked") {
+          return "blocked";
+        }
+        if (normalized === "review") {
+          return "review";
+        }
+        return "todo";
+      }
+
+      function taskStateChip(state) {
+        const normalized = String(state || "todo").trim().toLowerCase();
+        const supported = ["todo", "in_progress", "review", "blocked"].includes(normalized) ? normalized : "todo";
+        return `<span class="task-chip task-chip-${escapeHtml(supported)}">${escapeHtml(taskStateLabel(supported))}</span>`;
+      }
+
+      function renderQueueHealth() {
+        const tasksSection = state.snapshot?.tasks;
+        const totals = state.snapshot?.totals;
+        if (!tasksSection || typeof tasksSection !== "object" || !totals || typeof totals !== "object") {
+          queueSummaryEl.innerHTML = '<span class="queue-stat">Waiting for queue metrics...</span>';
+          queueHealthBody.innerHTML = '<tr><td colspan="5" class="mono">No queue data yet.</td></tr>';
+          return;
+        }
+
+        const items = snapshotTaskItems();
+        const visibleCount = Math.min(items.length, 8);
+        queueSummaryEl.innerHTML = [
+          ["Open", tasksSection.open_count],
+          ["Unassigned", tasksSection.unassigned_count],
+          ["In flight", totals.in_flight],
+          ["Review", totals.review],
+          ["Shown", `${visibleCount}/${items.length}`],
+        ]
+          .map(
+            ([label, value]) =>
+              `<span class="queue-stat"><strong>${escapeHtml(label)}</strong><span class="mono">${escapeHtml(value)}</span></span>`,
+          )
+          .join("\n");
+
+        if (!items.length) {
+          queueHealthBody.innerHTML = '<tr><td colspan="5" class="mono">No open tasks in the queue.</td></tr>';
+          return;
+        }
+
+        const rows = items.slice(0, 8).map((item) => {
+          const title = compactText(item.title || "-", 72);
+          const role = compactText(item.role || "-", 24);
+          const assignedRole = compactText(item.assigned_role || "", 24);
+          const intakeSource = compactText(item.intake_source || "manual", 24);
+          const intakePriority = compactText(item.intake_priority || "normal", 16);
+          const parentTaskId = compactText(item.parent_task_id || "", 18);
+          const blockerReason =
+            item.blocker_status === "blocked"
+              ? compactText(item.blocker_reason || "Blocked without a recorded reason.", 88)
+              : null;
+          const notes = [];
+          if (assignedRole && assignedRole !== "-") {
+            notes.push(`<div class="mono">assigned=${escapeHtml(assignedRole)}</div>`);
+          } else {
+            notes.push('<span class="task-chip task-chip-unassigned">unassigned</span>');
+          }
+          if (blockerReason) {
+            notes.push(`<div>${escapeHtml(blockerReason)}</div>`);
+          } else if (toCount(item.review_evidence_count) > 0) {
+            notes.push(`<div class="muted-copy">review evidence=${escapeHtml(item.review_evidence_count)}</div>`);
+          } else {
+            notes.push('<div class="muted-copy">No blocker or review evidence recorded.</div>');
+          }
+          if (intakeSource && intakeSource !== "manual" && intakeSource !== "-") {
+            notes.push(`<div class="muted-copy">source=${escapeHtml(intakeSource)} priority=${escapeHtml(intakePriority)}</div>`);
+          }
+          if (parentTaskId && parentTaskId !== "-") {
+            notes.push(`<div class="muted-copy">parent=${escapeHtml(parentTaskId)}</div>`);
+          }
+
+          return `
+            <tr>
+              <td><div class="mono">${escapeHtml(item.id || "-")}</div><div>${escapeHtml(title)}</div></td>
+              <td><div class="mono">${escapeHtml(role)}</div><div class="muted-copy">updated ${escapeHtml(fmtAge(Number(item.age_seconds)))}</div></td>
+              <td><div>${taskStateChip(item.state)}</div><div class="muted-copy">blocker=${escapeHtml(item.blocker_status || "clear")}</div></td>
+              <td class="mono">${escapeHtml(fmtAgeClock(Number(item.age_seconds)))}</td>
+              <td><div class="queue-note">${notes.join("")}</div></td>
+            </tr>
+          `;
+        });
+
+        queueHealthBody.innerHTML = rows.join("\n");
+      }
+
+      function renderAttentionPanel() {
+        const attentionSection = state.snapshot?.attention;
+        if (!attentionSection || typeof attentionSection !== "object") {
+          attentionSummaryEl.innerHTML = '<span class="queue-stat">Waiting for attention metrics...</span>';
+          attentionBody.innerHTML = '<tr><td colspan="4" class="mono">No attention data yet.</td></tr>';
+          return;
+        }
+
+        const items = attentionItems();
+        const levels = attentionSection.by_level && typeof attentionSection.by_level === "object" ? attentionSection.by_level : {};
+        const visibleCount = Math.min(items.length, 6);
+        attentionSummaryEl.innerHTML = [
+          ["Attention", attentionSection.count],
+          ["Critical", levels.critical],
+          ["Warning", levels.warning],
+          ["Watch", levels.watch],
+          ["Shown", `${visibleCount}/${items.length}`],
+        ]
+          .map(
+            ([label, value]) =>
+              `<span class="queue-stat"><strong>${escapeHtml(label)}</strong><span class="mono">${escapeHtml(value)}</span></span>`,
+          )
+          .join("\n");
+
+        if (!items.length) {
+          attentionBody.innerHTML = '<tr><td colspan="4" class="mono">No lanes currently need attention.</td></tr>';
+          return;
+        }
+
+        attentionBody.innerHTML = items
+          .slice(0, 6)
+          .map((lane) => {
+            const role = compactText(lane.role || "-", 24);
+            const taskId = compactText(lane.current_task_id || "-", 18);
+            const taskTitle = compactText(lane.current_task_title || "-", 64);
+            const viewerStatus = compactText(lane.viewer_status || lane.fsm_state || "idle", 16);
+            const attentionLevelRaw = compactText(lane.attention_level || "ok", 16);
+            const attentionLevel = escapeHtml(attentionLevelRaw);
+            const attentionReason = compactText(lane.attention_reason || "-", 72);
+            const laneState = compactText(lane.lane_process_state || "-", 18);
+            const taskAge = fmtAgeClock(Number(lane.current_task_age_seconds));
+            const heartbeatAge = fmtAgeClock(Number(lane.last_heartbeat_age_seconds));
+            const checkinStatus = compactText(lane.progress_checkin_status || "-", 18);
+            const blockerReason =
+              lane.blocker_status === "blocked" ? compactText(lane.blocker_reason || "blocked", 48) : null;
+            const signalSummary =
+              lane.active_signal && typeof lane.active_signal === "object"
+                ? compactText(
+                    `${lane.active_signal.signal || "signal"} ${lane.active_signal.severity || ""}: ${lane.active_signal.summary || ""}`,
+                    72,
+                  )
+                : null;
+
+            return `
+              <tr>
+                <td><div class="mono">${escapeHtml(role)}</div><div class="muted-copy">${escapeHtml(compactText(lane.role_kind || "worker", 12))}</div></td>
+                <td><div class="mono">${escapeHtml(taskId)}</div><div>${escapeHtml(taskTitle)}</div></td>
+                <td><div>${statusChip(viewerStatus)}</div><div><span class="${attentionBadgeClass(attentionLevelRaw)}">${attentionLevel}</span></div><div class="muted-copy">lane=${escapeHtml(laneState)}</div></td>
+                <td><div>${escapeHtml(attentionReason)}</div><div class="muted-copy">task ${escapeHtml(taskAge)} | heartbeat ${escapeHtml(heartbeatAge)} | check-in ${escapeHtml(checkinStatus)}</div>${blockerReason ? `<div class="muted-copy">blocker=${escapeHtml(blockerReason)}</div>` : ""}${signalSummary ? `<div class="muted-copy">signal=${escapeHtml(signalSummary)}</div>` : ""}</td>
+              </tr>
+            `;
+          })
+          .join("\n");
+      }
+
+      function renderBlockedWork() {
+        const blockersSection = state.snapshot?.blockers;
+        if (!blockersSection || typeof blockersSection !== "object") {
+          blockedWorkSummaryEl.innerHTML = '<span class="queue-stat">Waiting for blocker metrics...</span>';
+          blockedWorkBody.innerHTML = '<tr><td colspan="4" class="mono">No blocker data yet.</td></tr>';
+          return;
+        }
+
+        const items = blockedWorkItems();
+        const visibleCount = Math.min(items.length, 6);
+        blockedWorkSummaryEl.innerHTML = [
+          ["Blocked", blockersSection.count],
+          ["Oldest", blockersSection.oldest_age_seconds == null ? "-" : fmtAge(Number(blockersSection.oldest_age_seconds))],
+          ["Shown", `${visibleCount}/${items.length}`],
+        ]
+          .map(
+            ([label, value]) =>
+              `<span class="queue-stat"><strong>${escapeHtml(label)}</strong><span class="mono">${escapeHtml(value)}</span></span>`,
+          )
+          .join("\n");
+
+        if (!items.length) {
+          blockedWorkBody.innerHTML = '<tr><td colspan="4" class="mono">No blocked tasks in the latest snapshot.</td></tr>';
+          return;
+        }
+
+        blockedWorkBody.innerHTML = items
+          .slice(0, 6)
+          .map((item) => {
+            const notes = [];
+            notes.push(`<div>${escapeHtml(compactText(item.blocker_reason || "Blocked without a recorded reason.", 88))}</div>`);
+            if (item.assigned_role) {
+              notes.push(`<div class="muted-copy">assigned=${escapeHtml(compactText(item.assigned_role, 18))}</div>`);
+            }
+            if (item.intake_source && item.intake_source !== "manual") {
+              notes.push(
+                `<div class="muted-copy">source=${escapeHtml(compactText(item.intake_source, 24))} priority=${escapeHtml(compactText(item.intake_priority || "normal", 16))}</div>`,
+              );
+            }
+
+            return `
+              <tr>
+                <td><div class="mono">${escapeHtml(compactText(item.id || "-", 18))}</div><div>${escapeHtml(compactText(item.title || "-", 68))}</div></td>
+                <td><div class="mono">${escapeHtml(compactText(item.role || "-", 24))}</div><div>${taskStateChip(item.state)}</div></td>
+                <td class="mono">${escapeHtml(fmtAgeClock(Number(item.blocker_age_seconds ?? item.age_seconds)))}</td>
+                <td><div class="queue-note">${notes.join("")}</div></td>
+              </tr>
+            `;
+          })
+          .join("\n");
+      }
+
+      function renderOperatorActivity() {
+        const operatorSection = state.snapshot?.operator_activity;
+        if (!operatorSection || typeof operatorSection !== "object") {
+          operatorActivitySummaryEl.textContent = "Waiting for operator feedback and task-injection activity...";
+          operatorActivityBody.innerHTML = '<div class="empty-state mono">No operator activity yet.</div>';
+          return;
+        }
+
+        const items = operatorActivityItems();
+        const counts = operatorSection.by_event_type && typeof operatorSection.by_event_type === "object" ? operatorSection.by_event_type : {};
+        const visibleCount = Math.min(items.length, 8);
+        operatorActivitySummaryEl.textContent = items.length
+          ? `Showing ${visibleCount} of ${items.length} operator-originated events. feedback=${toCount(counts.feedback_intake)} injected=${toCount(counts.task_injected)}.`
+          : "No operator feedback or task-injection activity recorded in the latest snapshot.";
+
+        if (!items.length) {
+          operatorActivityBody.innerHTML = '<div class="empty-state mono">No operator-originated activity recorded yet.</div>';
+          return;
+        }
+
+        operatorActivityBody.innerHTML = items
+          .slice(0, 8)
+          .map((item) => {
+            const detailBits = [];
+            if (item.task_id) {
+              detailBits.push(`task=${item.task_id}`);
+            }
+            if (item.followup_task_id) {
+              detailBits.push(`follow-up=${item.followup_task_id}`);
+            }
+            if (item.target_role) {
+              detailBits.push(`role=${compactText(item.target_role, 18)}`);
+            }
+            if (item.priority) {
+              detailBits.push(`priority=${compactText(item.priority, 16)}`);
+            }
+            if (item.source) {
+              detailBits.push(`source=${compactText(item.source, 24)}`);
+            }
+            if (item.assigned_role) {
+              detailBits.push(`assigned=${compactText(item.assigned_role, 18)}`);
+            } else if (item.followup_assigned_role) {
+              detailBits.push(`assigned=${compactText(item.followup_assigned_role, 18)}`);
+            }
+
+            return `
+              <article class="activity-feed-item">
+                <div class="activity-feed-top">
+                  <span class="mono">${escapeHtml(fmtAge(Number(item.age_seconds)))}</span>
+                  <span class="activity-feed-role">${escapeHtml(compactText(item.role || "-", 24))}</span>
+                  <span class="activity-feed-type">${escapeHtml(compactText(item.event_type || "-", 28))}</span>
+                </div>
+                <div class="activity-feed-summary">${escapeHtml(compactText(item.summary || "-", 220))}</div>
+                <div class="activity-feed-meta">${escapeHtml(detailBits.join(" | ") || fmtTimestamp(item.timestamp))}</div>
+              </article>
+            `;
+          })
+          .join("\n");
+      }
+
+      function renderRecentActivity() {
+        const recentSection = state.snapshot?.recent_activity;
+        if (!recentSection || typeof recentSection !== "object") {
+          recentActivitySummaryEl.textContent = "Waiting for recent cross-role activity...";
+          recentActivityBody.innerHTML = '<div class="empty-state mono">No recent activity yet.</div>';
+          return;
+        }
+
+        const items = recentActivityItems();
+        const visibleCount = Math.min(items.length, 10);
+        recentActivitySummaryEl.textContent = items.length
+          ? `Showing ${visibleCount} of ${items.length} recent events from the latest snapshot.`
+          : `Snapshot limit ${toCount(recentSection.limit)} events; no recent activity recorded.`;
+
+        if (!items.length) {
+          recentActivityBody.innerHTML = '<div class="empty-state mono">No recent activity recorded in the latest snapshot.</div>';
+          return;
+        }
+
+        recentActivityBody.innerHTML = items
+          .slice(0, 10)
+          .map((item) => {
+            const detailBits = [];
+            if (item.task_id) {
+              detailBits.push(`task=${item.task_id}`);
+            }
+            if (item.followup_task_id) {
+              detailBits.push(`follow-up=${item.followup_task_id}`);
+            }
+            if (item.status) {
+              detailBits.push(`status=${item.status}`);
+            }
+            if (item.decision) {
+              detailBits.push(`decision=${item.decision}`);
+            } else if (item.target_role) {
+              detailBits.push(`role=${compactText(item.target_role, 18)}`);
+            } else if (item.lifecycle_action) {
+              detailBits.push(`lifecycle=${item.lifecycle_action}`);
+            } else if (item.reason) {
+              detailBits.push(`reason=${compactText(item.reason, 48)}`);
+            }
+            if (item.source) {
+              detailBits.push(`source=${compactText(item.source, 24)}`);
+            }
+            if (item.priority) {
+              detailBits.push(`priority=${compactText(item.priority, 16)}`);
+            }
+
+            return `
+              <article class="activity-feed-item">
+                <div class="activity-feed-top">
+                  <span class="mono">${escapeHtml(fmtAge(Number(item.age_seconds)))}</span>
+                  <span class="activity-feed-role">${escapeHtml(compactText(item.role || "-", 24))}</span>
+                  <span class="activity-feed-type">${escapeHtml(compactText(item.event_type || "-", 28))}</span>
+                </div>
+                <div class="activity-feed-summary">${escapeHtml(compactText(item.summary || "-", 220))}</div>
+                <div class="activity-feed-meta">${escapeHtml(detailBits.join(" | ") || fmtTimestamp(item.timestamp))}</div>
+              </article>
+            `;
+          })
+          .join("\n");
+      }
+
+      function renderRoleProgress() {
+        const totals = state.snapshot?.role_totals;
+        if (!totals || typeof totals !== "object") {
+          roleProgressBody.innerHTML = '<tr><td colspan="9" class="mono">No role totals available.</td></tr>';
+          return;
+        }
+
+        const laneByRole = roleLaneMap();
+        const roles = Object.keys(totals).sort((a, b) => {
+          const aCounts = totals[a] && typeof totals[a] === "object" ? totals[a] : {};
+          const bCounts = totals[b] && typeof totals[b] === "object" ? totals[b] : {};
+          const aPressure =
+            toCount(aCounts.blocked) * 1000 +
+            toCount(aCounts.in_progress) * 100 +
+            toCount(aCounts.review) * 10 +
+            toCount(aCounts.todo);
+          const bPressure =
+            toCount(bCounts.blocked) * 1000 +
+            toCount(bCounts.in_progress) * 100 +
+            toCount(bCounts.review) * 10 +
+            toCount(bCounts.todo);
+          return bPressure - aPressure || a.localeCompare(b);
+        });
+        if (!roles.length) {
+          roleProgressBody.innerHTML = '<tr><td colspan="9" class="mono">No role totals available.</td></tr>';
+          return;
+        }
+
+        const rows = roles.map((role) => {
+          const counts = totals[role] && typeof totals[role] === "object" ? totals[role] : {};
+          const lane = laneByRole.get(role);
+          const total = Number(counts.total ?? 0);
+          const done = Number(counts.done ?? 0);
+          const canceled = Number(counts.canceled ?? 0);
+          const complete = done + canceled;
+          const activeBacklog = toCount(counts.in_progress) + toCount(counts.review) + toCount(counts.blocked);
+          const progressValue = total > 0 ? (complete / total) * 100 : 0;
+          const progress = progressValue.toFixed(1);
+          const laneStatus = lane ? compactText(laneViewerStatus(lane) || "-", 16) : "offline";
+          const laneStatusText =
+            lane && lane.role_task_status_text
+              ? compactText(`${laneStatus} lane | ${lane.role_task_status_text}`, 60)
+              : lane
+                ? compactText(`${laneStatus} lane`, 60)
+                : "No live lane context.";
+          return `
+            <tr>
+              <td><div class="mono">${escapeHtml(role)}</div><div class="muted-copy">${escapeHtml(laneStatusText)}</div></td>
+              <td class="mono">${escapeHtml(total)}</td>
+              <td class="mono">${escapeHtml(counts.todo ?? 0)}</td>
+              <td class="mono">${escapeHtml(counts.in_progress ?? 0)}</td>
+              <td class="mono">${escapeHtml(counts.review ?? 0)}</td>
+              <td class="mono">${escapeHtml(counts.blocked ?? 0)}</td>
+              <td class="mono">${escapeHtml(done)}</td>
+              <td class="mono">${escapeHtml(canceled)}</td>
+              <td class="progress-cell">
+                <div class="progress-meter"><span class="progress-meter-fill" style="width:${Math.max(0, Math.min(100, progressValue)).toFixed(1)}%"></span></div>
+                <div class="mono">${escapeHtml(progress)}%</div>
+                <div class="muted-copy">${escapeHtml(complete)}/${escapeHtml(total)} complete | ${escapeHtml(activeBacklog)} active backlog</div>
+              </td>
+            </tr>
+          `;
+        });
+
+        roleProgressBody.innerHTML = rows.join("\n");
+      }
+
+      function renderRefreshStatus() {
+        const snapshotTs = Date.parse(String(state.snapshot?.timestamp || ""));
+        if (Number.isFinite(snapshotTs)) {
+          const ageSeconds = Math.max(0, Math.floor((Date.now() - snapshotTs) / 1000));
+          const stale = ageSeconds > Math.ceil((REFRESH_MS / 1000) * 2);
+          statusEl.textContent = stale
+            ? `Refreshing every ${Math.floor(REFRESH_MS / 1000)}s | snapshot age ${ageSeconds}s (stale)`
+            : `Refreshing every ${Math.floor(REFRESH_MS / 1000)}s | snapshot age ${ageSeconds}s`;
+          statusEl.classList.toggle("status-stale", stale);
+          return;
+        }
+        statusEl.textContent = `Refreshing every ${Math.floor(REFRESH_MS / 1000)}s`;
+        statusEl.classList.remove("status-stale");
+      }
+
+      function lanePriorityScore(lane) {
+        let score = attentionRank(lane?.attention_level) * 1000;
+        const viewerStatus = laneViewerStatus(lane);
+        if (viewerStatus === "offline") score += 500;
+        else if (viewerStatus === "needs_input") score += 420;
+        else if (viewerStatus === "blocked") score += 360;
+        else if (viewerStatus === "review") score += 140;
+        else if (viewerStatus === "testing") score += 100;
+        const laneState = String(lane?.lane_process_state || "").toLowerCase();
+        if (laneState === "offline") score += 450;
+        else if (laneState === "stalled") score += 350;
+        else if (laneState === "starting") score += 120;
+        const taskAge = Number(lane?.current_task_age_seconds);
+        if (Number.isFinite(taskAge)) {
+          score += Math.min(taskAge, 900);
+        }
+        return score;
+      }
+
+      function renderLaneTable() {
+        const lanes = filteredLanes()
+          .slice()
+          .sort((a, b) => lanePriorityScore(b) - lanePriorityScore(a) || String(a?.role || "").localeCompare(String(b?.role || "")));
+        if (!lanes.length) {
+          const hasExtraFilters = Boolean(state.roleQuery) || !state.showSystem;
+          const emptyMessage = state.attentionOnly
+            ? "No lanes currently need attention."
+            : hasExtraFilters
+              ? "No lanes match the current filters."
+              : "No lane snapshot data yet.";
+          laneTableBody.innerHTML = `<tr><td colspan="9" class="mono">${emptyMessage}</td></tr>`;
+          progressLabelEl.textContent = "Progress: -";
+          renderRoleProgress();
+          renderOverviewCards();
+          renderAttentionPanel();
+          renderBlockedWork();
+          renderQueueHealth();
+          renderOperatorActivity();
+          renderRecentActivity();
+          updateAttentionLabel();
+          updateHealthLabel();
+          return;
+        }
+
+        const rows = lanes.map((lane) => {
+          const role = escapeHtml(compactText(lane.role || "-", 24));
+          const roleKind = escapeHtml(compactText(laneRoleKind(lane), 12));
+          const taskId = escapeHtml(compactText(lane.current_task_id || "-", 18));
+          const taskTitle = escapeHtml(compactText(lane.current_task_title || "-", 60));
+          const fsm = escapeHtml(compactText(lane.fsm_state || "-", 16));
+          const laneState = escapeHtml(compactText(lane.lane_process_state || "-", 16));
+          const laneReason = escapeHtml(compactText(lane.lane_process_reason || "-", 52));
+          const taskExecution = escapeHtml(compactText(lane.task_execution_state || "-", 18));
+          const viewerStatus = laneViewerStatus(lane);
+          const lifecycleTask = renderLifecycleTaskCell(lane);
+          const attentionLevelRaw = compactText(lane.attention_level || "ok", 16);
+          const attentionLevel = escapeHtml(attentionLevelRaw);
+          const attentionReason = escapeHtml(compactText(lane.attention_reason || "-", 60));
+          const checkinStatus = escapeHtml(compactText(lane.progress_checkin_status || "-", 18));
+          const heartbeatAge = fmtAgeClock(Number(lane.last_heartbeat_age_seconds));
+          const taskAge = fmtAgeClock(Number(lane.current_task_age_seconds));
+          const lastEventAge = fmtAgeClock(Number(lane.last_event_age_seconds));
+          const activityInspect = renderActivityInspectCell(lane);
+
+          return `
+            <tr>
+              <td><div class="mono">${role}</div><div class="role-kind">${roleKind}</div></td>
+              <td><div class="mono">${taskId}</div><div>${taskTitle}</div></td>
+              <td><div>${statusChip(viewerStatus)}</div><div class="mono">lane=${laneState}</div><div class="mono">execution=${taskExecution}</div><div class="mono">fsm=${fsm}</div><div class="muted-copy">checkin=${checkinStatus}</div><div class="muted-copy">${laneReason}</div></td>
+              <td>${lifecycleTask}</td>
+              <td><span class="${attentionBadgeClass(attentionLevelRaw)}">${attentionLevel}</span><div>${attentionReason}</div></td>
+              <td class="mono">${heartbeatAge}</td>
+              <td class="mono">${taskAge}</td>
+              <td class="mono">${lastEventAge}</td>
+              <td>${activityInspect}</td>
+            </tr>
+          `;
+        });
+
+        laneTableBody.innerHTML = rows.join("\n");
+
+        const totals = state.snapshot?.totals || {};
+        const progress = Number(totals.progress_percent);
+        const inFlight = totals.in_flight ?? "-";
+        const done = totals.done ?? "-";
+        const total = totals.tasks ?? "-";
+        if (Number.isFinite(progress)) {
+          progressLabelEl.textContent = `Progress: ${progress.toFixed(1)}% (${done}/${total}) | In-flight: ${inFlight}`;
+        } else {
+          progressLabelEl.textContent = `Progress: - | In-flight: ${inFlight}`;
+        }
+        renderRoleProgress();
+        renderOverviewCards();
+        renderAttentionPanel();
+        renderBlockedWork();
+        renderQueueHealth();
+        renderOperatorActivity();
+        renderRecentActivity();
+        updateAttentionLabel();
+        updateHealthLabel();
+      }
+
+      function renderStatusLanes() {
+        const scrollRatio =
+          chartScroll.scrollWidth > chartScroll.clientWidth
+            ? chartScroll.scrollLeft / (chartScroll.scrollWidth - chartScroll.clientWidth)
+            : 1;
+
+        const nowMs = Date.now();
+        updateOffsetBounds(nowMs);
+        if (state.followNow) {
+          state.offsetHours = 0;
+          offsetInput.value = "0";
+        }
+
+        const roles = filteredRoles();
+        const laneByRole = new Map(filteredLanes().filter((lane) => lane?.role).map((lane) => [lane.role, lane]));
+        const totalRoles = state.roles.length;
+        if (!roles.length) {
+          const hasExtraFilters = state.attentionOnly || Boolean(state.roleQuery) || !state.showSystem;
+          const emptyText = hasExtraFilters ? "No lanes match current filters." : "No events yet.";
+          statusSvg.innerHTML = `<text x="20" y="30" font-family="monospace" font-size="14" fill="#607d8b">${emptyText}</text>`;
+          statusSvg.setAttribute("width", "1200");
+          statusSvg.setAttribute("height", "120");
+          statusSvg.setAttribute("viewBox", "0 0 1200 120");
+          eventsLabelEl.textContent = `Events: ${state.events.length}`;
+          rolesLabelEl.textContent = hasExtraFilters ? `Roles: 0/${totalRoles}` : "Roles: 0";
+          return;
+        }
+
+        const endMs = nowMs - state.offsetHours * 60 * 60 * 1000;
+        const startMs = endMs - state.durationHours * 60 * 60 * 1000;
+
+        const left = 170;
+        const right = 90;
+        const top = 60;
+        const rowHeight = 30;
+        const laneHeight = 22;
+        const viewportWidth = Math.max(360, chartScroll.clientWidth || 360);
+        const basePlotWidth = Math.max(120, viewportWidth - left - right - 2);
+        const plotWidth = Math.max(basePlotWidth, Math.round(basePlotWidth * state.zoom));
+        const width = left + right + plotWidth;
+        const height = top + roles.length * rowHeight + 52;
+
+        const xFor = (ms) => {
+          if (endMs <= startMs) {
+            return left;
+          }
+          const ratio = (ms - startMs) / (endMs - startMs);
+          return left + Math.max(0, Math.min(plotWidth, ratio * plotWidth));
+        };
+
+        const lines = [];
+        const minorGridLines = [];
+        const minorGridLabels = [];
+        const majorGridLines = [];
+        const majorGridLabels = [];
+        lines.push(`<rect x="0" y="0" width="${width}" height="${height}" fill="#ffffff"/>`);
+        lines.push('<text x="20" y="30" font-family="monospace" font-size="18" fill="#111">Agent Status Lanes</text>');
+        lines.push(`<text x="20" y="50" font-family="monospace" font-size="12" fill="#607d8b">${escapeHtml(fmtAxisTime(startMs))} UTC to ${escapeHtml(fmtAxisTime(endMs))} UTC</text>`);
+
+        const tenMinutesMs = 10 * 60 * 1000;
+        const oneHourMs = 60 * 60 * 1000;
+
+        let minorTick = Math.floor(startMs / tenMinutesMs) * tenMinutesMs;
+        while (minorTick <= endMs) {
+          if (minorTick >= startMs) {
+            const x = xFor(minorTick);
+            minorGridLines.push(`<line x1="${x.toFixed(2)}" y1="${(top - 12).toFixed(2)}" x2="${x.toFixed(2)}" y2="${(top + rowHeight * roles.length).toFixed(2)}" stroke="#dbe4ea" stroke-width="1" opacity="0.95"/>`);
+            if (minorTick % oneHourMs !== 0) {
+              minorGridLabels.push(`<text x="${(x - 18).toFixed(2)}" y="${(top - 4).toFixed(2)}" font-family="monospace" font-size="9" fill="#90a4ae">${escapeHtml(fmtAxisTime(minorTick))}</text>`);
+            }
+          }
+          minorTick += tenMinutesMs;
+        }
+
+        let majorTick = Math.floor(startMs / oneHourMs) * oneHourMs;
+        while (majorTick <= endMs) {
+          if (majorTick >= startMs) {
+            const x = xFor(majorTick);
+            majorGridLines.push(`<line x1="${x.toFixed(2)}" y1="${(top - 12).toFixed(2)}" x2="${x.toFixed(2)}" y2="${(top + rowHeight * roles.length).toFixed(2)}" stroke="#cfd8dc" stroke-width="1.4" opacity="1"/>`);
+            majorGridLabels.push(`<text x="${(x - 28).toFixed(2)}" y="${(top - 16).toFixed(2)}" font-family="monospace" font-size="11" fill="#607d8b">${escapeHtml(fmtAxisTime(majorTick))}</text>`);
+          }
+          majorTick += oneHourMs;
+        }
+
+        for (let i = 0; i < roles.length; i += 1) {
+          const role = roles[i];
+          const lane = laneByRole.get(role);
+          const midY = top + i * rowHeight + rowHeight / 2;
+          const laneY = midY - laneHeight / 2;
+          const liveStatus = laneViewerStatus(lane);
+          const { segments, latest, current } = buildSegmentsForRole(role, startMs, endMs, liveStatus);
+          const currentStatus = current || latest || "idle";
+          const currentColor = STATUS_COLORS[currentStatus] || STATUS_COLORS.idle;
+          const baselineOpacity = currentStatus === "idle" ? 0.45 : currentStatus === latest ? 0.18 : 0.24;
+          const liveTailBaseWidth = Math.min(
+            plotWidth,
+            Math.max(LIVE_TAIL_MIN_PX, Math.min(LIVE_TAIL_MAX_PX, Math.round(plotWidth * LIVE_TAIL_RATIO))),
+          );
+          const liveTailWidth =
+            currentStatus === latest
+              ? liveTailBaseWidth
+              : Math.min(plotWidth, Math.max(liveTailBaseWidth, Math.round(plotWidth * 0.18)));
+          const liveTailX = left + plotWidth - liveTailWidth;
+
+          lines.push(`<rect x="${left}" y="${laneY.toFixed(2)}" width="${plotWidth}" height="${laneHeight}" fill="${currentColor}" opacity="${baselineOpacity}"/>`);
+
+          for (const seg of segments) {
+            const x1 = xFor(seg.start);
+            const x2 = xFor(seg.end);
+            const segW = Math.max(1, x2 - x1);
+            const color = STATUS_COLORS[seg.status] || STATUS_COLORS.idle;
+            lines.push(`<rect x="${x1.toFixed(2)}" y="${laneY.toFixed(2)}" width="${segW.toFixed(2)}" height="${laneHeight}" fill="${color}"/>`);
+          }
+
+          lines.push(`<rect x="${liveTailX.toFixed(2)}" y="${laneY.toFixed(2)}" width="${liveTailWidth.toFixed(2)}" height="${laneHeight}" fill="${currentColor}" stroke="#102027" stroke-opacity="0.24" stroke-width="0.8"/>`);
+          lines.push(`<line x1="${liveTailX.toFixed(2)}" y1="${laneY.toFixed(2)}" x2="${liveTailX.toFixed(2)}" y2="${(laneY + laneHeight).toFixed(2)}" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1"/>`);
+
+          lines.push(`<text x="20" y="${(midY + 5).toFixed(2)}" font-family="monospace" font-size="14" fill="${roleColor(role, i)}">${escapeHtml(role)}</text>`);
+          lines.push(`<text x="${(left + plotWidth + 8).toFixed(2)}" y="${(midY + 5).toFixed(2)}" font-family="monospace" font-size="12" fill="${currentColor}">${escapeHtml(currentStatus)}</text>`);
+        }
+
+        lines.push(...minorGridLines);
+        lines.push(...majorGridLines);
+        lines.push(...minorGridLabels);
+        lines.push(...majorGridLabels);
+
+        statusSvg.setAttribute("width", String(width));
+        statusSvg.setAttribute("height", String(height));
+        statusSvg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        statusSvg.innerHTML = lines.join("\n");
+
+        if (state.followNow) {
+          chartScroll.scrollLeft = chartScroll.scrollWidth;
+        } else if (Number.isFinite(scrollRatio)) {
+          const maxLeft = Math.max(0, chartScroll.scrollWidth - chartScroll.clientWidth);
+          chartScroll.scrollLeft = maxLeft * scrollRatio;
+        }
+
+        windowLabelEl.textContent = `Window: last ${state.durationHours.toFixed(2)}h, offset ${state.offsetHours.toFixed(2)}h`;
+        eventsLabelEl.textContent = `Events: ${state.events.length}`;
+        rolesLabelEl.textContent = state.attentionOnly ? `Roles: ${roles.length}/${totalRoles}` : `Roles: ${roles.length}`;
+      }
+
+      async function fetchSummaryData() {
+        const response = await fetch(stampUrl("/.team/logs/activity_summary.md"), { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`summary HTTP ${response.status}`);
+        }
+        const text = await response.text();
+        return {
+          text,
+          generationId: summaryGenerationId(text),
+        };
+      }
+
+      async function fetchEventsData() {
+        const response = await fetch(stampUrl("/.team/logs/activity_events.csv"), { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`events HTTP ${response.status}`);
+        }
+        const text = await response.text();
+        return parseEventsCsv(text);
+      }
+
+      async function fetchSnapshotData() {
+        const response = await fetch(stampUrl("/.team/logs/activity_snapshot.json"), { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`snapshot HTTP ${response.status}`);
+        }
+        const payload = await response.json();
+        const snapshot = payload && typeof payload === "object" ? payload : null;
+        return {
+          snapshot,
+          generationId: snapshotGenerationId(snapshot),
+        };
+      }
+
+      async function fetchViewerBundle() {
+        let mismatchLabel = "snapshot=- events=- summary=-";
+        for (let attempt = 0; attempt < REFRESH_GENERATION_ATTEMPTS; attempt += 1) {
+          const [eventsData, summaryData, snapshotData] = await Promise.all([
+            fetchEventsData(),
+            fetchSummaryData(),
+            fetchSnapshotData(),
+          ]);
+          const snapshotGeneration = snapshotData.generationId;
+          const eventsGeneration = eventsData.generationId || snapshotGeneration;
+          const summaryGeneration = summaryData.generationId || snapshotGeneration;
+          mismatchLabel = generationMismatchLabel(snapshotGeneration, eventsGeneration, summaryGeneration);
+          const generations = [snapshotGeneration, eventsGeneration, summaryGeneration].filter(Boolean);
+          if (!generations.length || generations.every((generation) => generation === generations[0])) {
+            return {
+              events: eventsData.rows,
+              summaryText: summaryData.text,
+              snapshot: snapshotData.snapshot,
+              generationId: generations[0] || null,
+            };
+          }
+          await sleep(REFRESH_GENERATION_RETRY_MS * (attempt + 1));
+        }
+        throw new Error(`viewer data refresh raced with file generation (${mismatchLabel})`);
+      }
+
+      async function refreshAll() {
+        try {
+          const bundle = await fetchViewerBundle();
+          state.events = bundle.events;
+          state.snapshot = bundle.snapshot;
+          state.generationId = bundle.generationId;
+          summaryEl.textContent = bundle.summaryText;
+          summaryEl.classList.remove("warn");
+          state.roles = deriveRoles(state.events, state.snapshot);
+          renderLaneTable();
+          renderStatusLanes();
+          renderRefreshStatus();
+          updatedEl.textContent = `Last refresh: ${new Date().toLocaleString()}`;
+        } catch (err) {
+          statusEl.textContent = "Viewer active, waiting for activity files";
+          statusEl.classList.remove("status-stale");
+          summaryEl.textContent = `Unable to refresh viewer data: ${err}`;
+          summaryEl.classList.add("warn");
+          laneTableBody.innerHTML = `<tr><td colspan="9" class="mono">Unable to refresh lane health: ${escapeHtml(err)}</td></tr>`;
+          attentionSummaryEl.innerHTML = `<span class="queue-stat">Unable to refresh attention lanes: ${escapeHtml(err)}</span>`;
+          attentionBody.innerHTML = `<tr><td colspan="4" class="mono">Unable to refresh attention lanes: ${escapeHtml(err)}</td></tr>`;
+          blockedWorkSummaryEl.innerHTML = `<span class="queue-stat">Unable to refresh blocked work: ${escapeHtml(err)}</span>`;
+          blockedWorkBody.innerHTML = `<tr><td colspan="4" class="mono">Unable to refresh blocked work: ${escapeHtml(err)}</td></tr>`;
+          queueSummaryEl.innerHTML = `<span class="queue-stat">Unable to refresh queue health: ${escapeHtml(err)}</span>`;
+          queueHealthBody.innerHTML = `<tr><td colspan="5" class="mono">Unable to refresh queue health: ${escapeHtml(err)}</td></tr>`;
+          operatorActivitySummaryEl.textContent = `Unable to refresh operator activity: ${err}`;
+          operatorActivityBody.innerHTML = `<div class="empty-state mono">Unable to refresh operator activity: ${escapeHtml(err)}</div>`;
+          recentActivitySummaryEl.textContent = `Unable to refresh recent activity: ${err}`;
+          recentActivityBody.innerHTML = `<div class="empty-state mono">Unable to refresh recent activity: ${escapeHtml(err)}</div>`;
+          roleProgressBody.innerHTML = `<tr><td colspan="9" class="mono">Unable to refresh role progress: ${escapeHtml(err)}</td></tr>`;
+          overviewCardGrid.innerHTML = [
+            {
+              eyebrow: "Project Health",
+              value: "error",
+              detail: `Unable to refresh viewer data: ${err}`,
+              meta: "Retry after the backing activity files update.",
+              tone: "critical",
+            },
+            {
+              eyebrow: "Attention Lanes",
+              value: "-",
+              detail: "Attention-lane metrics are unavailable until the next successful refresh.",
+              meta: "Check activity_snapshot.json generation and retry.",
+              tone: "warning",
+            },
+            {
+              eyebrow: "Blocked Work",
+              value: "-",
+              detail: "Blocked-task visibility is unavailable until the next successful refresh.",
+              meta: "Check activity_snapshot.json generation and retry.",
+              tone: "warning",
+            },
+            {
+              eyebrow: "Operator Activity",
+              value: "-",
+              detail: "Feedback and injected-task activity are unavailable until the next successful refresh.",
+              meta: "Operator activity feed will repopulate after refresh succeeds.",
+              tone: "warning",
+            },
+          ]
+            .map(overviewCardMarkup)
+            .join("\n");
+          attentionLabelEl.textContent = "Attention: -";
+          healthLabelEl.textContent = "Health: -";
+          progressLabelEl.textContent = "Progress: -";
+        }
+      }
+
+      function clampInputs() {
+        const parsedDuration = Number(durationInput.value);
+        state.durationHours = Number.isFinite(parsedDuration) ? Math.min(168, Math.max(0.25, parsedDuration)) : DEFAULT_DURATION_HOURS;
+        durationInput.value = String(state.durationHours);
+
+        const parsedZoom = Number(zoomInput.value);
+        state.zoom = Number.isFinite(parsedZoom) ? Math.min(12, Math.max(1, parsedZoom)) : 1;
+        zoomInput.value = String(state.zoom);
+        zoomValue.textContent = `${state.zoom.toFixed(2)}x`;
+
+        const parsedOffset = Number(offsetInput.value);
+        state.offsetHours = Number.isFinite(parsedOffset) ? Math.max(0, parsedOffset) : 0;
+        offsetInput.value = String(state.offsetHours);
+        offsetValue.textContent = `${state.offsetHours.toFixed(2)}h`;
+
+        state.followNow = followNowInput.checked;
+        offsetInput.disabled = state.followNow;
+        state.attentionOnly = attentionOnlyInput.checked;
+        state.roleQuery = String(roleFilterInput?.value || "")
+          .trim()
+          .toLowerCase();
+        state.showSystem = Boolean(showSystemInput?.checked);
+      }
+
+      durationInput.addEventListener("change", () => {
+        clampInputs();
+        renderStatusLanes();
+      });
+      zoomInput.addEventListener("input", () => {
+        clampInputs();
+        renderStatusLanes();
+      });
+      offsetInput.addEventListener("input", () => {
+        clampInputs();
+        followNowInput.checked = false;
+        state.followNow = false;
+        offsetInput.disabled = false;
+        renderStatusLanes();
+      });
+      followNowInput.addEventListener("change", () => {
+        clampInputs();
+        renderLaneTable();
+        renderStatusLanes();
+      });
+      attentionOnlyInput.addEventListener("change", () => {
+        clampInputs();
+        renderLaneTable();
+        renderStatusLanes();
+      });
+      roleFilterInput.addEventListener("input", () => {
+        clampInputs();
+        renderLaneTable();
+        renderStatusLanes();
+      });
+      showSystemInput.addEventListener("change", () => {
+        clampInputs();
+        renderLaneTable();
+        renderStatusLanes();
+      });
+      resetBtn.addEventListener("click", () => {
+        durationInput.value = String(DEFAULT_DURATION_HOURS);
+        zoomInput.value = "1";
+        offsetInput.value = "0";
+        followNowInput.checked = true;
+        attentionOnlyInput.checked = false;
+        roleFilterInput.value = "";
+        showSystemInput.checked = false;
+        clampInputs();
+        renderLaneTable();
+        renderStatusLanes();
+      });
+
+      chartScroll.addEventListener(
+        "wheel",
+        (event) => {
+          if (!(event.ctrlKey || event.shiftKey)) {
+            return;
+          }
+          event.preventDefault();
+
+          if (event.ctrlKey) {
+            const delta = event.deltaY < 0 ? 0.2 : -0.2;
+            const nextZoom = Math.max(1, Math.min(12, state.zoom + delta));
+            state.zoom = nextZoom;
+            zoomInput.value = String(nextZoom);
+            zoomValue.textContent = `${nextZoom.toFixed(2)}x`;
+            renderStatusLanes();
+            return;
+          }
+
+          if (event.shiftKey) {
+            followNowInput.checked = false;
+            state.followNow = false;
+            const deltaHours = event.deltaY / 600;
+            const maxOffset = Number(offsetInput.max || "24");
+            state.offsetHours = Math.max(0, Math.min(maxOffset, state.offsetHours + deltaHours));
+            offsetInput.value = String(state.offsetHours);
+            offsetValue.textContent = `${state.offsetHours.toFixed(2)}h`;
+            offsetInput.disabled = false;
+            renderStatusLanes();
+          }
+        },
+        { passive: false }
+      );
+
+      function init() {
+        clampInputs();
+        renderLaneTable();
+        renderStatusLanes();
+        refreshAll();
+        setInterval(refreshAll, REFRESH_MS);
+      }
+
+      init();
+    </script>
+  </body>
+</html>

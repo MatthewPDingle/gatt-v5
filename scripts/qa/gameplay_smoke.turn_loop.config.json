@@ -1,0 +1,131 @@
+{
+  "app": {
+    "entry": "gameplay/index.html",
+    "rootDir": ".",
+    "type": "static"
+  },
+  "assertions": {
+    "after": [
+      {
+        "equals": "turn",
+        "path": "mode"
+      },
+      {
+        "equals": 2,
+        "path": "turn"
+      },
+      {
+        "equals": "red",
+        "path": "activeTeam"
+      },
+      {
+        "equals": "red-1",
+        "path": "selectedUnitId"
+      },
+      {
+        "equals": null,
+        "path": "winner"
+      },
+      {
+        "equals": false,
+        "path": "controls.continueVisible"
+      },
+      {
+        "equals": false,
+        "path": "controls.victoryVisible"
+      },
+      {
+        "equals": 3,
+        "path": "units.0.y"
+      },
+      {
+        "equals": 2,
+        "path": "units.0.movePoints"
+      },
+      {
+        "equals": 15,
+        "path": "units.3.x"
+      },
+      {
+        "equals": 3,
+        "path": "units.3.movePoints"
+      },
+      {
+        "equals": "move:red-1:15,4",
+        "path": "lastAction"
+      },
+      {
+        "includes": "3 move points left",
+        "path": "interactionFeedback"
+      }
+    ],
+    "before": [
+      {
+        "equals": "title",
+        "path": "mode"
+      },
+      {
+        "equals": 1,
+        "path": "turn"
+      },
+      {
+        "equals": "blue",
+        "path": "activeTeam"
+      },
+      {
+        "equals": null,
+        "path": "selectedUnitId"
+      },
+      {
+        "equals": true,
+        "path": "shell.ready"
+      }
+    ],
+    "changePaths": [
+      "activeTeam",
+      "turn",
+      "selectedUnitId",
+      "units.0.y",
+      "units.0.movePoints",
+      "units.3.x",
+      "units.3.movePoints",
+      "lastAction"
+    ]
+  },
+  "captureSelector": "[data-playfield-viewport]",
+  "inputs": [
+    {
+      "key": "Tab",
+      "type": "press"
+    },
+    {
+      "key": "ArrowUp",
+      "type": "press"
+    },
+    {
+      "key": "KeyE",
+      "type": "press"
+    },
+    {
+      "key": "Enter",
+      "type": "press"
+    },
+    {
+      "key": "Tab",
+      "type": "press"
+    },
+    {
+      "key": "ArrowLeft",
+      "type": "press"
+    }
+  ],
+  "name": "gatt-v5 gameplay turn loop smoke",
+  "ready": {
+    "selector": "#game-canvas[data-ready='true']",
+    "timeoutMs": 15000
+  },
+  "start": {
+    "advanceTimeMs": 16,
+    "selector": "[data-game-start]"
+  }
+}

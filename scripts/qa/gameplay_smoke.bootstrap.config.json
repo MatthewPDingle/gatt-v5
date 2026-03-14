@@ -1,0 +1,68 @@
+{
+  "app": {
+    "entry": "gameplay/index.html",
+    "rootDir": ".",
+    "type": "static"
+  },
+  "assertions": {
+    "after": [
+      {
+        "equals": "turn",
+        "path": "mode"
+      },
+      {
+        "equals": 1,
+        "path": "turn"
+      },
+      {
+        "equals": "blue",
+        "path": "activeTeam"
+      },
+      {
+        "equals": true,
+        "path": "controls.endTurnEnabled"
+      },
+      {
+        "equals": "start-match",
+        "path": "lastAction"
+      }
+    ],
+    "before": [
+      {
+        "equals": "title",
+        "path": "mode"
+      },
+      {
+        "equals": true,
+        "path": "shell.ready"
+      },
+      {
+        "equals": "loaded",
+        "path": "assets.shell.banner.status"
+      },
+      {
+        "equals": "loaded",
+        "path": "assets.shell.title.status"
+      },
+      {
+        "equals": "loaded",
+        "path": "assets.shell.atlas.status"
+      }
+    ],
+    "changePaths": [
+      "mode",
+      "controls.endTurnEnabled",
+      "lastAction"
+    ]
+  },
+  "captureSelector": "[data-game-shell]",
+  "name": "gatt-v5 gameplay scaffold smoke",
+  "ready": {
+    "selector": "#game-canvas[data-ready='true']",
+    "timeoutMs": 15000
+  },
+  "start": {
+    "advanceTimeMs": 16,
+    "selector": "[data-game-start]"
+  }
+}
