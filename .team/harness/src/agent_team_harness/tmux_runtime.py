@@ -216,7 +216,7 @@ def _monitor_view_command(paths: TeamPaths, *, refresh_seconds: int, roles: list
 
 def _new_monitor_window(session: str, *, name: str, summary_cmd: str, detail_cmd: str) -> None:
     _run_tmux(["new-window", "-t", session, "-n", name, summary_cmd])
-    target = f"{session}:{name}"
+    target = f"{session}:{name}.0"
     _run_tmux(["split-window", "-t", target, "-v", "-p", str(MONITOR_DETAIL_PANE_PERCENT), detail_cmd])
 
 
