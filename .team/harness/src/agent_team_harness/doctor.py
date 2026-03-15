@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass
+from pathlib import Path
 
 from .config import load_config
 from .events import EventStore
@@ -26,6 +27,7 @@ class DoctorCheck:
 def run_doctor(paths: TeamPaths) -> tuple[bool, list[DoctorCheck]]:
     checks: list[DoctorCheck] = []
     cfg = None
+    linked_task_workspace = _is_linked_git_worktree(paths)
 
     py_ok = tuple(map(int, platform.python_version_tuple()[:2])) >= (3, 11)
     checks.append(
@@ -47,12 +49,23 @@ def run_doctor(paths: TeamPaths) -> tuple[bool, list[DoctorCheck]]:
         )
     )
 
-    initialized = paths.config_file.exists() and paths.tasks_file.exists() and paths.event_log.exists()
+    if linked_task_workspace:
+        initialized = paths.config_file.exists() and (
+            (paths.team_dir / "harness" / "src" / "agent_team_harness").is_dir() or (paths.root / "teamctl").is_file()
+        )
+        initialized_detail = (
+            "Linked task workspace found; canonical planning/event state lives in the main repo"
+            if initialized
+            else "Missing config or teamctl entrypoint in linked task workspace"
+        )
+    else:
+        initialized = paths.config_file.exists() and paths.tasks_file.exists() and paths.event_log.exists()
+        initialized_detail = "Required harness files found" if initialized else "Missing config/tasks/events files"
     checks.append(
         DoctorCheck(
             name="harness_initialized",
             ok=initialized,
-            details="Required harness files found" if initialized else "Missing config/tasks/events files",
+            details=initialized_detail,
             fix="Run: teamctl init --project-root <target>",
         )
     )
@@ -108,7 +121,9 @@ def run_doctor(paths: TeamPaths) -> tuple[bool, list[DoctorCheck]]:
 
     landing_ok = True
     landing_detail = "landing cleanliness not required"
-    if config_ok and cfg is not None and cfg.worker_execution.mode == "codex_then_test_gate":
+    if linked_task_workspace:
+        landing_detail = "linked task workspace allows task-local edits; landing cleanliness is enforced in the main repo"
+    elif config_ok and cfg is not None and cfg.worker_execution.mode == "codex_then_test_gate":
         landing_ok, landing_detail = _landing_cleanliness(paths)
     checks.append(
         DoctorCheck(
@@ -121,16 +136,20 @@ def run_doctor(paths: TeamPaths) -> tuple[bool, list[DoctorCheck]]:
 
     planning_ok = False
     planning_detail = "planning store not checked"
-    try:
-        ensure_base_dirs(paths)
-        events = EventStore(paths)
-        task_store = TaskStore(paths, events)
-        task_store.ensure_exists()
-        _ = task_store.list_tasks()
+    if linked_task_workspace:
         planning_ok = True
-        planning_detail = "task store is readable and writable"
-    except Exception as exc:  # pragma: no cover
-        planning_detail = f"tasks store error: {exc}"
+        planning_detail = "linked task workspace uses the canonical planning store; local task planning files are not required"
+    else:
+        try:
+            ensure_base_dirs(paths)
+            events = EventStore(paths)
+            task_store = TaskStore(paths, events)
+            task_store.ensure_exists()
+            _ = task_store.list_tasks()
+            planning_ok = True
+            planning_detail = "task store is readable and writable"
+        except Exception as exc:  # pragma: no cover
+            planning_detail = f"tasks store error: {exc}"
     checks.append(
         DoctorCheck(
             name="planning_store",
@@ -179,6 +198,34 @@ def _command_executable(command: str) -> str | None:
             continue
         return normalized
     return None
+
+
+def _is_linked_git_worktree(paths: TeamPaths) -> bool:
+    if shutil.which("git") is None:
+        return False
+    git_dir = _resolve_git_path(paths.root, "--git-dir")
+    common_dir = _resolve_git_path(paths.root, "--git-common-dir")
+    if git_dir is None or common_dir is None:
+        return False
+    return git_dir != common_dir
+
+
+def _resolve_git_path(root: Path, flag: str) -> Path | None:
+    proc = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", flag],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        return None
+    raw_value = proc.stdout.strip()
+    if not raw_value:
+        return None
+    path = Path(raw_value)
+    if not path.is_absolute():
+        path = root / path
+    return path.resolve()
 
 
 def _git_worktree_ready(paths: TeamPaths) -> tuple[bool, str]:
