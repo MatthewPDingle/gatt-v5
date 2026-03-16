@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>GATT v5 Turn Loop</title>
+    <title>GATT v5 Objective Loop</title>
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
@@ -13,8 +13,9 @@
           <p class="shell__eyebrow">Fresh browser validation game</p>
           <h1>GATT v5 Field Board</h1>
           <p class="shell__lede">
-            The first playable turn loop is live on the imported legacy board: select scouts, spend
-            terrain-cost movement, and hand the match across a private hot-seat overlay.
+            The first playable objective loop is live on the imported legacy board: move scouts,
+            pass the field privately, capture the opposing flag, and replay the round without
+            leaving the browser.
           </p>
         </div>
 
@@ -80,10 +81,11 @@
                 width="640"
                 height="180"
               />
-              <h2>Turn loop is live</h2>
+              <h2>Objective loop is live</h2>
               <p class="overlay__copy">
                 Imported legacy art is loaded from <code>assets/legacy/</code>. Start the match to
-                select a scout, spend move points, and pass the field between blue and red players.
+                select a scout, spend move points, race for the enemy flag, and replay the round
+                after a win.
               </p>
               <div class="overlay__actions">
                 <button data-game-start type="button">Start Match</button>
@@ -110,6 +112,26 @@
               </div>
             </section>
 
+            <section class="overlay overlay--reset" data-overlay="reset-confirm" hidden>
+              <p class="overlay__eyebrow">Confirm live reset</p>
+              <img
+                alt=""
+                aria-hidden="true"
+                class="overlay__banner"
+                src="/assets/legacy/ui/title-banner.png"
+                width="640"
+                height="180"
+              />
+              <h2>Leave this match?</h2>
+              <p class="overlay__copy" data-reset-copy>
+                Resetting now returns both players to the title screen.
+              </p>
+              <div class="overlay__actions">
+                <button data-reset-confirm type="button">Reset to Title</button>
+                <button data-reset-cancel type="button">Stay in Match</button>
+              </div>
+            </section>
+
             <section class="overlay overlay--victory" data-overlay="victory" hidden>
               <p class="overlay__eyebrow">Flag captured</p>
               <img
@@ -121,9 +143,8 @@
                 height="180"
               />
               <h2><span data-victory-team>Blue</span> Wins</h2>
-              <p class="overlay__copy" data-victory-copy>
-                Blue captured the opposing flag on turn <span data-victory-turn>1</span>.
-              </p>
+              <p class="overlay__copy" data-victory-copy>Blue captured the opposing flag.</p>
+              <p class="overlay__meta">Turn <strong data-victory-turn>1</strong></p>
               <div class="overlay__actions">
                 <button data-reset-match data-reset-match-mode="replay" type="button">Play Again</button>
                 <button data-back-to-title type="button">Back to Title</button>
@@ -147,7 +168,7 @@
           <section class="sidebar-card">
             <div class="sidebar-card__header">
               <h2>Imported Art Preview</h2>
-              <p>The playfield draws from these imported legacy PNGs while the turn loop and hot-seat overlays stay deterministic for QA.</p>
+              <p>The playfield draws from these imported legacy PNGs while the capture, handoff, and replay loop stays deterministic for QA.</p>
             </div>
             <div class="asset-gallery">
               <figure class="asset-card">
@@ -185,18 +206,18 @@
           <section class="sidebar-card sidebar-card--controls">
             <div class="sidebar-card__header">
               <h2>Turn Controls</h2>
-              <p>Mouse and keyboard both drive the same deterministic movement loop.</p>
+              <p>Mouse and keyboard both drive the same deterministic capture loop.</p>
             </div>
             <div class="control-actions">
               <button data-end-turn type="button" disabled>End Turn</button>
               <button data-reset-match data-reset-match-mode="title" type="button">Reset Match</button>
             </div>
             <ul class="control-copy">
-              <li><kbd>Enter</kbd> starts, continues, or replays from overlays.</li>
+              <li><kbd>Enter</kbd> starts, continues, confirms a live reset, or replays after a win.</li>
               <li><kbd>Tab</kbd> or <kbd>Space</kbd> cycles selectable scouts.</li>
               <li><kbd>Arrow keys</kbd> or <kbd>WASD</kbd> move one legal tile.</li>
               <li><kbd>E</kbd> ends the active side's turn.</li>
-              <li><kbd>R</kbd> resets back to title.</li>
+              <li><kbd>R</kbd> asks to reset a live match, or replays immediately from victory.</li>
             </ul>
           </section>
         </aside>

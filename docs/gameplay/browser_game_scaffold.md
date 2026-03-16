@@ -1,6 +1,6 @@
 # Browser Game Scaffold
 
-`TASK-0013` establishes the first runnable browser game shell in `gatt-v5`. It is intentionally lightweight: plain HTML, CSS, and ES modules served directly from the repo, with the QA smoke contract wired in from day one.
+`TASK-0013` establishes the first runnable browser game shell in `gatt-v5`. It stays intentionally lightweight: plain HTML, CSS, and ES modules served directly from the repo, with the QA smoke contract wired in from day one. Later gameplay tasks now build on that shell to complete the first local objective loop.
 
 ## Folder Layout
 
@@ -28,10 +28,11 @@ python3 -m http.server 4173
 
 Then load `http://127.0.0.1:4173/gameplay/index.html`.
 
-The board-render milestone also has a dedicated gameplay gate:
+The repo now supports both the historical board-render gate and the final capture-reset gate:
 
 ```bash
 python3 scripts/qa/gameplay_gate.py --profile gameplay_board_render
+python3 scripts/qa/gameplay_gate.py --profile gameplay_capture_reset
 ```
 
 ## Legacy Asset Import
@@ -56,5 +57,5 @@ Use `--dry-run` if you only want to verify the copy plan.
 ## Assumptions
 
 - The shell uses direct browser-safe PNGs and raw `.map` payload copies. Representative terrain, unit, and flag regions are sliced from `capture-alpha.png` using the recovered upstream atlas layout, while exact per-raw-code map parsing remains deferred.
-- The current scaffold now renders the opening board scene with imported art, but movement, terrain costs, and victory rules are still intentionally not implemented.
+- The scaffold has now grown into the first complete local slice: movement, terrain costs, hot-seat handoff, flag capture, and replay reset are implemented on top of the original shell.
 - If imported legacy art is missing, the shell still boots and reports the missing asset paths through the QA state payload so the operator can rerun the importer.

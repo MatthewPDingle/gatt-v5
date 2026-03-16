@@ -52,9 +52,14 @@ const elements = {
   handoffOverlay: document.querySelector('[data-overlay="handoff"]'),
   handoffTeam: document.querySelector("[data-handoff-team]"),
   mapLinks: document.querySelector("[data-map-links]"),
+  matchResetButton: document.querySelector('[data-reset-match-mode="title"]'),
   modeLabel: document.querySelector("[data-mode-label]"),
   moveLabel: document.querySelector("[data-move-label]"),
   readyCopy: document.querySelector("[data-ready-copy]"),
+  resetCancelButton: document.querySelector("[data-reset-cancel]"),
+  resetConfirmButton: document.querySelector("[data-reset-confirm]"),
+  resetCopy: document.querySelector("[data-reset-copy]"),
+  resetOverlay: document.querySelector('[data-overlay="reset-confirm"]'),
   resetButtons: [...document.querySelectorAll("[data-reset-match]")],
   selectedLabel: document.querySelector("[data-selected-label]"),
   shell: document.querySelector("[data-game-shell]"),
@@ -84,6 +89,7 @@ function createState() {
     interactionFeedback: "Load the legacy art, then start the match.",
     lastAction: "boot",
     mode: "title",
+    resetPromptVisible: false,
     selectedUnitId: null,
     shell: {
       ready: false,
@@ -126,6 +132,8 @@ function bindControls() {
   elements.endTurnButton.addEventListener("click", openHandoff);
   elements.continueButton.addEventListener("click", continueTurn);
   elements.shellResetButton.addEventListener("click", backToTitle);
+  elements.resetConfirmButton.addEventListener("click", confirmMatchReset);
+  elements.resetCancelButton.addEventListener("click", cancelMatchReset);
 
   for (const button of elements.resetButtons) {
     button.addEventListener("click", () => {
@@ -133,7 +141,7 @@ function bindControls() {
         restartMatch();
         return;
       }
-      backToTitle();
+      requestMatchReset("button");
     });
   }
 
@@ -146,6 +154,27 @@ function bindControls() {
 }
 
 function handleKeyDown(event) {
+  const lowerKey = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+
+  if (state.resetPromptVisible) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      confirmMatchReset();
+      return;
+    }
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      cancelMatchReset();
+      return;
+    }
+
+    if (event.key !== "Tab") {
+      event.preventDefault();
+    }
+    return;
+  }
+
   if (event.key === "Tab" && state.mode === "turn") {
     event.preventDefault();
     cycleSelection();
@@ -193,10 +222,16 @@ function handleKeyDown(event) {
     }
   }
 
-  const lowerKey = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-
   if (lowerKey === "r") {
     event.preventDefault();
+    if (state.mode === "victory") {
+      restartMatch();
+      return;
+    }
+    if (state.mode === "turn" || state.mode === "handoff") {
+      requestMatchReset("keyboard");
+      return;
+    }
     backToTitle();
     return;
   }
@@ -270,7 +305,7 @@ function updateReadyState() {
   }
 
   elements.readyCopy.textContent =
-    "Legacy atlas, title art, and banner are imported. The turn loop is ready for hot-seat play.";
+    "Legacy atlas, title art, and banner are imported. The capture loop is ready for hot-seat play.";
 }
 
 function populateMapLinks() {
@@ -318,6 +353,7 @@ function startMatch(action = "start-match") {
 
 function seedFreshMatch() {
   state.activeTeam = "blue";
+  state.resetPromptVisible = false;
   state.selectedUnitId = null;
   state.timeMs = 0;
   state.turn = 1;
@@ -326,7 +362,7 @@ function seedFreshMatch() {
 }
 
 function openHandoff() {
-  if (state.mode !== "turn" || state.winner !== null) {
+  if (state.mode !== "turn" || state.resetPromptVisible || state.winner !== null) {
     return;
   }
 
@@ -339,7 +375,7 @@ function openHandoff() {
 }
 
 function continueTurn() {
-  if (state.mode !== "handoff") {
+  if (state.mode !== "handoff" || state.resetPromptVisible) {
     return;
   }
 
@@ -363,7 +399,7 @@ function refreshTeamMovePoints(team) {
 }
 
 function cycleSelection() {
-  if (state.mode !== "turn") {
+  if (state.mode !== "turn" || state.resetPromptVisible) {
     return;
   }
 
@@ -380,7 +416,7 @@ function cycleSelection() {
 }
 
 function handleCanvasClick(event) {
-  if (state.mode !== "turn") {
+  if (state.mode !== "turn" || state.resetPromptVisible) {
     return;
   }
 
@@ -425,7 +461,7 @@ function selectUnit(unit, actionLabel) {
 }
 
 function attemptMoveSelectedUnitTo(targetX, targetY, source) {
-  if (state.mode !== "turn") {
+  if (state.mode !== "turn" || state.resetPromptVisible) {
     return false;
   }
 
@@ -544,6 +580,8 @@ function validateStepMove(unit, targetX, targetY) {
 
 function syncDomState() {
   const selectedUnit = getSelectedUnit();
+  const inLiveMatch = state.mode === "turn" || state.mode === "handoff";
+  const inResetPrompt = state.resetPromptVisible;
   const inTurn = state.mode === "turn";
   const inHandoff = state.mode === "handoff";
   const inVictory = state.mode === "victory";
@@ -556,10 +594,12 @@ function syncDomState() {
   elements.moveLabel.textContent = selectedUnit ? String(selectedUnit.movePoints) : "-";
   elements.statusLabel.textContent = state.interactionFeedback;
 
-  elements.endTurnButton.disabled = !inTurn;
+  elements.endTurnButton.disabled = !inTurn || inResetPrompt;
   elements.endTurnButton.textContent = inTurn ? `End ${capitalize(state.activeTeam)} Turn` : "End Turn";
-  elements.continueButton.disabled = !inHandoff;
+  elements.continueButton.disabled = !inHandoff || inResetPrompt;
   elements.continueButton.textContent = inHandoff ? `Continue to ${capitalize(nextTeam())}` : "Continue";
+  elements.matchResetButton.disabled = !inLiveMatch || inResetPrompt;
+  elements.resetOverlay.hidden = !inResetPrompt;
   elements.titleOverlay.hidden = state.mode !== "title";
   elements.handoffOverlay.hidden = !inHandoff;
   elements.victoryOverlay.hidden = !inVictory;
@@ -568,12 +608,16 @@ function syncDomState() {
   elements.handoffCopy.textContent =
     `Pass the screen to the ${capitalize(nextTeam())} player. ` +
     `Turn ${state.turn + 1} begins after you continue.`;
+  elements.resetCopy.textContent =
+    state.mode === "handoff"
+      ? `The match is mid-handoff. Resetting now sends both players back to the title screen.`
+      : `The live match will be cleared and both sides will return to the title screen.`;
   elements.victoryTeam.textContent = capitalize(state.winner || state.activeTeam);
   elements.victoryTurn.textContent = String(state.turn);
   elements.victoryCopy.textContent =
     state.winner === null
       ? "Capture the opposing flag to win the match."
-      : `${capitalize(state.winner)} captured the opposing flag on turn ${state.turn}.`;
+      : `${capitalize(state.winner)} captured the opposing flag.`;
 
   updateAssetStatusList();
 }
@@ -665,10 +709,10 @@ function drawSceneHeader() {
   ctx.fillStyle = "#2f3125";
   ctx.textAlign = "left";
   ctx.font = '700 26px Georgia, "Times New Roman", serif';
-  ctx.fillText("First playable turn loop", panel.x + 22, panel.y + 35);
+  ctx.fillText("First playable objective loop", panel.x + 22, panel.y + 35);
   ctx.font = '14px "Courier New", monospace';
   ctx.fillText("Select a scout, spend terrain-cost move points, and hand the board to the next side.", panel.x + 22, panel.y + 58);
-  ctx.fillText("Movement is orthogonal, the full handoff overlay is live, and flag capture is now wired.", panel.x + 22, panel.y + 78);
+  ctx.fillText("Hot-seat handoff, flag capture, and replay reset are now wired into one local loop.", panel.x + 22, panel.y + 78);
 }
 
 function drawBoard() {
@@ -1051,6 +1095,7 @@ function buildStateSnapshot() {
     controls: {
       continueVisible: !elements.handoffOverlay.hidden,
       endTurnEnabled: !elements.endTurnButton.disabled,
+      resetPromptVisible: !elements.resetOverlay.hidden,
       startEnabled: !elements.startButton.disabled,
       victoryVisible: !elements.victoryOverlay.hidden,
     },
@@ -1088,6 +1133,38 @@ function buildStateSnapshot() {
 function setFeedback(action, message) {
   state.lastAction = action;
   state.interactionFeedback = message;
+  syncDomState();
+  render();
+}
+
+function requestMatchReset(source) {
+  if (state.mode !== "turn" && state.mode !== "handoff") {
+    backToTitle();
+    return;
+  }
+
+  state.resetPromptVisible = true;
+  state.lastAction = `request-reset:${source}`;
+  state.interactionFeedback = "Confirm reset to return to the title screen.";
+  syncDomState();
+  render();
+}
+
+function confirmMatchReset() {
+  backToTitle();
+}
+
+function cancelMatchReset() {
+  if (!state.resetPromptVisible) {
+    return;
+  }
+
+  state.resetPromptVisible = false;
+  state.lastAction = "cancel-reset";
+  state.interactionFeedback =
+    state.mode === "handoff"
+      ? `Reset cancelled. Continue when ready to reveal ${capitalize(nextTeam())}.`
+      : `Reset cancelled. ${capitalize(state.activeTeam)} still to act.`;
   syncDomState();
   render();
 }

@@ -1,0 +1,315 @@
+{
+  "app": {
+    "entry": "gameplay/index.html",
+    "rootDir": ".",
+    "type": "static"
+  },
+  "assertions": {
+    "after": [
+      {
+        "equals": "turn",
+        "path": "mode"
+      },
+      {
+        "equals": "blue",
+        "path": "activeTeam"
+      },
+      {
+        "equals": 1,
+        "path": "turn"
+      },
+      {
+        "equals": null,
+        "path": "selectedUnitId"
+      },
+      {
+        "equals": null,
+        "path": "winner"
+      },
+      {
+        "equals": true,
+        "path": "controls.endTurnEnabled"
+      },
+      {
+        "equals": false,
+        "path": "controls.continueVisible"
+      },
+      {
+        "equals": false,
+        "path": "controls.resetPromptVisible"
+      },
+      {
+        "equals": false,
+        "path": "controls.victoryVisible"
+      },
+      {
+        "equals": "play-again",
+        "path": "lastAction"
+      },
+      {
+        "equals": "Blue to act. Select a scout to begin moving.",
+        "path": "interactionFeedback"
+      },
+      {
+        "equals": 3,
+        "path": "units.0.x"
+      },
+      {
+        "equals": 4,
+        "path": "units.0.y"
+      },
+      {
+        "equals": 4,
+        "path": "units.0.movePoints"
+      },
+      {
+        "equals": 16,
+        "path": "units.3.x"
+      },
+      {
+        "equals": 4,
+        "path": "units.3.y"
+      },
+      {
+        "equals": 4,
+        "path": "units.3.movePoints"
+      }
+    ],
+    "before": [
+      {
+        "equals": "title",
+        "path": "mode"
+      },
+      {
+        "equals": "blue",
+        "path": "activeTeam"
+      },
+      {
+        "equals": 1,
+        "path": "turn"
+      },
+      {
+        "equals": null,
+        "path": "selectedUnitId"
+      },
+      {
+        "equals": true,
+        "path": "shell.ready"
+      },
+      {
+        "equals": false,
+        "path": "controls.endTurnEnabled"
+      },
+      {
+        "equals": false,
+        "path": "controls.victoryVisible"
+      },
+      {
+        "equals": false,
+        "path": "controls.resetPromptVisible"
+      }
+    ],
+    "changePaths": [
+      "mode",
+      "controls.endTurnEnabled",
+      "interactionFeedback",
+      "lastAction"
+    ]
+  },
+  "captureSelector": "[data-playfield-viewport]",
+  "inputs": [
+    {
+      "key": "Space",
+      "type": "press"
+    },
+    {
+      "key": "ArrowRight",
+      "type": "press"
+    },
+    {
+      "key": "ArrowUp",
+      "type": "press"
+    },
+    {
+      "key": "ArrowRight",
+      "type": "press"
+    },
+    {
+      "key": "ArrowRight",
+      "type": "press"
+    },
+    {
+      "key": "KeyE",
+      "type": "press"
+    },
+    {
+      "key": "Enter",
+      "type": "press"
+    },
+    {
+      "key": "Space",
+      "type": "press"
+    },
+    {
+      "key": "ArrowUp",
+      "type": "press"
+    },
+    {
+      "key": "Space",
+      "type": "press"
+    },
+    {
+      "key": "ArrowUp",
+      "type": "press"
+    },
+    {
+      "key": "KeyE",
+      "type": "press"
+    },
+    {
+      "key": "Enter",
+      "type": "press"
+    },
+    {
+      "key": "Space",
+      "type": "press"
+    },
+    {
+      "key": "ArrowRight",
+      "type": "press"
+    },
+    {
+      "key": "ArrowRight",
+      "type": "press"
+    },
+    {
+      "key": "ArrowDown",
+      "type": "press"
+    },
+    {
+      "key": "ArrowRight",
+      "type": "press"
+    },
+    {
+      "key": "KeyE",
+      "type": "press"
+    },
+    {
+      "key": "Enter",
+      "type": "press"
+    },
+    {
+      "key": "KeyE",
+      "type": "press"
+    },
+    {
+      "key": "Enter",
+      "type": "press"
+    },
+    {
+      "key": "Space",
+      "type": "press"
+    },
+    {
+      "key": "ArrowRight",
+      "type": "press"
+    },
+    {
+      "key": "ArrowRight",
+      "type": "press"
+    },
+    {
+      "key": "ArrowUp",
+      "type": "press"
+    },
+    {
+      "key": "ArrowRight",
+      "type": "press"
+    },
+    {
+      "key": "KeyE",
+      "type": "press"
+    },
+    {
+      "key": "Enter",
+      "type": "press"
+    },
+    {
+      "key": "KeyE",
+      "type": "press"
+    },
+    {
+      "key": "Enter",
+      "type": "press"
+    },
+    {
+      "key": "Space",
+      "type": "press"
+    },
+    {
+      "key": "ArrowRight",
+      "type": "press"
+    },
+    {
+      "key": "ArrowRight",
+      "type": "press"
+    },
+    {
+      "key": "ArrowRight",
+      "type": "press"
+    },
+    {
+      "key": "ArrowDown",
+      "type": "press"
+    },
+    {
+      "key": "KeyE",
+      "type": "press"
+    },
+    {
+      "key": "Enter",
+      "type": "press"
+    },
+    {
+      "key": "KeyE",
+      "type": "press"
+    },
+    {
+      "key": "Enter",
+      "type": "press"
+    },
+    {
+      "key": "Space",
+      "type": "press"
+    },
+    {
+      "key": "ArrowRight",
+      "type": "press"
+    },
+    {
+      "key": "ArrowDown",
+      "type": "press"
+    },
+    {
+      "key": "ArrowRight",
+      "type": "press"
+    },
+    {
+      "key": "ArrowRight",
+      "type": "press"
+    },
+    {
+      "selector": "[data-reset-match][data-reset-match-mode='replay']",
+      "type": "click"
+    }
+  ],
+  "name": "gatt-v5 gameplay capture and reset smoke",
+  "ready": {
+    "selector": "#game-canvas[data-ready='true']",
+    "timeoutMs": 15000
+  },
+  "start": {
+    "advanceTimeMs": 16,
+    "selector": "[data-game-start]"
+  }
+}

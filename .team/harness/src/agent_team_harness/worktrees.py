@@ -22,6 +22,7 @@ IGNORED_WORKSPACE_PATHS = frozenset(
         ".team/planning/tasks.lock",
     }
 )
+NON_LANDING_WORKSPACE_PATHS = frozenset({"progress.md"})
 
 
 @dataclass(frozen=True)
@@ -248,14 +249,27 @@ def land_task_workspace(paths: TeamPaths, *, task: dict[str, Any], actor: str) -
             changed_paths=(),
             base_revision=base_revision,
         )
+    landing_paths = [path for path in changed_paths if not _should_skip_landing_path(path)]
+    skipped_paths = [path for path in changed_paths if _should_skip_landing_path(path)]
+    if not landing_paths:
+        summary = "workspace changes only affected non-landing paths"
+        if skipped_paths:
+            summary += f": {', '.join(skipped_paths)}"
+        return LandingResult(
+            status="no_changes",
+            summary=summary,
+            workspace_root=workspace_root,
+            changed_paths=(),
+            base_revision=base_revision,
+        )
 
-    patch = _diff_patch_since_base(workspace_root, base_revision)
+    patch = _diff_patch_since_base(workspace_root, base_revision, landing_paths=landing_paths)
     if not patch.strip():
         return LandingResult(
             status="no_changes",
             summary="workspace has no material diff to land",
             workspace_root=workspace_root,
-            changed_paths=tuple(changed_paths),
+            changed_paths=tuple(landing_paths),
             base_revision=base_revision,
         )
 
@@ -274,16 +288,19 @@ def land_task_workspace(paths: TeamPaths, *, task: dict[str, Any], actor: str) -
             summary=detail,
             workspace_root=workspace_root,
             patch_path=patch_path,
-            changed_paths=tuple(changed_paths),
+            changed_paths=tuple(landing_paths),
             base_revision=base_revision,
         )
 
+    summary = f"applied landing patch with {len(landing_paths)} changed path(s)"
+    if skipped_paths:
+        summary += f"; skipped non-landing paths: {', '.join(skipped_paths)}"
     return LandingResult(
         status="landed",
-        summary=f"applied landing patch with {len(changed_paths)} changed path(s)",
+        summary=summary,
         workspace_root=workspace_root,
         patch_path=patch_path,
-        changed_paths=tuple(changed_paths),
+        changed_paths=tuple(landing_paths),
         base_revision=base_revision,
     )
 
@@ -405,8 +422,11 @@ def _changed_paths_since_base(workspace_root: Path, base_revision: str) -> list[
     return [line.strip() for line in proc.stdout.splitlines() if line.strip() and not _should_ignore_workspace_path(line.strip())]
 
 
-def _diff_patch_since_base(workspace_root: Path, base_revision: str) -> str:
-    proc = _run_git(workspace_root, "diff", "--binary", "--cached", base_revision, check=False)
+def _diff_patch_since_base(workspace_root: Path, base_revision: str, *, landing_paths: list[str] | None = None) -> str:
+    args = ["diff", "--binary", "--cached", base_revision]
+    if landing_paths:
+        args.extend(["--", *landing_paths])
+    proc = _run_git(workspace_root, *args, check=False)
     if proc.returncode != 0:
         stderr = proc.stderr.strip() or proc.stdout.strip()
         raise RuntimeError(f"git diff failed: {stderr}")
@@ -446,6 +466,13 @@ def _should_ignore_workspace_path(relative_path: str) -> bool:
     if normalized in IGNORED_WORKSPACE_PATHS:
         return True
     return any(normalized.startswith(prefix) for prefix in IGNORED_WORKSPACE_PATH_PREFIXES)
+
+
+def _should_skip_landing_path(relative_path: str) -> bool:
+    normalized = relative_path.strip().replace("\\", "/")
+    if not normalized:
+        return True
+    return normalized in NON_LANDING_WORKSPACE_PATHS
 
 
 def _git_worktree_supported(root: Path) -> bool:

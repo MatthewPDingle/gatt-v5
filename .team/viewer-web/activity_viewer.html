@@ -598,7 +598,7 @@
           <div class="panel-header">
             <div>
               <h2>Live Lane Health</h2>
-              <div class="panel-copy">Real-time lane status, worker lifecycle ownership cues, and the most actionable role details.</div>
+              <div class="panel-copy">Real-time lane status, runtime inspection context, and the most actionable role details.</div>
             </div>
           </div>
           <div class="lane-table-wrap">
@@ -608,7 +608,6 @@
                   <th>Role</th>
                   <th>Task</th>
                   <th>Status</th>
-                  <th>Lifecycle / Active Task</th>
                   <th>Attention</th>
                   <th>Heartbeat Age</th>
                   <th>Task Age</th>
@@ -618,36 +617,7 @@
               </thead>
               <tbody id="lane-table-body">
                 <tr>
-                  <td colspan="9" class="mono">Loading lane health...</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>Lanes Needing Attention</h2>
-              <div class="panel-copy">A compact view of non-healthy lanes so blockers and intervention requests do not get buried in the full lane table.</div>
-            </div>
-          </div>
-          <div id="attention-summary" class="queue-summary" aria-label="Attention lane summary">
-            <span class="queue-stat">Waiting for attention metrics...</span>
-          </div>
-          <div class="lane-table-wrap">
-            <table class="lane-table" aria-label="Attention lanes table">
-              <thead>
-                <tr>
-                  <th>Role</th>
-                  <th>Task</th>
-                  <th>Status</th>
-                  <th>Why</th>
-                </tr>
-              </thead>
-              <tbody id="attention-body">
-                <tr>
-                  <td colspan="4" class="mono">Loading attention lanes...</td>
+                  <td colspan="8" class="mono">Loading lane health...</td>
                 </tr>
               </tbody>
             </table>
@@ -728,18 +698,6 @@
         <div class="panel">
           <div class="panel-header">
             <div>
-              <h2>Cross-Role Activity</h2>
-              <div id="recent-activity-summary" class="panel-copy">Waiting for recent cross-role activity...</div>
-            </div>
-          </div>
-          <div id="recent-activity-body" class="recent-activity-list" aria-label="Recent activity feed">
-            <div class="empty-state mono">Loading recent activity...</div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-header">
-            <div>
               <h2>Role Task Progress</h2>
               <div class="panel-copy">Backlog and completion by role, paired with the current lane status to show execution pressure.</div>
             </div>
@@ -768,15 +726,6 @@
           </div>
         </div>
 
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>Summary</h2>
-              <div class="panel-copy">Markdown snapshot exported from the harness for terminal and artifact consumers.</div>
-            </div>
-          </div>
-          <pre id="summary" class="summary">Loading summary...</pre>
-        </div>
       </div>
     </div>
 
@@ -834,20 +783,15 @@
       const healthLabelEl = document.getElementById("health-label");
       const progressLabelEl = document.getElementById("progress-label");
       const overviewCardGrid = document.getElementById("overview-card-grid");
-      const summaryEl = document.getElementById("summary");
       const chartScroll = document.getElementById("chart-scroll");
       const statusSvg = document.getElementById("status-svg");
       const laneTableBody = document.getElementById("lane-table-body");
-      const attentionSummaryEl = document.getElementById("attention-summary");
-      const attentionBody = document.getElementById("attention-body");
       const blockedWorkSummaryEl = document.getElementById("blocked-work-summary");
       const blockedWorkBody = document.getElementById("blocked-work-body");
       const queueSummaryEl = document.getElementById("queue-summary");
       const queueHealthBody = document.getElementById("queue-health-body");
       const operatorActivitySummaryEl = document.getElementById("operator-activity-summary");
       const operatorActivityBody = document.getElementById("operator-activity-body");
-      const recentActivitySummaryEl = document.getElementById("recent-activity-summary");
-      const recentActivityBody = document.getElementById("recent-activity-body");
       const roleProgressBody = document.getElementById("role-progress-body");
 
       function stampUrl(url) {
@@ -936,17 +880,8 @@
         return value || null;
       }
 
-      function summaryGenerationId(text) {
-        const match = String(text || "").match(/^Generation:\s*(.+)$/m);
-        if (!match) {
-          return null;
-        }
-        const value = String(match[1] || "").trim();
-        return value || null;
-      }
-
-      function generationMismatchLabel(snapshotGeneration, eventsGeneration, summaryGeneration) {
-        return `snapshot=${snapshotGeneration || "-"} events=${eventsGeneration || "-"} summary=${summaryGeneration || "-"}`;
+      function generationMismatchLabel(snapshotGeneration, eventsGeneration) {
+        return `snapshot=${snapshotGeneration || "-"} events=${eventsGeneration || "-"}`;
       }
 
       function deriveRoles(events, snapshot) {
@@ -1319,163 +1254,6 @@
         return taskStatus;
       }
 
-      function humanizeToken(raw, fallback = "-") {
-        const text = String(raw || "").trim();
-        if (!text) {
-          return fallback;
-        }
-        return text.replaceAll("_", " ");
-      }
-
-      function lifecycleBadgeClass(lane) {
-        const roleKind = laneRoleKind(lane);
-        const laneState = String(lane?.lane_process_state || "").trim().toLowerCase();
-        const lifecycleAction = String(lane?.worker_lifecycle?.action || "").trim().toLowerCase();
-
-        if (roleKind === "system") return "badge badge-ok";
-        if (laneState === "offline") return "badge badge-critical";
-        if (laneState === "stalled") return "badge badge-warning";
-        if (laneState === "starting") return "badge badge-watch";
-        if (laneState === "parked" || lifecycleAction === "parked") return "badge badge-info";
-        return "badge badge-ok";
-      }
-
-      function lifecycleLabelForLane(lane) {
-        const roleKind = laneRoleKind(lane);
-        const laneState = String(lane?.lane_process_state || "idle").trim().toLowerCase();
-        const lifecycleAction = String(lane?.worker_lifecycle?.action || "").trim().toLowerCase();
-
-        if (roleKind === "system") {
-          if (laneState === "active") return "service online";
-          if (laneState === "starting") return "service starting";
-          if (laneState === "offline") return "service offline";
-          return "system lane";
-        }
-        if (lifecycleAction === "spawned") return "worker spawned";
-        if (lifecycleAction === "parked") return "worker parked";
-        if (lifecycleAction === "restarted") return "worker restarted";
-        if (laneState === "parked") return "worker parked";
-        if (laneState === "starting") return "worker starting";
-        if (laneState === "stalled") return "worker stalled";
-        if (laneState === "offline") return "worker offline";
-        if (laneState === "active") return "worker running";
-        return "worker idle";
-      }
-
-      function lifecycleReasonForLane(lane) {
-        const lifecycleReason = String(lane?.worker_lifecycle?.reason || "").trim().toLowerCase();
-        if (lifecycleReason === "spawn_for_assigned_task") {
-          return "Spawned because an assigned task became executable.";
-        }
-        if (lifecycleReason === "parked_idle") {
-          return "Parked because the lane has no assigned executable work.";
-        }
-        if (lifecycleReason) {
-          return humanizeToken(lifecycleReason);
-        }
-
-        const laneReason = String(lane?.lane_process_reason || "").trim();
-        if (laneReason) {
-          return laneReason;
-        }
-
-        const laneState = String(lane?.lane_process_state || "idle").trim().toLowerCase();
-        if (laneState === "parked") {
-          return "Lane is intentionally parked until executable work is assigned.";
-        }
-        if (laneState === "active") {
-          return "Worker is running and reporting healthy heartbeats.";
-        }
-        if (laneState === "starting") {
-          return "Worker launched and is still inside startup grace.";
-        }
-        if (laneState === "stalled") {
-          return "Worker heartbeat is stale or missing.";
-        }
-        if (laneState === "offline") {
-          return "Worker process is not running.";
-        }
-        return "No lifecycle reason recorded.";
-      }
-
-      function lifecycleAgeText(lane) {
-        const lifecycleAge = Number(lane?.worker_lifecycle_age_seconds);
-        if (Number.isFinite(lifecycleAge)) {
-          return fmtAgeClock(lifecycleAge);
-        }
-        const launchAge = Number(lane?.worker_launch_age_seconds);
-        if (Number.isFinite(launchAge)) {
-          return fmtAgeClock(launchAge);
-        }
-        return "-";
-      }
-
-      function taskOwnershipSummary(lane) {
-        const roleKind = laneRoleKind(lane);
-        const taskId = String(lane?.current_task_id || "").trim();
-        const laneState = String(lane?.lane_process_state || "idle").trim().toLowerCase();
-        const taskState = String(lane?.fsm_state || "").trim().toLowerCase();
-        const taskAge = fmtAgeClock(Number(lane?.current_task_age_seconds));
-
-        if (roleKind === "system") {
-          return "System lane; no project task is assigned.";
-        }
-        if (!taskId || taskId === "-") {
-          if (laneState === "parked") {
-            return "No executable task assigned; lane is parked.";
-          }
-          return "No assigned task recorded.";
-        }
-
-        let prefix = "Holding assigned task";
-        if (taskState === "in_progress") prefix = "Holding active task";
-        else if (taskState === "review") prefix = "Holding review task";
-        else if (taskState === "blocked") prefix = "Holding blocked task";
-        else if (taskState === "todo") prefix = "Holding queued task";
-        else if (taskState === "done") prefix = "Holding completed task";
-
-        return taskAge !== "-" ? `${prefix} ${taskId} | updated ${taskAge}` : `${prefix} ${taskId}`;
-      }
-
-      function renderLifecycleTaskCell(lane) {
-        const lifecycleLabel = escapeHtml(compactText(lifecycleLabelForLane(lane), 28));
-        const lifecycleAge = lifecycleAgeText(lane);
-        const lifecycleReason = escapeHtml(compactText(lifecycleReasonForLane(lane), 88));
-        const taskSummary = escapeHtml(compactText(taskOwnershipSummary(lane), 88));
-        const coordinator =
-          lane?.last_coordinator_decision && typeof lane.last_coordinator_decision === "object"
-            ? lane.last_coordinator_decision
-            : null;
-        const coordinatorDecision = compactText(humanizeToken(coordinator?.decision || "", "-"), 28);
-        const coordinatorReason = compactText(coordinator?.reason || "", 72);
-        const coordinatorAge = fmtAgeClock(Number(lane?.last_coordinator_decision_age_seconds));
-        const openCycleId = compactText(lane?.open_cycle_id || "", 22);
-        const openCycleAge = fmtAgeClock(Number(lane?.open_cycle_age_seconds));
-        const roleStatus = compactText(lane?.role_task_status_text || "", 72);
-        const sections = [
-          `<div class="inline"><span class="${lifecycleBadgeClass(lane)}">${lifecycleLabel}</span>${lifecycleAge !== "-" ? `<span class="mono">${escapeHtml(lifecycleAge)}</span>` : ""}</div>`,
-          `<div>${lifecycleReason}</div>`,
-          `<div class="mono">${taskSummary}</div>`,
-        ];
-
-        if (openCycleId && openCycleId !== "-") {
-          sections.push(`<div class="muted-copy">cycle=${escapeHtml(openCycleId)} age=${escapeHtml(openCycleAge)}</div>`);
-        }
-        if (coordinatorDecision !== "-") {
-          sections.push(
-            `<div class="muted-copy">coord=${escapeHtml(coordinatorDecision)}${coordinatorAge !== "-" ? ` age=${escapeHtml(coordinatorAge)}` : ""}</div>`,
-          );
-          if (coordinatorReason && coordinatorReason !== "-") {
-            sections.push(`<div class="muted-copy">${escapeHtml(coordinatorReason)}</div>`);
-          }
-        }
-        if (roleStatus && roleStatus !== "-") {
-          sections.push(`<div class="muted-copy">${escapeHtml(roleStatus)}</div>`);
-        }
-
-        return `<div class="activity-stack">${sections.join("")}</div>`;
-      }
-
       function statusChip(status) {
         const normalized = normalizeStatus(status) || "idle";
         const background = STATUS_COLORS[normalized] || STATUS_COLORS.idle;
@@ -1839,71 +1617,6 @@
         queueHealthBody.innerHTML = rows.join("\n");
       }
 
-      function renderAttentionPanel() {
-        const attentionSection = state.snapshot?.attention;
-        if (!attentionSection || typeof attentionSection !== "object") {
-          attentionSummaryEl.innerHTML = '<span class="queue-stat">Waiting for attention metrics...</span>';
-          attentionBody.innerHTML = '<tr><td colspan="4" class="mono">No attention data yet.</td></tr>';
-          return;
-        }
-
-        const items = attentionItems();
-        const levels = attentionSection.by_level && typeof attentionSection.by_level === "object" ? attentionSection.by_level : {};
-        const visibleCount = Math.min(items.length, 6);
-        attentionSummaryEl.innerHTML = [
-          ["Attention", attentionSection.count],
-          ["Critical", levels.critical],
-          ["Warning", levels.warning],
-          ["Watch", levels.watch],
-          ["Shown", `${visibleCount}/${items.length}`],
-        ]
-          .map(
-            ([label, value]) =>
-              `<span class="queue-stat"><strong>${escapeHtml(label)}</strong><span class="mono">${escapeHtml(value)}</span></span>`,
-          )
-          .join("\n");
-
-        if (!items.length) {
-          attentionBody.innerHTML = '<tr><td colspan="4" class="mono">No lanes currently need attention.</td></tr>';
-          return;
-        }
-
-        attentionBody.innerHTML = items
-          .slice(0, 6)
-          .map((lane) => {
-            const role = compactText(lane.role || "-", 24);
-            const taskId = compactText(lane.current_task_id || "-", 18);
-            const taskTitle = compactText(lane.current_task_title || "-", 64);
-            const viewerStatus = compactText(lane.viewer_status || lane.fsm_state || "idle", 16);
-            const attentionLevelRaw = compactText(lane.attention_level || "ok", 16);
-            const attentionLevel = escapeHtml(attentionLevelRaw);
-            const attentionReason = compactText(lane.attention_reason || "-", 72);
-            const laneState = compactText(lane.lane_process_state || "-", 18);
-            const taskAge = fmtAgeClock(Number(lane.current_task_age_seconds));
-            const heartbeatAge = fmtAgeClock(Number(lane.last_heartbeat_age_seconds));
-            const checkinStatus = compactText(lane.progress_checkin_status || "-", 18);
-            const blockerReason =
-              lane.blocker_status === "blocked" ? compactText(lane.blocker_reason || "blocked", 48) : null;
-            const signalSummary =
-              lane.active_signal && typeof lane.active_signal === "object"
-                ? compactText(
-                    `${lane.active_signal.signal || "signal"} ${lane.active_signal.severity || ""}: ${lane.active_signal.summary || ""}`,
-                    72,
-                  )
-                : null;
-
-            return `
-              <tr>
-                <td><div class="mono">${escapeHtml(role)}</div><div class="muted-copy">${escapeHtml(compactText(lane.role_kind || "worker", 12))}</div></td>
-                <td><div class="mono">${escapeHtml(taskId)}</div><div>${escapeHtml(taskTitle)}</div></td>
-                <td><div>${statusChip(viewerStatus)}</div><div><span class="${attentionBadgeClass(attentionLevelRaw)}">${attentionLevel}</span></div><div class="muted-copy">lane=${escapeHtml(laneState)}</div></td>
-                <td><div>${escapeHtml(attentionReason)}</div><div class="muted-copy">task ${escapeHtml(taskAge)} | heartbeat ${escapeHtml(heartbeatAge)} | check-in ${escapeHtml(checkinStatus)}</div>${blockerReason ? `<div class="muted-copy">blocker=${escapeHtml(blockerReason)}</div>` : ""}${signalSummary ? `<div class="muted-copy">signal=${escapeHtml(signalSummary)}</div>` : ""}</td>
-              </tr>
-            `;
-          })
-          .join("\n");
-      }
-
       function renderBlockedWork() {
         const blockersSection = state.snapshot?.blockers;
         if (!blockersSection || typeof blockersSection !== "object") {
@@ -1999,69 +1712,6 @@
               detailBits.push(`assigned=${compactText(item.assigned_role, 18)}`);
             } else if (item.followup_assigned_role) {
               detailBits.push(`assigned=${compactText(item.followup_assigned_role, 18)}`);
-            }
-
-            return `
-              <article class="activity-feed-item">
-                <div class="activity-feed-top">
-                  <span class="mono">${escapeHtml(fmtAge(Number(item.age_seconds)))}</span>
-                  <span class="activity-feed-role">${escapeHtml(compactText(item.role || "-", 24))}</span>
-                  <span class="activity-feed-type">${escapeHtml(compactText(item.event_type || "-", 28))}</span>
-                </div>
-                <div class="activity-feed-summary">${escapeHtml(compactText(item.summary || "-", 220))}</div>
-                <div class="activity-feed-meta">${escapeHtml(detailBits.join(" | ") || fmtTimestamp(item.timestamp))}</div>
-              </article>
-            `;
-          })
-          .join("\n");
-      }
-
-      function renderRecentActivity() {
-        const recentSection = state.snapshot?.recent_activity;
-        if (!recentSection || typeof recentSection !== "object") {
-          recentActivitySummaryEl.textContent = "Waiting for recent cross-role activity...";
-          recentActivityBody.innerHTML = '<div class="empty-state mono">No recent activity yet.</div>';
-          return;
-        }
-
-        const items = recentActivityItems();
-        const visibleCount = Math.min(items.length, 10);
-        recentActivitySummaryEl.textContent = items.length
-          ? `Showing ${visibleCount} of ${items.length} recent events from the latest snapshot.`
-          : `Snapshot limit ${toCount(recentSection.limit)} events; no recent activity recorded.`;
-
-        if (!items.length) {
-          recentActivityBody.innerHTML = '<div class="empty-state mono">No recent activity recorded in the latest snapshot.</div>';
-          return;
-        }
-
-        recentActivityBody.innerHTML = items
-          .slice(0, 10)
-          .map((item) => {
-            const detailBits = [];
-            if (item.task_id) {
-              detailBits.push(`task=${item.task_id}`);
-            }
-            if (item.followup_task_id) {
-              detailBits.push(`follow-up=${item.followup_task_id}`);
-            }
-            if (item.status) {
-              detailBits.push(`status=${item.status}`);
-            }
-            if (item.decision) {
-              detailBits.push(`decision=${item.decision}`);
-            } else if (item.target_role) {
-              detailBits.push(`role=${compactText(item.target_role, 18)}`);
-            } else if (item.lifecycle_action) {
-              detailBits.push(`lifecycle=${item.lifecycle_action}`);
-            } else if (item.reason) {
-              detailBits.push(`reason=${compactText(item.reason, 48)}`);
-            }
-            if (item.source) {
-              detailBits.push(`source=${compactText(item.source, 24)}`);
-            }
-            if (item.priority) {
-              detailBits.push(`priority=${compactText(item.priority, 16)}`);
             }
 
             return `
@@ -2191,15 +1841,13 @@
             : hasExtraFilters
               ? "No lanes match the current filters."
               : "No lane snapshot data yet.";
-          laneTableBody.innerHTML = `<tr><td colspan="9" class="mono">${emptyMessage}</td></tr>`;
+          laneTableBody.innerHTML = `<tr><td colspan="8" class="mono">${emptyMessage}</td></tr>`;
           progressLabelEl.textContent = "Progress: -";
           renderRoleProgress();
           renderOverviewCards();
-          renderAttentionPanel();
           renderBlockedWork();
           renderQueueHealth();
           renderOperatorActivity();
-          renderRecentActivity();
           updateAttentionLabel();
           updateHealthLabel();
           return;
@@ -2215,7 +1863,6 @@
           const laneReason = escapeHtml(compactText(lane.lane_process_reason || "-", 52));
           const taskExecution = escapeHtml(compactText(lane.task_execution_state || "-", 18));
           const viewerStatus = laneViewerStatus(lane);
-          const lifecycleTask = renderLifecycleTaskCell(lane);
           const attentionLevelRaw = compactText(lane.attention_level || "ok", 16);
           const attentionLevel = escapeHtml(attentionLevelRaw);
           const attentionReason = escapeHtml(compactText(lane.attention_reason || "-", 60));
@@ -2229,8 +1876,7 @@
             <tr>
               <td><div class="mono">${role}</div><div class="role-kind">${roleKind}</div></td>
               <td><div class="mono">${taskId}</div><div>${taskTitle}</div></td>
-              <td><div>${statusChip(viewerStatus)}</div><div class="mono">lane=${laneState}</div><div class="mono">execution=${taskExecution}</div><div class="mono">fsm=${fsm}</div><div class="muted-copy">checkin=${checkinStatus}</div><div class="muted-copy">${laneReason}</div></td>
-              <td>${lifecycleTask}</td>
+              <td><div>${statusChip(viewerStatus)}</div><div class="mono">task=${fsm}</div><div class="mono">execution=${taskExecution}</div><div class="mono">lane=${laneState}</div><div class="mono">checkin=${checkinStatus}</div><div>${laneReason}</div></td>
               <td><span class="${attentionBadgeClass(attentionLevelRaw)}">${attentionLevel}</span><div>${attentionReason}</div></td>
               <td class="mono">${heartbeatAge}</td>
               <td class="mono">${taskAge}</td>
@@ -2254,11 +1900,9 @@
         }
         renderRoleProgress();
         renderOverviewCards();
-        renderAttentionPanel();
         renderBlockedWork();
         renderQueueHealth();
         renderOperatorActivity();
-        renderRecentActivity();
         updateAttentionLabel();
         updateHealthLabel();
       }
@@ -2406,18 +2050,6 @@
         rolesLabelEl.textContent = state.attentionOnly ? `Roles: ${roles.length}/${totalRoles}` : `Roles: ${roles.length}`;
       }
 
-      async function fetchSummaryData() {
-        const response = await fetch(stampUrl("/.team/logs/activity_summary.md"), { cache: "no-store" });
-        if (!response.ok) {
-          throw new Error(`summary HTTP ${response.status}`);
-        }
-        const text = await response.text();
-        return {
-          text,
-          generationId: summaryGenerationId(text),
-        };
-      }
-
       async function fetchEventsData() {
         const response = await fetch(stampUrl("/.team/logs/activity_events.csv"), { cache: "no-store" });
         if (!response.ok) {
@@ -2441,22 +2073,19 @@
       }
 
       async function fetchViewerBundle() {
-        let mismatchLabel = "snapshot=- events=- summary=-";
+        let mismatchLabel = "snapshot=- events=-";
         for (let attempt = 0; attempt < REFRESH_GENERATION_ATTEMPTS; attempt += 1) {
-          const [eventsData, summaryData, snapshotData] = await Promise.all([
+          const [eventsData, snapshotData] = await Promise.all([
             fetchEventsData(),
-            fetchSummaryData(),
             fetchSnapshotData(),
           ]);
           const snapshotGeneration = snapshotData.generationId;
           const eventsGeneration = eventsData.generationId || snapshotGeneration;
-          const summaryGeneration = summaryData.generationId || snapshotGeneration;
-          mismatchLabel = generationMismatchLabel(snapshotGeneration, eventsGeneration, summaryGeneration);
-          const generations = [snapshotGeneration, eventsGeneration, summaryGeneration].filter(Boolean);
+          mismatchLabel = generationMismatchLabel(snapshotGeneration, eventsGeneration);
+          const generations = [snapshotGeneration, eventsGeneration].filter(Boolean);
           if (!generations.length || generations.every((generation) => generation === generations[0])) {
             return {
               events: eventsData.rows,
-              summaryText: summaryData.text,
               snapshot: snapshotData.snapshot,
               generationId: generations[0] || null,
             };
@@ -2472,8 +2101,6 @@
           state.events = bundle.events;
           state.snapshot = bundle.snapshot;
           state.generationId = bundle.generationId;
-          summaryEl.textContent = bundle.summaryText;
-          summaryEl.classList.remove("warn");
           state.roles = deriveRoles(state.events, state.snapshot);
           renderLaneTable();
           renderStatusLanes();
@@ -2482,19 +2109,13 @@
         } catch (err) {
           statusEl.textContent = "Viewer active, waiting for activity files";
           statusEl.classList.remove("status-stale");
-          summaryEl.textContent = `Unable to refresh viewer data: ${err}`;
-          summaryEl.classList.add("warn");
-          laneTableBody.innerHTML = `<tr><td colspan="9" class="mono">Unable to refresh lane health: ${escapeHtml(err)}</td></tr>`;
-          attentionSummaryEl.innerHTML = `<span class="queue-stat">Unable to refresh attention lanes: ${escapeHtml(err)}</span>`;
-          attentionBody.innerHTML = `<tr><td colspan="4" class="mono">Unable to refresh attention lanes: ${escapeHtml(err)}</td></tr>`;
+          laneTableBody.innerHTML = `<tr><td colspan="8" class="mono">Unable to refresh lane health: ${escapeHtml(err)}</td></tr>`;
           blockedWorkSummaryEl.innerHTML = `<span class="queue-stat">Unable to refresh blocked work: ${escapeHtml(err)}</span>`;
           blockedWorkBody.innerHTML = `<tr><td colspan="4" class="mono">Unable to refresh blocked work: ${escapeHtml(err)}</td></tr>`;
           queueSummaryEl.innerHTML = `<span class="queue-stat">Unable to refresh queue health: ${escapeHtml(err)}</span>`;
           queueHealthBody.innerHTML = `<tr><td colspan="5" class="mono">Unable to refresh queue health: ${escapeHtml(err)}</td></tr>`;
           operatorActivitySummaryEl.textContent = `Unable to refresh operator activity: ${err}`;
           operatorActivityBody.innerHTML = `<div class="empty-state mono">Unable to refresh operator activity: ${escapeHtml(err)}</div>`;
-          recentActivitySummaryEl.textContent = `Unable to refresh recent activity: ${err}`;
-          recentActivityBody.innerHTML = `<div class="empty-state mono">Unable to refresh recent activity: ${escapeHtml(err)}</div>`;
           roleProgressBody.innerHTML = `<tr><td colspan="9" class="mono">Unable to refresh role progress: ${escapeHtml(err)}</td></tr>`;
           overviewCardGrid.innerHTML = [
             {

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "next_task_number": 22
+    "next_task_number": 24
   },
   "tasks": [
     {
@@ -1942,11 +1942,8 @@
       "updated_at": "2026-03-14T07:07:10Z"
     },
     {
-      "assigned_role": "gameplay",
-      "blocker": {
-        "raised_at": "2026-03-14T07:19:55Z",
-        "reason": "test gate failed (fail)"
-      },
+      "assigned_role": null,
+      "blocker": null,
       "canceled_reason": null,
       "created_at": "2026-03-14T01:27:40Z",
       "description": "Add the first playable turn loop for the v5 game: selection, movement, turn handoff, and basic interaction feedback.",
@@ -2022,6 +2019,276 @@
           "reason": "test gate failed (fail)",
           "timestamp": "2026-03-14T07:19:55Z",
           "to_state": "blocked"
+        },
+        {
+          "action": "reassign",
+          "actor": "operator",
+          "from_role": "gameplay",
+          "reason": "retry after git bootstrap and fresh runtime reset",
+          "timestamp": "2026-03-14T22:08:49Z",
+          "to_role": "gameplay"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "blocked",
+          "override_no_review": false,
+          "reason": "retry after git bootstrap and fresh runtime reset",
+          "timestamp": "2026-03-14T22:09:27Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "operator",
+          "from_role": null,
+          "reason": "resume gameplay after runtime repair",
+          "timestamp": "2026-03-14T22:09:27Z",
+          "to_role": "gameplay"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T22:14:09Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Read the relevant game and test files, then map the minimal implementation needed for a playable handoff/movement loop.",
+          "phase": "work",
+          "summary": "Starting TASK-0015 by inspecting the game codepath, existing turn-state logic, and the gameplay_turn_loop verification target.",
+          "timestamp": "2026-03-14T22:14:38Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Read the relevant game and test files, then map the minimal implementation needed for a playable handoff/movement loop.",
+          "phase": "work",
+          "summary": "Starting TASK-0015 by inspecting the game codepath, existing turn-state logic, and the gameplay_turn_loop verification target.",
+          "timestamp": "2026-03-14T22:14:40Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Read the develop-web-game skill and locate the current turn/movement code paths and targeted checks.",
+          "phase": "work",
+          "summary": "Starting TASK-0015 in the gameplay worktree; inspecting the game loop, verification hooks, and relevant skill guidance before editing.",
+          "timestamp": "2026-03-14T22:15:59Z"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "codex work failed (error)",
+          "timestamp": "2026-03-14T22:16:54Z",
+          "to_state": "blocked"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Run the targeted turn-loop gate and direct gameplay smoke to find any real regressions before deciding on edits.",
+          "phase": "work",
+          "summary": "Current code already contains a turn-loop implementation path, so I\u2019m treating this as a validate-and-tighten pass rather than assuming the task is unfinished.",
+          "timestamp": "2026-03-14T22:16:55Z"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "blocked",
+          "override_no_review": false,
+          "reason": "retry after transient work-cycle disk I/O error",
+          "timestamp": "2026-03-14T22:17:38Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "operator",
+          "from_role": null,
+          "reason": "resume gameplay after transient disk I/O error",
+          "timestamp": "2026-03-14T22:17:38Z",
+          "to_role": "gameplay"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T22:17:39Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "task_signal",
+          "phase": "work",
+          "recommended_action": "stop_and_block",
+          "severity": "warning",
+          "signal": "needs_decision",
+          "summary": "The assigned worktree path `/home/therealpananon/.gatt-v5-agent-team-worktrees/gameplay/TASK-0015` is no longer present on disk, so I cannot edit or run chec...",
+          "timestamp": "2026-03-14T22:17:42Z"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "needs_decision: The assigned worktree path `/home/therealpananon/.gatt-v5-agent-team-worktrees/gameplay/TASK-0015` is no longer present on disk, so I cannot edit or run chec...",
+          "timestamp": "2026-03-14T22:17:42Z",
+          "to_state": "blocked"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "blocked",
+          "override_no_review": false,
+          "reason": "retry with visible sibling worktree root",
+          "timestamp": "2026-03-14T22:19:25Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "operator",
+          "from_role": null,
+          "reason": "resume gameplay with visible worktree root",
+          "timestamp": "2026-03-14T22:19:25Z",
+          "to_role": "gameplay"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-14T22:19:25Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Read the web-game skill and locate the existing game state, input, and verification paths.",
+          "phase": "work",
+          "summary": "Inspecting the current gameplay implementation and test hooks for the turn-loop task.",
+          "timestamp": "2026-03-14T22:19:52Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Inspect the worktree contents and find the actual game app, verification scripts, and any existing progress notes.",
+          "phase": "work",
+          "summary": "Loaded the web-game workflow; the task workspace looks sparse from the first file scan.",
+          "timestamp": "2026-03-14T22:20:05Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Collect the gameplay smoke artifacts, then inspect the live run with the shared Playwright client.",
+          "phase": "work",
+          "summary": "The targeted gate is running; syntax check is clean and I\u2019m waiting on the full browser smoke result.",
+          "timestamp": "2026-03-14T22:21:01Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Inspect the generated screenshot and state payload, then decide whether any code or documentation repair is still necessary.",
+          "phase": "work",
+          "summary": "The shared Playwright client completed a full start-select-move-handoff-continue-move loop without runtime errors.",
+          "timestamp": "2026-03-14T22:22:11Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Do a final status pass and report the files touched plus the checks that were run.",
+          "phase": "work",
+          "summary": "Validation is complete: the targeted gate passes, the shared client succeeds on the keyboard path, and mouse selection is confirmed with scaled browser coord...",
+          "timestamp": "2026-03-14T22:26:59Z"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "test gate failed (fail)",
+          "timestamp": "2026-03-14T22:27:18Z",
+          "to_state": "blocked"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "from_state": "blocked",
+          "override_no_review": false,
+          "reason": "false block: linked task worktree doctor used canonical-root checks",
+          "timestamp": "2026-03-15T00:12:44Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "operator",
+          "from_role": null,
+          "reason": "false block: linked task worktree doctor used canonical-root checks",
+          "timestamp": "2026-03-15T00:12:44Z",
+          "to_role": "gameplay"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-15T00:12:45Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Inspect the game code, task verification hooks, and the web-game skill instructions before editing.",
+          "phase": "work",
+          "summary": "Starting TASK-0015 in the gameplay worktree and gathering project context for the first playable turn loop.",
+          "timestamp": "2026-03-15T00:13:12Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Run the shared web-game Playwright client against the live page and inspect the generated screenshot/state artifacts for the turn handoff path.",
+          "phase": "work",
+          "summary": "Source inspection and targeted smoke verification passed; the checked-in turn loop currently satisfies the gameplay_turn_loop profile.",
+          "timestamp": "2026-03-15T00:14:35Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Capture final workspace status and report the files changed and checks run.",
+          "phase": "work",
+          "summary": "Verified the existing TASK-0015 runtime and smoke profile end-to-end; no gameplay patch was required, and fresh progress notes plus artifacts were recorded.",
+          "timestamp": "2026-03-15T00:16:17Z"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "evidence": "test gate pass in cycle-4ff8f01bac9e; returncode=0; duration=4s; codex_work_duration=244s; artifacts=.team/runtime/cycles/gameplay/cycle-4ff8f01bac9e/cycle.json",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "worker completed cycle; ready for review",
+          "timestamp": "2026-03-15T00:16:54Z",
+          "to_state": "review"
+        },
+        {
+          "action": "landing_result",
+          "status": "landed",
+          "summary": "applied landing patch with 2 changed path(s)",
+          "timestamp": "2026-03-15T00:23:50Z"
+        },
+        {
+          "action": "transition",
+          "actor": "reviewer",
+          "evidence": "agent review via TASK-0022: Approved after reviewing TASK-0015 code and cycle artifacts. Re-ran gameplay_turn_loop via gameplay_gate.py and role_gate.sh, inspected the fresh smoke screenshot/state with no console errors, and independently verified scaled-canvas mouse selection/movement plus turn handoff in the parent workspace.",
+          "from_state": "review",
+          "override_no_review": false,
+          "reason": "agent review approved task",
+          "timestamp": "2026-03-15T00:23:50Z",
+          "to_state": "done"
         }
       ],
       "id": "TASK-0015",
@@ -2032,104 +2299,144 @@
         "source": "bootstrap_onboarding",
         "verification_profile": "gameplay_turn_loop"
       },
+      "last_landing_result": {
+        "applied_at": "2026-03-15T00:23:50Z",
+        "base_revision": "2b13444fc19b6eb745307490b4766f4bb5ea7176",
+        "changed_paths": [
+          ".team/harness/src/agent_team_harness/doctor.py",
+          "progress.md"
+        ],
+        "patch_path": ".team/runtime/landings/TASK-0015/20260315T002350Z.patch",
+        "status": "landed",
+        "summary": "applied landing patch with 2 changed path(s)",
+        "workspace_root": "/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0015"
+      },
       "last_progress_checkin": {
         "kind": "progress",
-        "next_step": "Prepare the final task summary with changed files, verification results, and the repo-bootstrap caveat for `role_gate.sh`.",
+        "next_step": "Capture final workspace status and report the files changed and checks run.",
         "phase": "work",
         "source": "stdout_marker",
-        "summary": "Targeted verification is complete. The `gameplay_turn_loop` smoke profile passes, the browser-client replay matches the expected turn-2 red state, and the on...",
-        "timestamp": "2026-03-14T07:19:15Z"
+        "summary": "Verified the existing TASK-0015 runtime and smoke profile end-to-end; no gameplay patch was required, and fresh progress notes plus artifacts were recorded.",
+        "timestamp": "2026-03-15T00:16:17Z"
       },
       "last_push_result": {
-        "reason": "task blocked by failed test gate",
-        "status": "not_attempted"
+        "reason": "no push command configured in MVP",
+        "status": "skipped"
+      },
+      "last_task_signal": {
+        "phase": "work",
+        "recommended_action": "stop_and_block",
+        "severity": "warning",
+        "signal": "needs_decision",
+        "source": "stdout_marker",
+        "summary": "The assigned worktree path `/home/therealpananon/.gatt-v5-agent-team-worktrees/gameplay/TASK-0015` is no longer present on disk, so I cannot edit or run chec...",
+        "timestamp": "2026-03-14T22:17:42Z"
       },
       "last_test_result": {
         "artifacts": {
-          "cycle_dir": ".team/runtime/cycles/gameplay/cycle-7014749e0c99",
-          "cycle_manifest_path": ".team/runtime/cycles/gameplay/cycle-7014749e0c99/cycle.json",
+          "cycle_dir": ".team/runtime/cycles/gameplay/cycle-4ff8f01bac9e",
+          "cycle_manifest_path": ".team/runtime/cycles/gameplay/cycle-4ff8f01bac9e/cycle.json",
           "live_log_path": ".team/runtime/logs/worker-gameplay.log",
-          "metadata_path": ".team/runtime/cycles/gameplay/cycle-7014749e0c99/test.json",
+          "metadata_path": ".team/runtime/cycles/gameplay/cycle-4ff8f01bac9e/test.json",
           "phase": "test",
           "stdin_path": null,
-          "transcript_path": ".team/runtime/cycles/gameplay/cycle-7014749e0c99/test.log"
+          "transcript_path": ".team/runtime/cycles/gameplay/cycle-4ff8f01bac9e/test.log"
         },
         "command": "bash scripts/qa/role_gate.sh gameplay",
-        "duration_seconds": 0,
-        "output_tail": "",
-        "returncode": 2,
-        "status": "fail",
-        "work_duration_seconds": 925,
+        "duration_seconds": 4,
+        "output_tail": "[gameplay-gate] profile=gameplay_turn_loop task=TASK-0015 title=Implement turn handoff and movement loop\n[gameplay-gate] $ GAMEPLAY_SMOKE_CONFIG=scripts/qa/gameplay_smoke.turn_loop.config.json bash scripts/qa/gameplay_smoke.sh\ngameplay smoke passed\nconfig: scripts/qa/gameplay_smoke.turn_loop.config.json\napp: static server /home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0015\nartifacts: output/playwright/gameplay-smoke/2026-03-15T00-16-53-216Z\n",
+        "returncode": 0,
+        "status": "pass",
+        "work_duration_seconds": 244,
         "workspace": {
           "created": false,
-          "kind": "project_root",
-          "reason": "git_worktree_unavailable",
+          "kind": "git_worktree",
+          "reason": "reused_existing_worktree",
           "reused": true,
-          "root": "."
+          "root": "/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0015"
         }
       },
       "last_work_result": {
         "artifacts": {
-          "cycle_dir": ".team/runtime/cycles/gameplay/cycle-7014749e0c99",
-          "cycle_manifest_path": ".team/runtime/cycles/gameplay/cycle-7014749e0c99/cycle.json",
+          "cycle_dir": ".team/runtime/cycles/gameplay/cycle-4ff8f01bac9e",
+          "cycle_manifest_path": ".team/runtime/cycles/gameplay/cycle-4ff8f01bac9e/cycle.json",
           "live_log_path": ".team/runtime/logs/worker-gameplay.log",
-          "metadata_path": ".team/runtime/cycles/gameplay/cycle-7014749e0c99/work.json",
+          "metadata_path": ".team/runtime/cycles/gameplay/cycle-4ff8f01bac9e/work.json",
           "phase": "work",
-          "stdin_path": ".team/runtime/cycles/gameplay/cycle-7014749e0c99/work.stdin.txt",
-          "transcript_path": ".team/runtime/cycles/gameplay/cycle-7014749e0c99/work.log"
+          "stdin_path": ".team/runtime/cycles/gameplay/cycle-4ff8f01bac9e/work.stdin.txt",
+          "transcript_path": ".team/runtime/cycles/gameplay/cycle-4ff8f01bac9e/work.log"
         },
-        "command": "codex -a never exec --skip-git-repo-check --sandbox danger-full-access --cd /home/therealpananon/gatt-v5 -",
-        "duration_seconds": 925,
-        "output_tail": "\": {\n+    \"advanceTimeMs\": 16,\n+    \"selector\": \"[data-game-start]\"\n+  }\n+}\n\ntokens used\n196,483\nImplemented the first playable turn loop in [main.js](/home/therealpananon/gatt-v5/gameplay/src/main.js#L306) and [main.js](/home/therealpananon/gatt-v5/gameplay/src/main.js#L427): turns now refresh move points per side, scouts can be selected by click or keyboard, movement resolves one orthogonal tile at a time with terrain costs and occupancy checks, handoff hides the board until continue, and enemy-flag entry triggers victory. The renderer and QA state output in [main.js](/home/therealpananon/gatt-v5/gameplay/src/main.js#L545) and [main.js](/home/therealpananon/gatt-v5/gameplay/src/main.js#L1022) now expose feedback text, legal moves, and reachable-flag state. I updated the UI in [index.html](/home/therealpananon/gatt-v5/gameplay/index.html#L34) and [styles.css](/home/therealpananon/gatt-v5/gameplay/src/styles.css#L139), added the shared move-point constant in [scaffold-data.js](/home/therealpananon/gatt-v5/gameplay/src/game/scaffold-data.js#L1), added the targeted smoke profile in [gameplay_smoke.turn_loop.config.json](/home/therealpananon/gatt-v5/scripts/qa/gameplay_smoke.turn_loop.config.json#L1), documented the profile in [gameplay_smoke_contract.md](/home/therealpananon/gatt-v5/docs/qa/gameplay_smoke_contract.md#L85), and recorded assumptions/results in [progress.md](/home/therealpananon/gatt-v5/progress.md#L30).\n\nChecks run:\n- `node --check gameplay/src/main.js`\n- `python3 scripts/qa/gameplay_gate.py --profile gameplay_turn_loop` passed\n- Shared web-game client replay passed against a local static server; artifacts are in `output/playwright/gameplay-smoke/2026-03-14T07-16-56-346Z/` and `output/web-game/task-0015/`\n\n`bash scripts/qa/role_gate.sh gameplay` still exits before gameplay checks because `./teamctl doctor` fails `git_worktree_ready`: this workspace is not a git repo, so that wrapper remains blocked by repo bootstrap state rather than the gameplay code.\n",
+        "command": "codex -a never exec --skip-git-repo-check --sandbox danger-full-access --cd /home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0015 -",
+        "duration_seconds": 244,
+        "output_tail": "ace` is the automation-friendly selection/cycle input and `B` is the automation-friendly end-turn shortcut, which keeps the shared client usable without custom patching.\n\ntokens used\n88,488\nThe turn-loop slice is already implemented in the checked-in runtime, so I did not change gameplay code. The existing logic in [gameplay/src/main.js](/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0015/gameplay/src/main.js) already covers selection, orthogonal movement with terrain costs, turn handoff, feedback, and the deterministic QA hooks required for `gameplay_turn_loop`. I only appended fresh validation notes to [progress.md](/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0015/progress.md).\n\nChecks run:\n- `node --check gameplay/src/main.js`\n- `node --check gameplay/src/game/scaffold-data.js`\n- `python3 scripts/qa/gameplay_gate.py --profile gameplay_turn_loop`\n- Shared Playwright web-game client against `http://127.0.0.1:4185/gameplay/index.html` with the keyboard path `Space -> ArrowUp -> B -> Enter -> Space -> ArrowLeft`\n\nVerification result:\n- `gameplay_turn_loop` passed and wrote fresh smoke artifacts under `output/playwright/gameplay-smoke/2026-03-15T00-14-23-738Z`\n- Visual/state review of [shot-0.png](/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0015/output/web-game/task-0015-client-keyboard-2026-03-15/shot-0.png) and [state-0.json](/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0015/output/web-game/task-0015-client-keyboard-2026-03-15/state-0.json) confirmed the expected post-handoff state: `turn=2`, `activeTeam=red`, `selectedUnitId=red-1`, `lastAction=move:red-1:15,4`\n\nFiles changed:\n- [progress.md](/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0015/progress.md)\n\nUnrelated existing workspace change left untouched:\n- [.team/harness/src/agent_team_harness/doctor.py](/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0015/.team/harness/src/agent_team_harness/doctor.py)\n",
         "returncode": 0,
         "status": "pass",
         "workspace": {
           "created": false,
-          "kind": "project_root",
-          "reason": "git_worktree_unavailable",
+          "kind": "git_worktree",
+          "reason": "reused_existing_worktree",
           "reused": true,
-          "root": "."
+          "root": "/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0015"
         }
       },
       "recent_progress_checkins": [
         {
           "kind": "progress",
-          "next_step": "Read the relevant skill instructions and scan the game source, tests, and verification hooks.",
+          "next_step": "Collect the gameplay smoke artifacts, then inspect the live run with the shared Playwright client.",
           "phase": "work",
           "source": "stdout_marker",
-          "summary": "Starting TASK-0015 gameplay implementation. I\u2019m loading the web-game workflow and inspecting the current turn/movement code path before editing.",
-          "timestamp": "2026-03-14T07:04:54Z"
+          "summary": "The targeted gate is running; syntax check is clean and I\u2019m waiting on the full browser smoke result.",
+          "timestamp": "2026-03-14T22:21:01Z"
         },
         {
           "kind": "progress",
-          "next_step": "Patch the gameplay shell to add legal-move selection, movement resolution, handoff refresh, feedback state, and turn-loop verification artifacts.",
+          "next_step": "Inspect the generated screenshot and state payload, then decide whether any code or documentation repair is still necessary.",
           "phase": "work",
           "source": "stdout_marker",
-          "summary": "Finished inspection. The board scene already renders with legacy assets, but movement, per-turn move refresh, keyboard navigation, and the dedicated turn-loo...",
-          "timestamp": "2026-03-14T07:06:48Z"
+          "summary": "The shared Playwright client completed a full start-select-move-handoff-continue-move loop without runtime errors.",
+          "timestamp": "2026-03-14T22:22:11Z"
         },
         {
           "kind": "progress",
-          "next_step": "Run syntax and targeted gameplay verification, then inspect the generated state and screenshots for any regressions.",
+          "next_step": "Do a final status pass and report the files touched plus the checks that were run.",
           "phase": "work",
           "source": "stdout_marker",
-          "summary": "Core implementation patch is in place: the board now tracks per-unit move points, legal movement, handoff transitions, a victory overlay, and the dedicated `...",
-          "timestamp": "2026-03-14T07:16:53Z"
+          "summary": "Validation is complete: the targeted gate passes, the shared client succeeds on the keyboard path, and mouse selection is confirmed with scaled browser coord...",
+          "timestamp": "2026-03-14T22:26:59Z"
         },
         {
           "kind": "progress",
-          "next_step": "Prepare the final task summary with changed files, verification results, and the repo-bootstrap caveat for `role_gate.sh`.",
+          "next_step": "Inspect the game code, task verification hooks, and the web-game skill instructions before editing.",
           "phase": "work",
           "source": "stdout_marker",
-          "summary": "Targeted verification is complete. The `gameplay_turn_loop` smoke profile passes, the browser-client replay matches the expected turn-2 red state, and the on...",
-          "timestamp": "2026-03-14T07:19:15Z"
+          "summary": "Starting TASK-0015 in the gameplay worktree and gathering project context for the first playable turn loop.",
+          "timestamp": "2026-03-15T00:13:12Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Run the shared web-game Playwright client against the live page and inspect the generated screenshot/state artifacts for the turn handoff path.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Source inspection and targeted smoke verification passed; the checked-in turn loop currently satisfies the gameplay_turn_loop profile.",
+          "timestamp": "2026-03-15T00:14:35Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Capture final workspace status and report the files changed and checks run.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Verified the existing TASK-0015 runtime and smoke profile end-to-end; no gameplay patch was required, and fresh progress notes plus artifacts were recorded.",
+          "timestamp": "2026-03-15T00:16:17Z"
         }
       ],
-      "review_evidence": [],
+      "review_evidence": [
+        "test gate pass in cycle-4ff8f01bac9e; returncode=0; duration=4s; codex_work_duration=244s; artifacts=.team/runtime/cycles/gameplay/cycle-4ff8f01bac9e/cycle.json",
+        "agent review via TASK-0022: Approved after reviewing TASK-0015 code and cycle artifacts. Re-ran gameplay_turn_loop via gameplay_gate.py and role_gate.sh, inspected the fresh smoke screenshot/state with no console errors, and independently verified scaled-canvas mouse selection/movement plus turn handoff in the parent workspace."
+      ],
       "role": "gameplay",
-      "state": "blocked",
+      "state": "done",
       "title": "Implement turn handoff and movement loop",
-      "updated_at": "2026-03-14T07:19:55Z"
+      "updated_at": "2026-03-15T00:23:50Z"
     },
     {
       "assigned_role": null,
@@ -2151,6 +2458,96 @@
           "from_profile": "role_default",
           "timestamp": "2026-03-14T06:33:29Z",
           "to_profile": "gameplay_capture_reset"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-15T00:16:57Z",
+          "to_role": "gameplay"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-15T00:17:00Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Inspect the game code, tests, and the web-game skill guidance before editing.",
+          "phase": "work",
+          "summary": "Starting TASK-0016 to implement flag capture, victory detection, and round reset in the browser game.",
+          "timestamp": "2026-03-15T00:17:27Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Run syntax checks and the targeted `gameplay_capture_reset` verification, then inspect the generated state and screenshot artifacts.",
+          "phase": "work",
+          "summary": "Patched the game shell for the final loop: live-match reset now asks for confirmation, `R` replays correctly from victory, the UI copy reflects the completed...",
+          "timestamp": "2026-03-15T00:25:53Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Record the verification results in progress.md, review the final diff/status, and prepare the concise handoff summary.",
+          "phase": "work",
+          "summary": "Verification is passing: the shared web-game client completed the capture-plus-replay path, the reset-confirm overlay behaves correctly, and both the targete...",
+          "timestamp": "2026-03-15T00:28:12Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Send the final summary with files changed, assumptions, and checks run.",
+          "phase": "work",
+          "summary": "All planned work is complete: final capture/reset gameplay is implemented and documented, the reset-confirm flow is in place, and the `gameplay_capture_reset...",
+          "timestamp": "2026-03-15T00:29:05Z"
+        },
+        {
+          "action": "transition",
+          "actor": "gameplay",
+          "evidence": "test gate pass in cycle-548346ec8255; returncode=0; duration=4s; codex_work_duration=745s; artifacts=.team/runtime/cycles/gameplay/cycle-548346ec8255/cycle.json",
+          "from_state": "in_progress",
+          "override_no_review": false,
+          "reason": "worker completed cycle; ready for review",
+          "timestamp": "2026-03-15T00:29:30Z",
+          "to_state": "review"
+        },
+        {
+          "action": "landing_result",
+          "status": "conflict",
+          "summary": "Applied patch to 'docs/gameplay/browser_game_scaffold.md' cleanly.\nApplied patch to 'docs/qa/gameplay_smoke_contract.md' cleanly.\nApplied patch to 'gameplay/index.html' cleanly.\nApplied patch to 'gameplay/src/main.js' cleanly.\nApplied patch to 'gameplay/src/styles.css' cleanly.\nApplied patch to 'progress.md' with conflicts.\nFalling back to direct application...\nU progress.md",
+          "timestamp": "2026-03-15T00:34:02Z"
+        },
+        {
+          "action": "transition",
+          "actor": "reviewer",
+          "from_state": "review",
+          "override_no_review": false,
+          "reason": "task landing failed: Applied patch to 'docs/gameplay/browser_game_scaffold.md' cleanly.\nApplied patch to 'docs/qa/gameplay_smoke_contract.md' cleanly.\nApplied patch to 'gameplay/index.html' cleanly.\nApplied patch to 'gameplay/src/main.js' cleanly.\nApplied patch to 'gameplay/src/styles.css' cleanly.\nApplied patch to 'progress.md' with conflicts.\nFalling back to direct application...\nU progress.md",
+          "timestamp": "2026-03-15T00:34:02Z",
+          "to_state": "blocked"
+        },
+        {
+          "action": "landing_result",
+          "status": "conflict",
+          "summary": "error: .team/harness/src/agent_team_harness/worktrees.py: does not match index\nApplied patch to 'docs/gameplay/browser_game_scaffold.md' cleanly.\nApplied patch to 'docs/qa/gameplay_smoke_contract.md' cleanly.\nApplied patch to 'gameplay/index.html' cleanly.\nApplied patch to 'gameplay/src/main.js' cleanly.\nApplied patch to 'gameplay/src/styles.css' cleanly.\nPerforming three-way merge...\nApplied patch to 'scripts/qa/gameplay_smoke.config.json' cleanly.",
+          "timestamp": "2026-03-15T00:56:57Z"
+        },
+        {
+          "action": "transition",
+          "actor": "operator",
+          "evidence": "TASK-0023 approved the gameplay slice and the only landing conflict was progress.md, now resolved",
+          "from_state": "blocked",
+          "override_no_review": true,
+          "reason": "landing conflict resolved manually; gameplay files already landed and review passed",
+          "timestamp": "2026-03-15T00:58:33Z",
+          "to_state": "done"
         }
       ],
       "id": "TASK-0016",
@@ -2161,11 +2558,124 @@
         "source": "bootstrap_onboarding",
         "verification_profile": "gameplay_capture_reset"
       },
-      "review_evidence": [],
+      "last_landing_result": {
+        "applied_at": "2026-03-15T00:56:57Z",
+        "base_revision": "233af3c25b76aee8e5335a993c50c447ffc988b3",
+        "changed_paths": [
+          ".team/harness/src/agent_team_harness/worktrees.py",
+          "docs/gameplay/browser_game_scaffold.md",
+          "docs/qa/gameplay_smoke_contract.md",
+          "gameplay/index.html",
+          "gameplay/src/main.js",
+          "gameplay/src/styles.css",
+          "scripts/qa/gameplay_smoke.config.json"
+        ],
+        "patch_path": ".team/runtime/landings/TASK-0016/20260315T005657Z.patch",
+        "status": "conflict",
+        "summary": "error: .team/harness/src/agent_team_harness/worktrees.py: does not match index\nApplied patch to 'docs/gameplay/browser_game_scaffold.md' cleanly.\nApplied patch to 'docs/qa/gameplay_smoke_contract.md' cleanly.\nApplied patch to 'gameplay/index.html' cleanly.\nApplied patch to 'gameplay/src/main.js' cleanly.\nApplied patch to 'gameplay/src/styles.css' cleanly.\nPerforming three-way merge...\nApplied patch to 'scripts/qa/gameplay_smoke.config.json' cleanly.",
+        "workspace_root": "/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0016"
+      },
+      "last_progress_checkin": {
+        "kind": "progress",
+        "next_step": "Send the final summary with files changed, assumptions, and checks run.",
+        "phase": "work",
+        "source": "stdout_marker",
+        "summary": "All planned work is complete: final capture/reset gameplay is implemented and documented, the reset-confirm flow is in place, and the `gameplay_capture_reset...",
+        "timestamp": "2026-03-15T00:29:05Z"
+      },
+      "last_push_result": {
+        "reason": "no push command configured in MVP",
+        "status": "skipped"
+      },
+      "last_test_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/gameplay/cycle-548346ec8255",
+          "cycle_manifest_path": ".team/runtime/cycles/gameplay/cycle-548346ec8255/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-gameplay.log",
+          "metadata_path": ".team/runtime/cycles/gameplay/cycle-548346ec8255/test.json",
+          "phase": "test",
+          "stdin_path": null,
+          "transcript_path": ".team/runtime/cycles/gameplay/cycle-548346ec8255/test.log"
+        },
+        "command": "bash scripts/qa/role_gate.sh gameplay",
+        "duration_seconds": 4,
+        "output_tail": "[gameplay-gate] profile=gameplay_capture_reset task=TASK-0016 title=Implement flag capture and round reset\n[gameplay-gate] $ GAMEPLAY_SMOKE_CONFIG=scripts/qa/gameplay_smoke.config.json bash scripts/qa/gameplay_smoke.sh\ngameplay smoke passed\nconfig: scripts/qa/gameplay_smoke.config.json\napp: static server /home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0016\nartifacts: output/playwright/gameplay-smoke/2026-03-15T00-29-28-531Z\n",
+        "returncode": 0,
+        "status": "pass",
+        "work_duration_seconds": 745,
+        "workspace": {
+          "created": true,
+          "kind": "git_worktree",
+          "reason": "created_new_worktree",
+          "reused": false,
+          "root": "/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0016"
+        }
+      },
+      "last_work_result": {
+        "artifacts": {
+          "cycle_dir": ".team/runtime/cycles/gameplay/cycle-548346ec8255",
+          "cycle_manifest_path": ".team/runtime/cycles/gameplay/cycle-548346ec8255/cycle.json",
+          "live_log_path": ".team/runtime/logs/worker-gameplay.log",
+          "metadata_path": ".team/runtime/cycles/gameplay/cycle-548346ec8255/work.json",
+          "phase": "work",
+          "stdin_path": ".team/runtime/cycles/gameplay/cycle-548346ec8255/work.stdin.txt",
+          "transcript_path": ".team/runtime/cycles/gameplay/cycle-548346ec8255/work.log"
+        },
+        "command": "codex -a never exec --skip-git-repo-check --sandbox danger-full-access --cd /home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0016 -",
+        "duration_seconds": 745,
+        "output_tail": "\nAdded the final verification path in [gameplay_smoke.config.json](/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0016/scripts/qa/gameplay_smoke.config.json) and refreshed [browser_game_scaffold.md](/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0016/docs/gameplay/browser_game_scaffold.md), [gameplay_smoke_contract.md](/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0016/docs/qa/gameplay_smoke_contract.md), and [progress.md](/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0016/progress.md). Documented assumption: the final smoke uses a deterministic cooperative red-side path to clear the capture lane so QA proves capture and replay reset, not adversarial play.\n\nChecks run, all passing:\n- `node --check gameplay/src/main.js`\n- Shared web-game client against `http://127.0.0.1:4195/gameplay/index.html`\n- Direct Playwright reset-confirm snapshot\n- `python3 scripts/qa/gameplay_gate.py --profile gameplay_capture_reset`\n- `GATT_TASK_VERIFICATION_PROFILE=gameplay_capture_reset bash scripts/qa/role_gate.sh gameplay`\n\nFiles changed:\n- [gameplay/src/main.js](/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0016/gameplay/src/main.js)\n- [gameplay/index.html](/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0016/gameplay/index.html)\n- [gameplay/src/styles.css](/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0016/gameplay/src/styles.css)\n- [scripts/qa/gameplay_smoke.config.json](/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0016/scripts/qa/gameplay_smoke.config.json)\n- [docs/gameplay/browser_game_scaffold.md](/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0016/docs/gameplay/browser_game_scaffold.md)\n- [docs/qa/gameplay_smoke_contract.md](/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0016/docs/qa/gameplay_smoke_contract.md)\n- [progress.md](/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0016/progress.md)\n",
+        "returncode": 0,
+        "status": "pass",
+        "workspace": {
+          "created": true,
+          "kind": "git_worktree",
+          "reason": "created_new_worktree",
+          "reused": false,
+          "root": "/home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0016"
+        }
+      },
+      "recent_progress_checkins": [
+        {
+          "kind": "progress",
+          "next_step": "Inspect the game code, tests, and the web-game skill guidance before editing.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Starting TASK-0016 to implement flag capture, victory detection, and round reset in the browser game.",
+          "timestamp": "2026-03-15T00:17:27Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Run syntax checks and the targeted `gameplay_capture_reset` verification, then inspect the generated state and screenshot artifacts.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Patched the game shell for the final loop: live-match reset now asks for confirmation, `R` replays correctly from victory, the UI copy reflects the completed...",
+          "timestamp": "2026-03-15T00:25:53Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Record the verification results in progress.md, review the final diff/status, and prepare the concise handoff summary.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Verification is passing: the shared web-game client completed the capture-plus-replay path, the reset-confirm overlay behaves correctly, and both the targete...",
+          "timestamp": "2026-03-15T00:28:12Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Send the final summary with files changed, assumptions, and checks run.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "All planned work is complete: final capture/reset gameplay is implemented and documented, the reset-confirm flow is in place, and the `gameplay_capture_reset...",
+          "timestamp": "2026-03-15T00:29:05Z"
+        }
+      ],
+      "review_evidence": [
+        "test gate pass in cycle-548346ec8255; returncode=0; duration=4s; codex_work_duration=745s; artifacts=.team/runtime/cycles/gameplay/cycle-548346ec8255/cycle.json",
+        "TASK-0023 approved the gameplay slice and the only landing conflict was progress.md, now resolved"
+      ],
       "role": "gameplay",
-      "state": "todo",
+      "state": "done",
       "title": "Implement flag capture and round reset",
-      "updated_at": "2026-03-14T06:33:29Z"
+      "updated_at": "2026-03-15T00:58:33Z"
     },
     {
       "assigned_role": null,
@@ -3017,6 +3527,308 @@
       "state": "done",
       "title": "Review TASK-0014: Render the first board scene with imported assets",
       "updated_at": "2026-03-14T07:07:10Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": null,
+      "created_at": "2026-03-15T00:16:57Z",
+      "description": "Review the parent task `TASK-0015` for role `gameplay` and decide whether to approve, request rework, or block it.\n\nReview expectations:\n- Inspect the parent task workspace and the latest cycle artifacts before deciding.\n- Verify the task stayed within scope and that the claimed checks/evidence are coherent.\n- Prefer approve only when the evidence is strong enough that the task should land as done.\n- If changes are needed, send the parent task back to todo so the originating role can continue from the same worktree.\n- If the task is materially unsafe or fundamentally failing, block it with a concrete reason.\n\nWhen you decide, record it with:\n./teamctl task review {this_task_id} --decision <approve|rework|block> --summary \"...\" --actor reviewer\n\nParent task context:\n- Parent task: TASK-0015\n- Parent role: gameplay\n- Parent title: Implement turn handoff and movement loop\n- Parent description:\nAdd the first playable turn loop for the v5 game: selection, movement, turn handoff, and basic interaction feedback.\n\nLatest execution evidence:\n- Last work: work=pass rc=0 duration=244s\n- Last test: test=pass rc=0 duration=4s\n- Last push: push=skipped\n- Latest review evidence: test gate pass in cycle-4ff8f01bac9e; returncode=0; duration=4s; codex_work_duration=244s; artifacts=.team/runtime/cycles/gameplay/cycle-4ff8f01bac9e/cycle.json\n- Parent workspace: /home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0015\n- Latest cycle manifest: .team/runtime/cycles/gameplay/cycle-4ff8f01bac9e/cycle.json\n- Latest live log: .team/runtime/logs/worker-gameplay.log\n",
+      "history": [
+        {
+          "action": "create",
+          "actor": "coordinator",
+          "reason": "task created",
+          "timestamp": "2026-03-15T00:16:57Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-15T00:16:57Z",
+          "to_role": "reviewer"
+        },
+        {
+          "action": "transition",
+          "actor": "reviewer",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-15T00:17:00Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Collect task metadata, parent diff, and latest cycle manifest/log details.",
+          "phase": "work",
+          "summary": "Started TASK-0022 review; inspecting parent workspace, cycle artifacts, and evidence.",
+          "timestamp": "2026-03-15T00:17:27Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Read cycle manifest/log from canonical root and inspect parent task diff/files.",
+          "phase": "work",
+          "summary": "Resolved artifact path mismatch; switching to canonical project root and parent worktree for evidence collection.",
+          "timestamp": "2026-03-15T00:17:43Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Inspect TASK-0015 code delta versus the canonical project root and read the turn-loop implementation.",
+          "phase": "work",
+          "summary": "Loaded the parent cycle manifest and work/test transcripts.",
+          "timestamp": "2026-03-15T00:18:15Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Rerun the turn-loop verification and inspect browser/state artifacts directly.",
+          "phase": "work",
+          "summary": "Code review against the slice spec is complete; selection, one-step orthogonal movement, handoff, and capture flow are implemented in the parent workspace.",
+          "timestamp": "2026-03-15T00:19:33Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Run the parent turn-loop profile explicitly and do an independent browser pass against a local static server.",
+          "phase": "work",
+          "summary": "The wrapper gate mismatch was reviewer-profile related, not a parent-task failure.",
+          "timestamp": "2026-03-15T00:19:58Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Rerun the browser client with the exact turn-loop path and inspect the resulting screenshot/state.",
+          "phase": "work",
+          "summary": "Independent browser pass showed the selection step must use Tab in turn mode; the initial input burst was wrong, not the runtime.",
+          "timestamp": "2026-03-15T00:20:50Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Run a direct browser probe for mouse selection/movement on the scaled canvas, then finalize the review decision.",
+          "phase": "work",
+          "summary": "Targeted smoke rerun passed with matching visual and state artifacts and no console errors.",
+          "timestamp": "2026-03-15T00:21:37Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Debug the canvas click path with per-click state and geometry before deciding whether this is a real regression or a bad probe.",
+          "phase": "work",
+          "summary": "Keyboard verification is solid, but the first direct mouse probe did not move a unit.",
+          "timestamp": "2026-03-15T00:22:39Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Stop temporary server, record the review decision with teamctl, and summarize checks plus changed review files.",
+          "phase": "work",
+          "summary": "Confirmed the parent task with both keyboard smoke and direct mouse interaction on the scaled canvas.",
+          "timestamp": "2026-03-15T00:23:16Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Locate the active task registry that contains TASK-0022 and record the review there.",
+          "phase": "work",
+          "summary": "Review decision is ready, but teamctl could not find TASK-0022 from this worktree.",
+          "timestamp": "2026-03-15T00:23:38Z"
+        },
+        {
+          "action": "transition",
+          "actor": "reviewer",
+          "evidence": "agent review via TASK-0022: Approved after reviewing TASK-0015 code and cycle artifacts. Re-ran gameplay_turn_loop via gameplay_gate.py and role_gate.sh, inspected the fresh smoke screenshot/state with no console errors, and independently verified scaled-canvas mouse selection/movement plus turn handoff in the parent workspace.",
+          "from_state": "in_progress",
+          "override_no_review": true,
+          "reason": "agent review completed: approve",
+          "timestamp": "2026-03-15T00:23:50Z",
+          "to_state": "done"
+        }
+      ],
+      "id": "TASK-0022",
+      "intake": {
+        "parent_task_id": "TASK-0015",
+        "priority": "normal",
+        "reason": "agent review follow-up for TASK-0015",
+        "requested_by": "coordinator",
+        "source": "manual"
+      },
+      "kind": "agent_review",
+      "last_landing_result": null,
+      "last_progress_checkin": {
+        "kind": "progress",
+        "next_step": "Locate the active task registry that contains TASK-0022 and record the review there.",
+        "phase": "work",
+        "source": "stdout_marker",
+        "summary": "Review decision is ready, but teamctl could not find TASK-0022 from this worktree.",
+        "timestamp": "2026-03-15T00:23:38Z"
+      },
+      "last_task_signal": null,
+      "recent_progress_checkins": [
+        {
+          "kind": "progress",
+          "next_step": "Run the parent turn-loop profile explicitly and do an independent browser pass against a local static server.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "The wrapper gate mismatch was reviewer-profile related, not a parent-task failure.",
+          "timestamp": "2026-03-15T00:19:58Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Rerun the browser client with the exact turn-loop path and inspect the resulting screenshot/state.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Independent browser pass showed the selection step must use Tab in turn mode; the initial input burst was wrong, not the runtime.",
+          "timestamp": "2026-03-15T00:20:50Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Run a direct browser probe for mouse selection/movement on the scaled canvas, then finalize the review decision.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Targeted smoke rerun passed with matching visual and state artifacts and no console errors.",
+          "timestamp": "2026-03-15T00:21:37Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Debug the canvas click path with per-click state and geometry before deciding whether this is a real regression or a bad probe.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Keyboard verification is solid, but the first direct mouse probe did not move a unit.",
+          "timestamp": "2026-03-15T00:22:39Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Stop temporary server, record the review decision with teamctl, and summarize checks plus changed review files.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Confirmed the parent task with both keyboard smoke and direct mouse interaction on the scaled canvas.",
+          "timestamp": "2026-03-15T00:23:16Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Locate the active task registry that contains TASK-0022 and record the review there.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Review decision is ready, but teamctl could not find TASK-0022 from this worktree.",
+          "timestamp": "2026-03-15T00:23:38Z"
+        }
+      ],
+      "review_evidence": [
+        "agent review via TASK-0022: Approved after reviewing TASK-0015 code and cycle artifacts. Re-ran gameplay_turn_loop via gameplay_gate.py and role_gate.sh, inspected the fresh smoke screenshot/state with no console errors, and independently verified scaled-canvas mouse selection/movement plus turn handoff in the parent workspace."
+      ],
+      "role": "reviewer",
+      "state": "done",
+      "title": "Review TASK-0015: Implement turn handoff and movement loop",
+      "updated_at": "2026-03-15T00:23:50Z"
+    },
+    {
+      "assigned_role": null,
+      "blocker": null,
+      "canceled_reason": null,
+      "created_at": "2026-03-15T00:29:31Z",
+      "description": "Review the parent task `TASK-0016` for role `gameplay` and decide whether to approve, request rework, or block it.\n\nReview expectations:\n- Inspect the parent task workspace and the latest cycle artifacts before deciding.\n- Verify the task stayed within scope and that the claimed checks/evidence are coherent.\n- Prefer approve only when the evidence is strong enough that the task should land as done.\n- If changes are needed, send the parent task back to todo so the originating role can continue from the same worktree.\n- If the task is materially unsafe or fundamentally failing, block it with a concrete reason.\n\nWhen you decide, record it with:\n./teamctl task review {this_task_id} --decision <approve|rework|block> --summary \"...\" --actor reviewer\n\nParent task context:\n- Parent task: TASK-0016\n- Parent role: gameplay\n- Parent title: Implement flag capture and round reset\n- Parent description:\nAdd flag capture, victory detection, and round reset behavior so the first local-playable objective loop is complete.\n\nLatest execution evidence:\n- Last work: work=pass rc=0 duration=745s\n- Last test: test=pass rc=0 duration=4s\n- Last push: push=skipped\n- Latest review evidence: test gate pass in cycle-548346ec8255; returncode=0; duration=4s; codex_work_duration=745s; artifacts=.team/runtime/cycles/gameplay/cycle-548346ec8255/cycle.json\n- Parent workspace: /home/therealpananon/gatt-v5-agent-team-worktrees/gameplay/TASK-0016\n- Latest cycle manifest: .team/runtime/cycles/gameplay/cycle-548346ec8255/cycle.json\n- Latest live log: .team/runtime/logs/worker-gameplay.log\n",
+      "history": [
+        {
+          "action": "create",
+          "actor": "coordinator",
+          "reason": "task created",
+          "timestamp": "2026-03-15T00:29:31Z",
+          "to_state": "todo"
+        },
+        {
+          "action": "assign",
+          "actor": "coordinator",
+          "from_role": null,
+          "reason": "scheduled todo task to idle lane",
+          "timestamp": "2026-03-15T00:29:31Z",
+          "to_role": "reviewer"
+        },
+        {
+          "action": "transition",
+          "actor": "reviewer",
+          "from_state": "todo",
+          "override_no_review": false,
+          "reason": "worker started task",
+          "timestamp": "2026-03-15T00:29:34Z",
+          "to_state": "in_progress"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Open the parent task diff, cycle manifest, and recent logs to verify scope and correctness.",
+          "phase": "work",
+          "summary": "Starting review of TASK-0016 by inspecting its workspace, cycle artifacts, and claimed verification evidence.",
+          "timestamp": "2026-03-15T00:30:02Z"
+        },
+        {
+          "action": "progress_checkin",
+          "kind": "progress",
+          "next_step": "Record the review decision in teamctl and capture the review summary.",
+          "phase": "work",
+          "summary": "Independent review checks are green: the parent role gate passed again, and a separate Playwright pass confirmed the live reset-confirm prompt and return-to-...",
+          "timestamp": "2026-03-15T00:33:41Z"
+        },
+        {
+          "action": "transition",
+          "actor": "reviewer",
+          "evidence": "agent review via TASK-0023: Approved TASK-0016 after reviewing the parent worktree and cycle-548346ec8255 artifacts, rerunning GATT_TASK_VERIFICATION_PROFILE=gameplay_capture_reset bash scripts/qa/role_gate.sh gameplay in the parent workspace, and independently verifying the live reset-confirm prompt plus return-to-title flow with Playwright.",
+          "from_state": "in_progress",
+          "override_no_review": true,
+          "reason": "agent review completed: approve",
+          "timestamp": "2026-03-15T00:34:02Z",
+          "to_state": "done"
+        }
+      ],
+      "id": "TASK-0023",
+      "intake": {
+        "parent_task_id": "TASK-0016",
+        "priority": "normal",
+        "reason": "agent review follow-up for TASK-0016",
+        "requested_by": "coordinator",
+        "source": "manual"
+      },
+      "kind": "agent_review",
+      "last_landing_result": null,
+      "last_progress_checkin": {
+        "kind": "progress",
+        "next_step": "Record the review decision in teamctl and capture the review summary.",
+        "phase": "work",
+        "source": "stdout_marker",
+        "summary": "Independent review checks are green: the parent role gate passed again, and a separate Playwright pass confirmed the live reset-confirm prompt and return-to-...",
+        "timestamp": "2026-03-15T00:33:41Z"
+      },
+      "last_task_signal": null,
+      "recent_progress_checkins": [
+        {
+          "kind": "progress",
+          "next_step": "Open the parent task diff, cycle manifest, and recent logs to verify scope and correctness.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Starting review of TASK-0016 by inspecting its workspace, cycle artifacts, and claimed verification evidence.",
+          "timestamp": "2026-03-15T00:30:02Z"
+        },
+        {
+          "kind": "progress",
+          "next_step": "Record the review decision in teamctl and capture the review summary.",
+          "phase": "work",
+          "source": "stdout_marker",
+          "summary": "Independent review checks are green: the parent role gate passed again, and a separate Playwright pass confirmed the live reset-confirm prompt and return-to-...",
+          "timestamp": "2026-03-15T00:33:41Z"
+        }
+      ],
+      "review_evidence": [
+        "agent review via TASK-0023: Approved TASK-0016 after reviewing the parent worktree and cycle-548346ec8255 artifacts, rerunning GATT_TASK_VERIFICATION_PROFILE=gameplay_capture_reset bash scripts/qa/role_gate.sh gameplay in the parent workspace, and independently verifying the live reset-confirm prompt plus return-to-title flow with Playwright."
+      ],
+      "role": "reviewer",
+      "state": "done",
+      "title": "Review TASK-0016: Implement flag capture and round reset",
+      "updated_at": "2026-03-15T00:34:02Z"
     }
   ]
 }

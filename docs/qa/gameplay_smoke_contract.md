@@ -22,7 +22,7 @@ The harness passes the active profile through `GATT_TASK_VERIFICATION_PROFILE`. 
 
 ## What smoke-based gameplay work must provide
 
-Add `scripts/qa/gameplay_smoke.config.json` once the browser game exists, or point `GAMEPLAY_SMOKE_CONFIG` at another repo-relative config file.
+The final local-playable slice uses `scripts/qa/gameplay_smoke.config.json`, or you can point `GAMEPLAY_SMOKE_CONFIG` at another repo-relative config file.
 
 The game under test must provide:
 
@@ -30,6 +30,8 @@ The game under test must provide:
 - `window.render_game_to_text()`, returning either a JSON string or an object with concise current game state.
 - `window.advanceTime(ms)`, so the smoke test can step the game deterministically.
 - A smoke path that proves gameplay changes, not just page load. The config should define start/input actions and assertions for the before/after state.
+
+The checked-in final config drives a blue capture route, reaches the victory overlay, and clicks `Play Again` to verify the round reset loop.
 
 ## Supported app sources
 

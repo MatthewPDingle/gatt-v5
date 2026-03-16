@@ -170,6 +170,11 @@ def build_parser() -> argparse.ArgumentParser:
     task_transition.add_argument("--evidence", default=None)
     task_transition.add_argument("--actor", default="operator")
     task_transition.add_argument("--override-no-review", action="store_true")
+    task_transition.add_argument(
+        "--skip-landing",
+        action="store_true",
+        help="When moving a task to done, bypass landing and mark it done directly after manual landing resolution.",
+    )
 
     task_assign = task_sub.add_parser("assign", help="Assign task to role")
     task_assign.add_argument("task_id")
@@ -535,16 +540,28 @@ def _dispatch(args: argparse.Namespace) -> int:
 
         if args.task_command == "transition":
             if args.to_state == "done":
-                task, landing = store.complete_task(
-                    task_id=args.task_id,
-                    actor=args.actor,
-                    reason=args.reason,
-                    evidence=args.evidence,
-                    override_no_review=args.override_no_review,
-                )
-                reconcile_task_worktrees(paths, store.list_tasks())
-                landing_status = landing.get("status") if isinstance(landing, dict) else None
-                print(f"Transitioned {task['id']} -> {task['state']} landing={landing_status or '-'}")
+                if args.skip_landing:
+                    task = store.transition(
+                        task_id=args.task_id,
+                        to_state="done",
+                        actor=args.actor,
+                        reason=args.reason,
+                        evidence=args.evidence,
+                        override_no_review=args.override_no_review,
+                    )
+                    reconcile_task_worktrees(paths, store.list_tasks())
+                    print(f"Transitioned {task['id']} -> {task['state']} landing=skipped")
+                else:
+                    task, landing = store.complete_task(
+                        task_id=args.task_id,
+                        actor=args.actor,
+                        reason=args.reason,
+                        evidence=args.evidence,
+                        override_no_review=args.override_no_review,
+                    )
+                    reconcile_task_worktrees(paths, store.list_tasks())
+                    landing_status = landing.get("status") if isinstance(landing, dict) else None
+                    print(f"Transitioned {task['id']} -> {task['state']} landing={landing_status or '-'}")
                 return 0
 
             task = store.transition(

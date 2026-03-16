@@ -206,6 +206,13 @@ body::after {
   max-width: 36rem;
 }
 
+.overlay__meta {
+  font-size: 0.88rem;
+  letter-spacing: 0.14em;
+  margin: -0.2rem 0 0.9rem;
+  text-transform: uppercase;
+}
+
 .overlay__banner {
   border-radius: 16px;
   box-shadow: 0 16px 30px rgba(0, 0, 0, 0.26);
@@ -220,6 +227,12 @@ body::after {
   flex-wrap: wrap;
   gap: 12px;
   justify-content: center;
+}
+
+.overlay--reset {
+  background:
+    linear-gradient(180deg, rgba(53, 35, 24, 0.9), rgba(74, 49, 27, 0.94)),
+    radial-gradient(circle at top, rgba(255, 214, 142, 0.18), transparent 58%);
 }
 
 button {
